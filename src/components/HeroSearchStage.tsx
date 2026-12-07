@@ -1,5 +1,6 @@
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { UIStrings } from '../i18n/ui';
 import { getLocalizedCancerName, type LocaleCode } from '../i18n/locales';
 import type { KnowledgeBase } from '../types/knowledge';
@@ -50,10 +51,89 @@ export function HeroSearchStage({
 }: HeroSearchStageProps) {
   const [showAllLoci, setShowAllLoci] = useState(false);
   const [drawerRsid, setDrawerRsid] = useState<string | null>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
   const filterStripRef = useRef<HTMLDivElement>(null);
+  const dragStateRef = useRef<{
+    isDown: boolean;
+    startX: number;
+    startScrollLeft: number;
+    moved: boolean;
+  }>({ isDown: false, startX: 0, startScrollLeft: 0, moved: false });
   const reduced = useReducedMotion();
 
   const cancers = useMemo(() => Object.values(kb.cancers), [kb.cancers]);
+
+  const updateScrollEdges = useCallback(() => {
+    const el = filterStripRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    const el = filterStripRef.current;
+    if (!el) return;
+    updateScrollEdges();
+
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && e.deltaY !== 0) {
+        const atStart = el.scrollLeft <= 0 && e.deltaY < 0;
+        const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1 && e.deltaY > 0;
+        if (!atStart && !atEnd) {
+          e.preventDefault();
+          el.scrollLeft += e.deltaY;
+        }
+      }
+    };
+
+    const ro = new ResizeObserver(updateScrollEdges);
+    ro.observe(el);
+    el.addEventListener('wheel', onWheel, { passive: false });
+    el.addEventListener('scroll', updateScrollEdges, { passive: true });
+    return () => {
+      ro.disconnect();
+      el.removeEventListener('wheel', onWheel);
+      el.removeEventListener('scroll', updateScrollEdges);
+    };
+  }, [updateScrollEdges, cancers.length, lang]);
+
+  const scrollFilterBy = (delta: number) => {
+    filterStripRef.current?.scrollBy({ left: delta, behavior: 'smooth' });
+  };
+
+  const handleStripPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 || !filterStripRef.current) return;
+    dragStateRef.current = {
+      isDown: true,
+      startX: e.clientX,
+      startScrollLeft: filterStripRef.current.scrollLeft,
+      moved: false,
+    };
+  };
+
+  const handleStripPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const st = dragStateRef.current;
+    if (!st.isDown || !filterStripRef.current) return;
+    const dx = e.clientX - st.startX;
+    if (Math.abs(dx) > 5) st.moved = true;
+    if (st.moved) {
+      filterStripRef.current.scrollLeft = st.startScrollLeft - dx;
+    }
+  };
+
+  const handleStripPointerUp = () => {
+    dragStateRef.current.isDown = false;
+  };
+
+  const handleSelectCancerTab = (id: string, target: HTMLButtonElement) => {
+    if (dragStateRef.current.moved) {
+      dragStateRef.current.moved = false;
+      return;
+    }
+    onSelectCancerId(id);
+    target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  };
 
   const rows = useMemo<WorkbenchRow[]>(() => {
     const q = normalizeQuery(query);
@@ -106,12 +186,6 @@ export function HeroSearchStage({
     selectedCancerId !== 'all' ||
     showAllLoci ||
     Boolean(batchSummary);
-
-  const handleFilterWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    if (filterStripRef.current && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-      filterStripRef.current.scrollLeft += e.deltaY;
-    }
-  };
 
   return (
     <main className="relative mx-auto flex min-h-screen w-full max-w-[1040px] flex-col items-center px-5 pb-16">
@@ -174,19 +248,36 @@ export function HeroSearchStage({
         </motion.div>
 
         {/* muuuuu.org Japanese Minimalist Vertical-Divider + Dual-Line Sliding-Underline Cancer Filter Strip */}
-        <motion.div layout="position" transition={SPRINGS.layout} className="mx-auto mt-6 w-full max-w-[920px]">
+        <motion.div layout="position" transition={SPRINGS.layout} className="relative mx-auto mt-6 w-full max-w-[920px]">
+          {canScrollLeft && (
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 flex items-center bg-gradient-to-r from-white via-white/95 to-transparent pr-6">
+              <button
+                type="button"
+                onClick={() => scrollFilterBy(-320)}
+                aria-label="Scroll cancer tabs left"
+                className="pointer-events-auto inline-flex h-7 w-7 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#3F3F46] shadow-xs transition-colors hover:border-black/20 hover:text-[#0F1115]"
+              >
+                <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
+              </button>
+            </div>
+          )}
+
           <div
             ref={filterStripRef}
-            onWheel={handleFilterWheel}
+            onPointerDown={handleStripPointerDown}
+            onPointerMove={handleStripPointerMove}
+            onPointerUp={handleStripPointerUp}
+            onPointerCancel={handleStripPointerUp}
+            onPointerLeave={handleStripPointerUp}
             role="tablist"
             aria-label={ui.navCancers25}
-            className="mask-fade-right no-scrollbar flex items-center overflow-x-auto border-b border-black/[0.10] pr-10"
+            className="no-scrollbar flex select-none items-center overflow-x-auto border-b border-black/[0.10] pr-10 cursor-grab active:cursor-grabbing"
           >
             <button
               type="button"
               role="tab"
               aria-selected={selectedCancerId === 'all'}
-              onClick={() => onSelectCancerId('all')}
+              onClick={(e) => handleSelectCancerTab('all', e.currentTarget)}
               className={`relative shrink-0 whitespace-nowrap px-5 py-3 text-[14px] transition-colors ${
                 selectedCancerId === 'all'
                   ? 'font-semibold text-[#0F1115]'
@@ -214,7 +305,7 @@ export function HeroSearchStage({
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    onClick={() => onSelectCancerId(c.id)}
+                    onClick={(e) => handleSelectCancerTab(c.id, e.currentTarget)}
                     className={`relative shrink-0 px-5 py-2.5 transition-colors ${
                       active
                         ? 'text-[#0F1115]'
@@ -256,6 +347,19 @@ export function HeroSearchStage({
               );
             })}
           </div>
+
+          {canScrollRight && (
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 flex items-center bg-gradient-to-l from-white via-white/95 to-transparent pl-8">
+              <button
+                type="button"
+                onClick={() => scrollFilterBy(320)}
+                aria-label="Scroll cancer tabs right"
+                className="pointer-events-auto inline-flex h-7 w-7 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#3F3F46] shadow-xs transition-colors hover:border-black/20 hover:text-[#0F1115]"
+              >
+                <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
+              </button>
+            </div>
+          )}
         </motion.div>
 
         {/* Optional Collapsible Excel Batch Trace Accordion */}
