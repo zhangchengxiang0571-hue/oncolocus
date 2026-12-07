@@ -368,13 +368,13 @@ export function A4ProofingStudio({
   const paperScale = zoomMode === 'fit' ? 0.92 : zoomMode === 'spread' ? 0.72 : 1;
 
   return (
-    <main className="min-h-screen print:pt-0">
+    <main className="min-h-screen lg:h-screen lg:overflow-hidden print:h-auto print:overflow-visible print:pt-0">
       {hiddenInput}
 
-      <div className="grid grid-cols-1 lg:grid-cols-[312px_minmax(0,1fr)] print:block">
-        {/* Left 312px Frameless Control Rail — full viewport height so top scroll glides smoothly under progressive Gaussian blur */}
-        <aside className="no-print flex flex-col justify-between border-b border-black/[0.08] bg-white lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
-          <div className="divide-y divide-black/[0.08] overflow-y-auto px-5 pb-6 pt-24">
+      <div className="grid grid-cols-1 lg:h-full lg:grid-cols-[312px_minmax(0,1fr)] print:block print:h-auto">
+        {/* Left 312px Frameless Control Rail — independent scroll pane */}
+        <aside className="no-print flex flex-col justify-between border-b border-black/[0.08] bg-white lg:h-full lg:overflow-hidden lg:border-b-0 lg:border-r">
+          <div className="min-h-0 flex-1 divide-y divide-black/[0.08] overflow-y-auto overscroll-contain px-5 pb-6 pt-24">
             {onResetHome && (
               <div className="pb-3.5">
                 <button
@@ -704,8 +704,8 @@ export function A4ProofingStudio({
           </div>
         </aside>
 
-        {/* Right Light-Gray Dot-Grid Lightbox (#F4F4F5) */}
-        <section className="lightbox-dot-grid-light min-w-0 px-4 pb-16 pt-24 sm:px-8 print:bg-white print:p-0">
+        {/* Right Light-Gray Dot-Grid Lightbox (#F4F4F5) — independent scroll pane */}
+        <section className="lightbox-dot-grid-light min-w-0 px-4 pb-16 pt-24 sm:px-8 lg:h-full lg:overflow-y-auto lg:overscroll-contain print:h-auto print:overflow-visible print:bg-white print:p-0">
           {/* Top Floating Icy-White Frosted Ruler Bar (z-40 above blur z-20) */}
           <div className="no-print sticky top-20 z-40 mx-auto mb-5 flex max-w-[820px] flex-wrap items-center justify-between gap-3">
             <div className="frosted-ice-glass inline-flex items-center rounded-full p-0.5">
