@@ -1,0 +1,481 @@
+import { formatSexLabel, formatSourceLocation, type UIStrings } from '../i18n/ui';
+import { getLocalizedCancerName, type LocaleCode } from '../i18n/locales';
+import { getLocalizedCancerSummary } from '../i18n/cancerSummaries';
+import { getLocalizedLimitations, getLocalizedMonograph } from '../i18n/monographs';
+import { getLocalizedReadingGuide } from '../i18n/readingGuideLocales';
+import type {
+  BatchMatchResult,
+  KnowledgeBase,
+  SubjectInfo,
+} from '../types/knowledge';
+import { FormattedProse, ReferenceList, stripLeadingNumber } from './CancerKnowledgeCard';
+import { RiskBadge } from '../ui/RiskBadge';
+import { DnaHelix } from '../ui/DnaHelix';
+import { SequencingBarcodeRule } from '../ui/GenomicHelixArt';
+import { READING_WIDTH } from '../ui/tokens';
+
+const REPORT_MEDICAL_SECTIONS = [
+  { key: 'etiology', num: '01' },
+  { key: 'symptoms', num: '02' },
+  { key: 'diagnosis', num: '03' },
+  { key: 'prevention', num: '04' },
+  { key: 'scientific_basis', num: '05' },
+  { key: 'references', num: '06' },
+] as const;
+
+const SECTION_PAD = 'px-8 py-10 sm:px-12 sm:py-12';
+
+export interface ReportVisibleSections {
+  cover: boolean;
+  guide: boolean;
+  summary: boolean;
+  chapters: boolean;
+}
+
+interface ReportDocumentProps {
+  kb: KnowledgeBase;
+  ui: UIStrings;
+  lang?: LocaleCode;
+  matchResult: BatchMatchResult;
+  subjectInfo: SubjectInfo;
+  visibleSections?: ReportVisibleSections;
+  highlightedTarget?: string | null;
+  showMarginGuides?: boolean;
+}
+
+function RegistrationBrackets({ active }: { active: boolean }) {
+  if (!active) return null;
+  return (
+    <div
+      aria-hidden="true"
+      className="a4-registration-overlay no-print pointer-events-none absolute inset-2 z-20 rounded-[2px] border border-[#6366F1]/25 bg-[#6366F1]/[0.02]"
+    >
+      <span className="absolute -left-px -top-px h-3 w-3 border-l-2 border-t-2 border-[#6366F1]" />
+      <span className="absolute -right-px -top-px h-3 w-3 border-r-2 border-t-2 border-[#6366F1]" />
+      <span className="absolute -bottom-px -left-px h-3 w-3 border-b-2 border-l-2 border-[#6366F1]" />
+      <span className="absolute -bottom-px -right-px h-3 w-3 border-b-2 border-r-2 border-[#6366F1]" />
+    </div>
+  );
+}
+
+export function ReportDocument({
+  kb,
+  ui,
+  lang = 'zh',
+  matchResult,
+  subjectInfo,
+  visibleSections = { cover: true, guide: true, summary: true, chapters: true },
+  highlightedTarget = null,
+  showMarginGuides = false,
+}: ReportDocumentProps) {
+  const reportTitle =
+    subjectInfo.reportTitle.trim() || ui.reportDefaultTitle;
+  const dateDisplay =
+    subjectInfo.reportDate.trim() || new Date().toISOString().slice(0, 10);
+  const readingGuide = getLocalizedReadingGuide(kb, lang);
+
+  return (
+    <article className="print-container a4-paper relative mx-auto w-[794px] max-w-full border border-black/[0.08] bg-white shadow-[0_16px_40px_-12px_rgba(0,0,0,0.12)]">
+      {showMarginGuides && (
+        <div
+          aria-hidden="true"
+          className="a4-margin-guides no-print pointer-events-none absolute inset-[36px] z-10 border border-dashed border-[#6366F1]/35"
+        />
+      )}
+      {/* 1. COVER PAGE — Swiss Fine-Press Clinical Monograph */}
+      {visibleSections.cover && (
+      <section id="proofing-sec-cover" className={`${SECTION_PAD} relative flex min-h-[680px] flex-col justify-between print:min-h-[245mm] print-break-after`}>
+        <RegistrationBrackets active={highlightedTarget === 'cover'} />
+        <div>
+          {/* Top Masthead Bar */}
+          <div className="flex items-center justify-between border-b-[1.5px] border-[#14191F] pb-4 print-avoid-break">
+            <div className="flex items-center gap-2.5">
+              <DnaHelix variant="ink" className="h-5 w-5" />
+              <div>
+                <div className="font-serif-display text-[17px] font-normal tracking-[-0.02em] text-[#14191F]">
+                  {ui.brandName}
+                </div>
+                <div className="font-sans text-[11px] font-medium tracking-[0.06em] text-[#5E6873]">
+                  {ui.reportCoverKicker}
+                </div>
+              </div>
+            </div>
+            <span className="font-mono text-xs text-[#5E6873] tabular-nums">{dateDisplay}</span>
+          </div>
+
+          {/* Editorial Title Block with GRAIL-inspired sequencing barcode accent */}
+          <div className="mt-14 print-avoid-break">
+            <SequencingBarcodeRule className="mb-5" />
+            <h1 className="font-serif-display text-[32px] font-normal leading-[1.18] tracking-[-0.025em] text-[#14191F] sm:text-[38px]">
+              {reportTitle}
+            </h1>
+            <p className="mt-3 text-sm leading-[1.65] text-[#5E6873]">
+              {ui.reportCoverSubtitle}
+            </p>
+          </div>
+
+          {/* Subject Info — Academic Three-Line Table */}
+          <div className="mt-12 print-avoid-break">
+            <h2 className="mb-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#5E6873]">
+              {ui.reportSubjectSectionTitle}
+            </h2>
+            <table className="academic-table text-[13.5px]">
+              <tbody>
+                {(
+                  [
+                    [ui.subjectFields.nameOrId, subjectInfo.nameOrId.trim() || '—', false],
+                    [
+                      ui.subjectFields.sex,
+                      subjectInfo.sex === 'male' || subjectInfo.sex === '男' || subjectInfo.sex === 'Male'
+                        ? ui.subjectSexMale
+                        : subjectInfo.sex === 'female' || subjectInfo.sex === '女' || subjectInfo.sex === 'Female'
+                          ? ui.subjectSexFemale
+                          : subjectInfo.sex.trim() || '—',
+                      false,
+                    ],
+                    [ui.subjectFields.age, subjectInfo.age.trim() || '—', false],
+                    [ui.subjectFields.sampleId, subjectInfo.sampleId.trim() || '—', true],
+                    [ui.subjectFields.reportDate, dateDisplay, true],
+                  ] as [string, string, boolean][]
+                ).map(([label, value, mono]) => (
+                  <tr key={label}>
+                    <td className="w-[34%] px-4 py-2.5 text-[#5E6873]">{label}</td>
+                    <td
+                      className={`px-4 py-2.5 font-medium text-[#14191F] ${
+                        mono ? 'font-mono tabular-nums' : ''
+                      }`}
+                    >
+                      {value}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Summary Metrics — Swiss Hairline Grid */}
+          <div className="mt-10 print-avoid-break">
+            <div className="mb-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#5E6873]">
+              {ui.reportSummaryMetricsTitle}
+            </div>
+            <div className="grid grid-cols-2 divide-y divide-[#EFECE5] border-y-[1.5px] border-[#14191F] sm:grid-cols-4 sm:divide-x sm:divide-y-0 sm:divide-[#DCD7CD]">
+              <div className="px-4 py-3.5">
+                <div className="font-mono text-xl font-semibold tabular-nums text-[#14191F]">
+                  {matchResult.totalImportedRows}
+                </div>
+                <div className="mt-1 text-xs text-[#5E6873]">{ui.statsImportedRows}</div>
+              </div>
+              <div className="px-4 py-3.5">
+                <div className="font-mono text-xl font-semibold tabular-nums text-[#0E416D]">
+                  {matchResult.matchedUniqueRsids}
+                </div>
+                <div className="mt-1 text-xs text-[#5E6873]">{ui.statsMatchedRsids}</div>
+              </div>
+              <div className="px-4 py-3.5">
+                <div className="font-mono text-xl font-semibold tabular-nums text-[#157A6E]">
+                  {matchResult.matchedCancers.length}
+                </div>
+                <div className="mt-1 text-xs text-[#5E6873]">{ui.statsMatchedCancers}</div>
+              </div>
+              <div className="px-4 py-3.5">
+                <div className="font-mono text-xl font-semibold tabular-nums text-[#5E6873]">
+                  {matchResult.unmatchedRsids.length}
+                </div>
+                <div className="mt-1 text-xs text-[#5E6873]">{ui.statsUnmatchedRsids}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Cover Footer Disclaimer */}
+        <p className="mt-12 border-t border-dotted border-[#CFC9BD] pt-4 text-center text-[11px] leading-5 text-[#8A929B]">
+          {ui.reportFooterNote}
+        </p>
+      </section>
+      )}
+
+      {/* 2. READING GUIDE & DETECTION LIMITATIONS */}
+      {visibleSections.guide && (
+      <section id="proofing-sec-guide" className={`${SECTION_PAD} relative print-break-after border-t border-[#DCD7CD] print:border-t-0`}>
+        <RegistrationBrackets active={highlightedTarget === 'guide'} />
+        <h2 className="font-serif-display mb-7 border-b-[1.5px] border-[#14191F] pb-3 text-[22px] font-normal tracking-[-0.02em] text-[#14191F]">
+          {ui.reportGuideTitle}
+        </h2>
+
+        {/* Detection Notes */}
+        <div className="mb-8 print-avoid-break">
+          <h3 className="mb-3 text-sm font-semibold text-[#14191F]">
+            {ui.reportDetectionNotesTitle}
+          </h3>
+          <ul className={`${READING_WIDTH} space-y-2.5`}>
+            {readingGuide.detectionNotes.map((note, idx) => (
+              <li key={idx} className="flex gap-3">
+                <span className="w-6 shrink-0 pt-0.5 text-right font-mono text-xs text-[#8A929B] tabular-nums">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span className="text-[13.5px] leading-[1.75] text-[#2E3742]">
+                  {stripLeadingNumber(note)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Limitations */}
+        <div className="mb-8 print-avoid-break">
+          <h3 className="mb-3 text-sm font-semibold text-[#14191F]">
+            {ui.reportLimitationsTitle}
+          </h3>
+          <ul className={`${READING_WIDTH} space-y-2.5`}>
+            {readingGuide.limitations.map((item, idx) => (
+              <li key={idx} className="flex gap-3">
+                <span className="w-6 shrink-0 pt-0.5 text-right font-mono text-xs text-[#8A929B] tabular-nums">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span className="text-[13.5px] leading-[1.75] text-[#2E3742]">
+                  {stripLeadingNumber(item)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Risk Legend */}
+        <div className="border-y border-[#DCD7CD] py-4 print-avoid-break">
+          <h3 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#5E6873]">
+            {ui.reportRiskLegendTitle}
+          </h3>
+          <div className="space-y-2">
+            <div className="flex items-center gap-3">
+              <RiskBadge level="increased" label={ui.riskIncreased} />
+              <span className="text-[13px] text-[#2E3742]">
+                {readingGuide.riskLegend.increased}
+              </span>
+            </div>
+            <div className="flex items-center gap-3">
+              <RiskBadge level="normal" label={ui.riskNormal} />
+              <span className="text-[13px] text-[#2E3742]">
+                {readingGuide.riskLegend.normal}
+              </span>
+            </div>
+            <div className="flex items-center gap-3">
+              <RiskBadge level="decreased" label={ui.riskDecreased} />
+              <span className="text-[13px] text-[#2E3742]">
+                {readingGuide.riskLegend.decreased}
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+      )}
+
+      {/* 3. CANCER & LOCUS SUMMARY TABLE */}
+      {visibleSections.summary && (
+      <section id="proofing-sec-summary" className={`${SECTION_PAD} relative print-break-after border-t border-[#DCD7CD] print:border-t-0`}>
+        <RegistrationBrackets active={highlightedTarget === 'summary'} />
+        <h2 className="font-serif-display mb-6 border-b-[1.5px] border-[#14191F] pb-3 text-[22px] font-normal tracking-[-0.02em] text-[#14191F]">
+          {ui.reportSummaryTableTitle}
+        </h2>
+
+        <div className="overflow-x-auto">
+          <table className="academic-table text-left text-xs sm:text-[13px]">
+            <thead className="text-[11.5px] font-semibold text-[#14191F]">
+              <tr>
+                <th className="px-3.5 py-2.5 text-left">#</th>
+                <th className="px-3.5 py-2.5 text-left">{ui.reportColCancer}</th>
+                <th className="px-3.5 py-2.5 text-left">{ui.reportColSex}</th>
+                <th className="px-3.5 py-2.5 text-left">{ui.reportColMatchedCount}</th>
+                <th className="px-3.5 py-2.5 text-left">{ui.reportColRiskBreakdown}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {matchResult.matchedCancers.map((group, idx) => (
+                <tr key={group.cancer.id}>
+                  <td className="px-3.5 py-2.5 font-mono text-[11px] tabular-nums text-[#8A929B]">
+                    {String(idx + 1).padStart(2, '0')}
+                  </td>
+                  <td className="px-3.5 py-2.5 align-middle font-medium text-[#14191F]">
+                    <a
+                      href={`#report-cancer-${group.cancer.id}`}
+                      className="hover:text-[#0E416D] hover:underline"
+                    >
+                      {getLocalizedCancerName(group.cancer, lang)}
+                    </a>
+                  </td>
+                  <td className="px-3.5 py-2.5 align-middle text-[#5E6873]">
+                    {formatSexLabel(group.cancer.applicableSex, ui)}
+                  </td>
+                  <td className="px-3.5 py-2.5 align-middle font-mono font-semibold tabular-nums text-[#0E416D]">
+                    {group.loci.length}
+                  </td>
+                  <td className="px-3.5 py-2.5 align-middle">
+                    <div className="flex flex-wrap gap-1.5">
+                      {group.increasedCount > 0 && (
+                        <RiskBadge
+                          level="increased"
+                          label={`↑ ${group.increasedCount}`}
+                        />
+                      )}
+                      {group.normalCount > 0 && (
+                        <RiskBadge
+                          level="normal"
+                          label={`— ${group.normalCount}`}
+                        />
+                      )}
+                      {group.decreasedCount > 0 && (
+                        <RiskBadge
+                          level="decreased"
+                          label={`↓ ${group.decreasedCount}`}
+                        />
+                      )}
+                      {group.unannotatedCount > 0 && (
+                        <RiskBadge
+                          level="unannotated"
+                          label={`${ui.riskUnannotated} ${group.unannotatedCount}`}
+                        />
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      )}
+
+      {/* 4. DETAILED PER-CANCER INTERPRETATION CHAPTERS */}
+      {visibleSections.chapters && (
+      <div id="proofing-sec-chapters" className="relative divide-y divide-[#DCD7CD] print:divide-y-0">
+        {matchResult.matchedCancers.map((group, idx) => (
+          <section
+            key={group.cancer.id}
+            id={`report-cancer-${group.cancer.id}`}
+            className={`${SECTION_PAD} relative print-break-before border-t border-[#DCD7CD] print:border-t-0 print:pb-0`}
+          >
+            <RegistrationBrackets
+              active={
+                highlightedTarget === 'chapters' ||
+                highlightedTarget === `cancer:${group.cancer.id}`
+              }
+            />
+            {/* Chapter Masthead */}
+            <div className="mb-7 border-b-[1.5px] border-[#14191F] pb-5 print-avoid-break print-keep-with-next">
+              <div className="mb-2 flex flex-wrap items-center gap-2.5 font-mono text-[11.5px] text-[#5E6873]">
+                <span className="font-semibold tracking-[0.04em] text-[#A84B2F]">
+                  {ui.reportChapterPrefix(idx + 1)}
+                </span>
+                <span className="text-[#CFC9BD]">·</span>
+                <span>{formatSexLabel(group.cancer.applicableSex, ui)}</span>
+                <span className="text-[#CFC9BD]">·</span>
+                <span className="tabular-nums">{ui.lociCountLabel(group.loci.length)}</span>
+              </div>
+              <h2 className="font-serif-display text-[26px] font-normal tracking-[-0.02em] text-[#14191F]">
+                {getLocalizedCancerName(group.cancer, lang)}
+              </h2>
+              <p className={`${READING_WIDTH} mt-2.5 text-[14.5px] leading-[1.8] text-[#2E3742]`}>
+                {getLocalizedCancerSummary(group.cancer, lang)}
+              </p>
+            </div>
+
+            {/* Matched Loci Detail — Academic Three-Line Table */}
+            <div className="mb-8">
+              <h3 className="mb-3 font-mono text-[11.5px] font-medium uppercase tracking-[0.06em] text-[#5E6873] print-keep-with-next">
+                {ui.reportMatchedLociTableTitle}
+              </h3>
+              <div className="overflow-x-auto">
+                <table className="academic-table text-left text-xs sm:text-[13px]">
+                  <thead className="text-[11.5px] font-semibold text-[#14191F]">
+                    <tr>
+                      <th className="px-3.5 py-2.5 text-left">{ui.reportColGene}</th>
+                      <th className="px-3.5 py-2.5 text-left">{ui.reportColRsid}</th>
+                      <th className="px-3.5 py-2.5 text-left">{ui.reportColSampleResult}</th>
+                      <th className="px-3.5 py-2.5 text-left">{ui.reportColRefResult}</th>
+                      <th className="px-3.5 py-2.5 text-left">{ui.reportColRiskHint}</th>
+                      <th className="px-3.5 py-2.5 text-left">{ui.reportColSource}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {group.loci.map((loc) => (
+                      <tr key={`${group.cancer.id}-${loc.rsid}`}>
+                        <td className="whitespace-nowrap px-3.5 py-2 font-mono text-xs font-semibold text-[#14191F]">
+                          {loc.gene}
+                        </td>
+                        <td className="whitespace-nowrap px-3.5 py-2 font-mono text-xs font-semibold text-[#0E416D]">
+                          {loc.rsid}
+                        </td>
+                        <td className="whitespace-nowrap px-3.5 py-2 font-mono text-xs font-semibold text-[#14191F]">
+                          {loc.sampleGenotype}
+                        </td>
+                        <td className="whitespace-nowrap px-3.5 py-2 font-mono text-xs text-[#5E6873]">
+                          {loc.referenceGenotype}
+                        </td>
+                        <td className="px-3.5 py-2">
+                          <RiskBadge level={loc.riskLevel} label={loc.riskDisplay} />
+                        </td>
+                        <td className="px-3.5 py-2 text-xs text-[#5E6873]">
+                          {formatSourceLocation(loc.sourceLocation, ui)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Numbered Editorial Medical Sections */}
+            <div className="divide-y divide-[#EFECE5]">
+              {REPORT_MEDICAL_SECTIONS.map(({ key, num }) => (
+                <section key={key} className="py-5 first:pt-0">
+                  <h3 className="mb-3 flex items-baseline gap-2 print-keep-with-next">
+                    <span className="font-mono text-[11.5px] font-medium tracking-[0.06em] text-[#A84B2F] tabular-nums">
+                      {num}
+                    </span>
+                    <span className="font-mono text-[11.5px] text-[#CFC9BD]" aria-hidden="true">
+                      /
+                    </span>
+                    <span className="font-serif-display text-[17px] font-normal text-[#14191F]">
+                      {ui.sections[key]}
+                    </span>
+                  </h3>
+                  {key === 'references' ? (
+                    <ReferenceList references={group.cancer.references} />
+                  ) : (
+                    <FormattedProse
+                      text={getLocalizedMonograph(group.cancer, lang)?.[key] ?? group.cancer[key]}
+                    />
+                  )}
+                </section>
+              ))}
+
+              <section className="pt-5 print-avoid-break">
+                <h3 className="mb-2.5 flex items-baseline gap-2">
+                  <span className="font-mono text-[11.5px] font-medium tracking-[0.06em] text-[#A84B2F] tabular-nums">
+                    07
+                  </span>
+                  <span className="font-mono text-[11.5px] text-[#CFC9BD]" aria-hidden="true">
+                    /
+                  </span>
+                  <span className="font-serif-display text-[17px] font-normal text-[#14191F]">
+                    {ui.sections.limitations}
+                  </span>
+                </h3>
+                <ol className="space-y-1.5 text-[12.5px] leading-[1.7] text-[#5E6873]">
+                  {(getLocalizedLimitations(lang) ?? group.cancer.limitations).map((lim, lIdx) => (
+                    <li key={lIdx} className="flex gap-2.5">
+                      <span className="w-5 shrink-0 text-right font-mono text-[11px] text-[#8A929B] tabular-nums">
+                        {String(lIdx + 1).padStart(2, '0')}
+                      </span>
+                      <span>{stripLeadingNumber(lim)}</span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            </div>
+          </section>
+        ))}
+      </div>
+      )}
+    </article>
+  );
+}

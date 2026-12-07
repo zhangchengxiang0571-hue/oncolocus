@@ -1,0 +1,611 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────────
+   OncoLocus / 位点图谱 v2.1 — Pure Light-First Haute-Couture Minimalism
+   #FFFFFF / #F7F7F8 / #111113 · 100% Pure Offline
+   ─────────────────────────────────────────────────────────────── */
+
+:root {
+  --bg-page: #FFFFFF;
+  --bg-subtle: #F7F7F8;
+  --bg-lightbox: #F4F4F5;
+  --bg-pill-dark: #111113;
+  --bg-paper: #FFFFFF;
+
+  --border-hairline: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --text-primary: #0F1115;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
+
+  --accent-focus: #6366F1;
+  --risk-high: #E11D48;
+  --risk-ready: #10B981;
+}
+
+:root[lang='zh'],
+:root[lang='zh-CN'] {
+  --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+}
+
+:root[lang='ja'] {
+  --font-sans: 'Inter Variable', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --font-serif: 'Noto Sans JP', 'Hiragino Mincho ProN', serif;
+}
+
+:root[lang='ko'] {
+  --font-sans: 'Inter Variable', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+  --font-serif: 'Noto Sans KR', sans-serif;
+}
+
+:root[lang='en'],
+:root[lang='es'],
+:root[lang='fr'],
+:root[lang='de'],
+:root[lang='ru'],
+:root[lang='pt'] {
+  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Inter Variable', Georgia, serif;
+}
+
+@theme {
+  --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  ::selection {
+    background-color: rgba(99, 102, 241, 0.16);
+    color: #0F1115;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--accent-focus);
+  }
+
+  code,
+  pre,
+  .font-mono,
+  .font-data,
+  .tabular-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="option"] {
+    cursor: pointer;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.16) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.16);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.28);
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--accent-focus);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .font-serif-display,
+  .font-serif-editorial {
+    font-family: var(--font-serif);
+    font-feature-settings: "liga" 1, "kern" 1;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .mask-fade-right {
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+  }
+}
+
+@layer components {
+  /* Cue-style Pure Black Micro-Sheen Primary Pill Button */
+  .btn-black-sheen {
+    position: relative;
+    overflow: hidden;
+    background-color: #111113;
+    color: #FFFFFF;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 8px 20px -8px rgba(17, 17, 19, 0.45);
+    transition:
+      background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-black-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.14) 50%,
+      transparent 80%
+    );
+    transform: translateX(-110%);
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .btn-black-sheen:hover {
+    background-color: #1C1C20;
+  }
+  .btn-black-sheen:hover::after {
+    transform: translateX(110%);
+  }
+
+  /* Light-gray 16px dot matrix lightbox for A4 Proofing Studio */
+  .lightbox-dot-grid-light {
+    background-color: var(--bg-lightbox);
+    background-image: radial-gradient(rgba(15, 17, 21, 0.09) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  /* True 4-Layer Progressive Gaussian Blur (z-20: sits below sticky search z-40 & Dock z-50) */
+  .top-progressive-blur {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 132px;
+    pointer-events: none;
+    z-index: 20;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0.14) 55%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+  .top-progressive-blur .tpb-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .top-progressive-blur .tpb-1 {
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
+  }
+  .top-progressive-blur .tpb-2 {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 80%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 80%);
+  }
+  .top-progressive-blur .tpb-3 {
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 24%, transparent 58%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 24%, transparent 58%);
+  }
+  .top-progressive-blur .tpb-4 {
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 10%, transparent 36%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 10%, transparent 36%);
+  }
+
+  /* iOS 26 Two-Layer Dock: High-Opacity Cool-Gray Frosted Base + Crystal Liquid Glass Lens Thumb */
+  .liquid-glass-bar {
+    background: rgba(241, 244, 249, 0.84);
+    backdrop-filter: blur(32px) saturate(190%);
+    -webkit-backdrop-filter: blur(32px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+      0 14px 38px -10px rgba(15, 23, 42, 0.16),
+      0 0 0 0.5px rgba(15, 23, 42, 0.08),
+      inset 0 1px 2px rgba(15, 23, 42, 0.06),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.7);
+  }
+
+  .liquid-glass-thumb {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(255, 255, 255, 0.58) 48%,
+      rgba(248, 250, 255, 0.86) 100%
+    );
+    backdrop-filter: blur(10px) saturate(220%) brightness(1.05);
+    -webkit-backdrop-filter: blur(10px) saturate(220%) brightness(1.05);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+      0 6px 18px -4px rgba(15, 23, 42, 0.16),
+      0 1px 3px rgba(15, 23, 42, 0.08),
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+      inset 0 -1.5px 2px rgba(99, 102, 241, 0.1);
+  }
+
+  .liquid-glass-orb {
+    background: linear-gradient(
+      145deg,
+      rgba(246, 248, 252, 0.92) 0%,
+      rgba(236, 240, 248, 0.86) 100%
+    );
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow:
+      0 10px 28px -8px rgba(15, 23, 42, 0.15),
+      0 0 0 0.5px rgba(15, 23, 42, 0.08),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
+  }
+
+  /* Smoked High-Transparency Frosted Glass Dynamic Island Dock */
+  .dock-smoked-glass {
+    background: rgba(17, 17, 19, 0.76);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 12px 34px -10px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Icy-White Frosted Glass Surface for Search Pod / Drawer / Palette / Ruler */
+  .frosted-ice-glass {
+    background: rgba(255, 255, 255, 0.76);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+      0 16px 40px -14px rgba(15, 23, 42, 0.12);
+  }
+
+  /* Frosted Glass Active Pill for Left Outline */
+  .outline-pill-glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(15, 23, 42, 0.07);
+    box-shadow:
+      0 4px 16px -4px rgba(15, 23, 42, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  /* Opaque elevated card for the search autocomplete — it overlays the cancer
+     tab strip, so a translucent surface would slice the tabs in half. */
+  .search-popover {
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow:
+      0 24px 48px -12px rgba(15, 23, 42, 0.18),
+      0 4px 12px -4px rgba(15, 23, 42, 0.08);
+  }
+
+  /* Ultra-Subtle Pearlescent Hero Ambient Wash (opacity <= 0.13) */
+  .hero-pearlescent-wash {
+    background: none;
+    opacity: 0;
+  }
+
+  /* Offline ready 6px breathing emerald dot */
+  @keyframes offline-breathe {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: scale(1.75);
+      opacity: 0.15;
+    }
+  }
+  .offline-dot-breathe {
+    animation: offline-breathe 2.8s ease-in-out infinite;
+  }
+
+  /* Toast lifecycle */
+  @keyframes geno-toast-life {
+    0% {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    10%,
+    88% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  /* Academic three-line journal table (A4 Paper & Print) */
+  .academic-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1.5px solid #14191F;
+    border-bottom: 1.5px solid #14191F;
+    background-color: #FFFFFF;
+    color: #14191F;
+  }
+  .academic-table thead tr {
+    border-bottom: 1px solid #DCD7CD;
+    background-color: #FAF8F4;
+  }
+  .academic-table tbody tr + tr {
+    border-top: 1px solid #EFECE5;
+  }
+
+  /* Academic reference list: hanging tabular indices [1], [2] */
+  .ref-list {
+    counter-reset: ref;
+  }
+  .ref-list > li {
+    counter-increment: ref;
+    position: relative;
+    padding-left: 2.35rem;
+    break-inside: avoid;
+  }
+  .ref-list > li::before {
+    content: "[" counter(ref) "]";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1.9rem;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.75rem;
+    color: #5E6873;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Glisse Liquid Glass Dock — 静止态也有液态玻璃质感
+   玻璃要有东西可折射：在 Dock 正后方铺一层冷色柔光（z-30，位于
+   顶部白雾 z-20 之上、Dock z-50 之下），让磨砂轨道与透镜滑块能读到
+   颜色与折射。该层在 App 中标记 data-glisse-backdrop，Chrome 之外的
+   浏览器同样能弯折它。
+   ─────────────────────────────────────────────────────────────── */
+.mac-titlebar-drag {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  z-index: 30;
+  -webkit-app-region: drag;
+}
+
+.glisse-dock,
+.glisse-dock * {
+  -webkit-app-region: no-drag;
+}
+
+.dock-aurora-halo {
+  display: none;
+}
+
+@media print {
+  .dock-aurora-halo { display: none !important; }
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Locus Inspector Drawer — 磨砂液态玻璃面板（原为纯白不透明）
+   让抽屉背后的页面内容透过模糊晕开，与 ⌘K 命令面板同一质感。
+   ─────────────────────────────────────────────────────────────── */
+.inspector-glass {
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(199, 210, 254, 0.28), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(246, 247, 252, 0.56) 100%);
+  -webkit-backdrop-filter: blur(40px) saturate(190%) brightness(1.02);
+  backdrop-filter: blur(40px) saturate(190%) brightness(1.02);
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    -16px 0 48px -16px rgba(15, 23, 42, 0.16);
+}
+
+@media print {
+  .dock-aurora-halo { display: none !important; }
+  .inspector-glass {
+    background: #ffffff !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Print / A4 PDF — 纯白高对比纸面隔离规则
+   ─────────────────────────────────────────────────────────────── */
+
+@page {
+  size: A4 portrait;
+  margin: 14mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  html,
+  body,
+  #root,
+  main,
+  .app-shell {
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    background: #FFFFFF !important;
+    color: #0F1115 !important;
+    color-scheme: light !important;
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+
+  .no-print,
+  .glass-dock,
+  .dock-smoked-glass,
+  .top-progressive-blur,
+  .hero-pearlescent-wash,
+  .a4-registration-overlay,
+  .a4-margin-guides {
+    display: none !important;
+  }
+
+  .print-area,
+  .print-area * {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .print-area {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .print-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    color: #0F1115 !important;
+  }
+
+  .print-break-after {
+    break-after: page;
+    page-break-after: always;
+  }
+  .print-break-before {
+    break-before: page;
+    page-break-before: always;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  .print-keep-with-next {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  table {
+    break-inside: auto;
+    width: 100% !important;
+  }
+  thead {
+    display: table-header-group;
+  }
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .print-table tbody tr:nth-child(even) {
+    background: #FAF9F6;
+  }
+
+  .a4-paper {
+    max-width: 100% !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .print-overview-card {
+    background: #FFFFFF !important;
+    color: #0F1115 !important;
+    border: 1px solid #D4CFC5 !important;
+  }
+  .print-overview-card * {
+    color: #0F1115 !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}

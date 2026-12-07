@@ -1,0 +1,29 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+release/
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+.tmp.*
+*.tsbuildinfo
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Local workspace backups & scratch files
+.backup-*
+.discarded-*
+.agent/
+.agents/
+.impeccable/
+_collab/
+siri-ai-*.conf
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local

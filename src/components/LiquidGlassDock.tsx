@@ -1,0 +1,169 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { Check, Globe, Search } from 'lucide-react';
+import { Button, Menu, SegmentedControl, type MenuEntry } from 'glisse';
+import { LOCALE_LIST, type LocaleCode } from '../i18n/locales';
+import type { UIStrings } from '../i18n/ui';
+import type { AppMode } from '../types/knowledge';
+import { DelayedTooltip } from './DelayedTooltip';
+
+interface LiquidGlassDockProps {
+  mode: AppMode;
+  lang: LocaleCode;
+  ui: UIStrings;
+  reportCount: number;
+  pulseKey?: number;
+  onChangeMode: (mode: AppMode) => void;
+  onSelectLang: (lang: LocaleCode) => void;
+  onOpenCommandPalette: () => void;
+}
+
+/**
+ * iOS 26 Liquid Glass Floating Dock, built with Glisse (Liquid Glass for the web):
+ * - Main glass pill of three segments (`位点检索`, `25 癌种`, `A4 报告`) via `SegmentedControl`
+ * - Two circular glass orbs on the right (`Search`, `Globe` 9-language menu) via `Button` / `Menu`
+ * Glisse's glass bends and frosts what is behind it; the ambient halo behind the dock is
+ * marked `data-glisse-backdrop` in App so the rim refraction reads in every browser.
+ */
+export function LiquidGlassDock({
+  mode,
+  lang,
+  ui,
+  reportCount,
+  pulseKey = 0,
+  onChangeMode,
+  onSelectLang,
+  onOpenCommandPalette,
+}: LiquidGlassDockProps) {
+  const [pulsing, setPulsing] = useState(false);
+  const segmentedRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (pulseKey <= 0) return;
+    setPulsing(true);
+    const id = window.setTimeout(() => setPulsing(false), 1200);
+    return () => window.clearTimeout(id);
+  }, [pulseKey]);
+
+  // Glisse gives every segment the same fixed width (84px), which collides once a
+  // locale's labels are longer than that. Measure the widest label and widen the
+  // slot so all three stay equal — the thumb's travel depends on equal slots.
+  useLayoutEffect(() => {
+    const bar = segmentedRef.current;
+    if (!bar) return;
+    const fit = () => {
+      let widest = 0;
+      for (const node of bar.querySelectorAll('.lg-tab-text')) {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        widest = Math.max(widest, range.getBoundingClientRect().width);
+      }
+      bar.style.setProperty('--lg-tab-width', `${Math.max(84, Math.ceil(widest + 30))}px`);
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, [lang, reportCount, pulsing]);
+
+  const segments = [
+    { value: 'search', label: <span className="whitespace-nowrap">{ui.navLocusSearch}</span> },
+    { value: 'catalog', label: <span className="whitespace-nowrap">{ui.navCancers25}</span> },
+    {
+      value: 'batch',
+      label: (
+        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <span>{ui.navA4Report}</span>
+          <AnimatePresence mode="wait" initial={false}>
+            {pulsing ? (
+              <motion.span
+                key="pulse"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.16 }}
+                className="inline-flex items-center gap-1 rounded-full bg-[#10B981]/15 px-1.5 py-px text-[11px] font-semibold text-[#047857]"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+                <span>{ui.dockPulseAdded}</span>
+              </motion.span>
+            ) : (
+              <motion.span
+                key="count"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.16 }}
+                className="font-data text-[12px] tabular-nums opacity-70"
+              >
+                ({reportCount})
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </span>
+      ),
+    },
+  ];
+
+  const langItems: MenuEntry[] = LOCALE_LIST.map((item) => ({
+    label: (
+      <span className="flex w-full items-center justify-between gap-3">
+        <span className="flex min-w-0 items-baseline gap-2">
+          <span className="truncate">{item.nativeLabel}</span>
+          {lang !== 'en' && item.code !== 'en' && (
+            <span className="text-[11px] font-normal text-[#9CA3AF]">{item.englishLabel}</span>
+          )}
+        </span>
+        {item.code === lang && (
+          <Check className="h-3.5 w-3.5 shrink-0 text-[#6366F1]" strokeWidth={2.4} />
+        )}
+      </span>
+    ),
+    onSelect: () => onSelectLang(item.code),
+  }));
+
+  return (
+    <div
+      data-theme="light"
+      className="glisse-dock no-print fixed top-4 left-1/2 z-50 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-2.5"
+      style={
+        {
+          '--lg-foreground': 'rgba(15, 17, 21, 0.92)',
+          '--lg-fill': '#6366F1',
+        } as React.CSSProperties
+      }
+    >
+      <nav aria-label={ui.ariaPrimaryNav} className="flex items-center gap-2.5">
+      {/* Main Liquid Glass Capsule — three segments under one glass thumb */}
+      <SegmentedControl
+        ref={segmentedRef}
+        aria-label={ui.ariaPrimaryNav}
+        size="lg"
+        items={segments}
+        value={mode}
+        onValueChange={(v) => onChangeMode(v as AppMode)}
+      />
+
+      {/* Right orb 1: Quick search */}
+      <DelayedTooltip content={ui.dockSearchTooltip} shortcut="⌘K" side="bottom">
+        <Button
+          size="lg"
+          icon={<Search strokeWidth={1.8} />}
+          aria-label={ui.dockSearchTooltip}
+          onClick={onOpenCommandPalette}
+        />
+      </DelayedTooltip>
+
+      {/* Right orb 2: 9-language selector, opening as a glass menu */}
+      <DelayedTooltip content={ui.ariaToggleLang} side="bottom">
+        <Menu
+          aria-label={ui.ariaToggleLang}
+          align="end"
+          icon={<Globe strokeWidth={1.8} />}
+          items={langItems}
+        />
+      </DelayedTooltip>
+      </nav>
+    </div>
+  );
+}
