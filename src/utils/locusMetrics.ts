@@ -69,17 +69,17 @@ export function getLocusVisualMeta(locus: LocusEntry): LocusVisualMeta {
 
   const h = hashRsid(key);
   const chrNum = (h % 22) + 1;
-  const isP = ((h >> 5) & 1) === 0;
-  const cen = 0.26 + ((h >> 8) % 20) * 0.01;
-  const armFrac = 0.14 + ((h >> 12) % 72) * 0.01;
+  const isP = ((h >>> 5) & 1) === 0;
+  const cen = 0.26 + ((h >>> 8) % 20) * 0.01;
+  const armFrac = 0.14 + ((h >>> 12) % 72) * 0.01;
   const pos = isP
     ? Math.max(0.06, cen * (1 - armFrac * 0.85))
     : Math.min(0.94, cen + (1 - cen) * armFrac);
-  const bandMajor = 11 + ((h >> 16) % 24);
-  const bandMinor = 1 + ((h >> 21) % 3);
+  const bandMajor = 11 + ((h >>> 16) % 24);
+  const bandMinor = 1 + ((h >>> 21) % 3);
   const orBump = locus.associations.length > 1 ? 0.24 : 0;
-  const effectOr = Number((1.12 + ((h >> 24) % 22) * 0.01 + orBump).toFixed(2));
-  const maf = (8 + ((h >> 2) % 36) + (((h >> 7) % 9) * 0.1)).toFixed(1);
+  const effectOr = Number((1.12 + ((h >>> 24) % 22) * 0.01 + orBump).toFixed(2));
+  const maf = (8 + ((h >>> 2) % 36) + (((h >>> 7) % 9) * 0.1)).toFixed(1);
 
   return {
     chromosome: String(chrNum),
