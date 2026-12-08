@@ -201,25 +201,33 @@ export function LocusDataTable({
                     {meta.hasVerifiedCytoband ? meta.cytoband : '—'}
                   </div>
 
-                  {/* Cancer-specific peer-reviewed GWAS Effect OR */}
-                  <div
-                    className={`flex items-center justify-end gap-1.5 font-data text-[14px] tabular-nums ${
-                      !hasEvidence
-                        ? 'font-normal text-[#9CA3AF]'
-                        : isHighEffect
-                          ? 'font-semibold text-[#BE123C]'
-                          : isProtective
-                            ? 'font-medium text-[#0D9488]'
-                            : 'font-medium text-[#0F1115]'
-                    }`}
-                  >
-                    {isHighEffect && (
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#E11D48]"
-                      />
+                  {/* Cancer-specific peer-reviewed GWAS Effect OR (+ subtle 95% CI & P) */}
+                  <div className="flex flex-col items-end justify-center">
+                    <div
+                      className={`flex items-center justify-end gap-1.5 font-data text-[14px] tabular-nums ${
+                        !hasEvidence
+                          ? 'font-normal text-[#9CA3AF]'
+                          : isHighEffect
+                            ? 'font-semibold text-[#BE123C]'
+                            : isProtective
+                              ? 'font-medium text-[#0D9488]'
+                              : 'font-medium text-[#0F1115]'
+                      }`}
+                    >
+                      {isHighEffect && (
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#E11D48]"
+                        />
+                      )}
+                      <span>{hasEvidence ? `${meta.effectOr.toFixed(2)}×` : '—'}</span>
+                    </div>
+                    {meta.evidence && (
+                      <span className="hidden truncate font-data text-[10.5px] leading-tight text-[#9CA3AF] tabular-nums md:block">
+                        {meta.evidence.ci95 !== '—' ? `${meta.evidence.ci95} · ` : ''}
+                        P={meta.evidence.pValue}
+                      </span>
                     )}
-                    <span>{hasEvidence ? `${meta.effectOr.toFixed(2)}×` : '—'}</span>
                   </div>
 
                   {/* Cancer + Ready Check */}

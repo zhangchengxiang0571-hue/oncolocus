@@ -1,6 +1,10 @@
 import * as XLSX from 'xlsx';
 import { formatSexLabel, type UIStrings } from '../i18n/ui';
-import { getLocusVisualMeta, isPalindromicGenotype } from './locusMetrics';
+import {
+  assessStrandAlignment,
+  getLocusVisualMeta,
+  isPalindromicGenotype,
+} from './locusMetrics';
 import type {
   BatchMatchResult,
   ImportedLocusRow,
@@ -292,6 +296,19 @@ export function matchImportedLoci(
       cancerMap.set(assoc.cancerId, lociByRsid);
 
       const sampleGeno = appliesRowAnnotation && row.sampleGenotype ? row.sampleGenotype : '—';
+      const meta = getLocusVisualMeta(locus.rsid, assoc.cancerId);
+      const ev = meta.evidence;
+      const strandStatus = assessStrandAlignment(
+        sampleGeno,
+        refGenotype,
+        ev?.effectAllele,
+        ev?.nonEffectAllele
+      );
+      const isPalindromic =
+        strandStatus === 'palindromic' ||
+        isPalindromicGenotype(sampleGeno) ||
+        isPalindromicGenotype(refGenotype);
+
       const item: MatchedLocusItem = {
         rsid: locus.rsid,
         gene: isExplicit && row.geneRaw ? row.geneRaw : assoc.gene,
@@ -303,7 +320,8 @@ export function matchImportedLoci(
           ? translateSourceLocation(row.sourceLocationRaw, assoc.sourceLocation, kb.lang)
           : assoc.sourceLocation,
         sheetName: row.sheetName,
-        isPalindromic: isPalindromicGenotype(sampleGeno) || isPalindromicGenotype(refGenotype),
+        isPalindromic,
+        strandStatus,
       };
 
       // Keep the best row per (cancer, rsID): an annotated beat an unannotated one.
@@ -347,9 +365,11 @@ export function matchImportedLoci(
   }
 
   const palindromicRsids = new Set<string>();
+  const reverseStrandRsids = new Set<string>();
   for (const g of matchedCancers) {
     for (const loc of g.loci) {
       if (loc.isPalindromic) palindromicRsids.add(loc.rsid.toLowerCase());
+      if (loc.strandStatus === 'reverse_complement') reverseStrandRsids.add(loc.rsid.toLowerCase());
     }
   }
 
@@ -360,6 +380,7 @@ export function matchImportedLoci(
     unmatchedRsids: Array.from(unmatchedSet),
     matchedCancers,
     palindromicCount: palindromicRsids.size,
+    reverseStrandCount: reverseStrandRsids.size,
   };
 }
 
@@ -573,14 +594,23 @@ export function parsePastedLociText(rawText: string, sheetName: string): ParsedS
   ];
 }
 
-/** Export the cleaned, matched (and checked) locus rows to a local .xlsx workbook. */
-export function exportMatchedDetailsExcel(
+function formatStrandQcLabel(loc: MatchedLocusItem): string {
+  if (loc.strandStatus === 'reverse_complement') {
+    return 'Suspected Reverse Strand (-) — Verify Orientation';
+  }
+  if (loc.isPalindromic || loc.strandStatus === 'palindromic') {
+    return 'Palindromic A/T·C/G — Verify Strand';
+  }
+  if (loc.strandStatus === 'forward_match') {
+    return 'Forward (+) Matched';
+  }
+  return '—';
+}
+
+function buildExportMatrix(
   groups: MatchedCancerGroup[],
-  ui: UIStrings,
-  lang: Language
-): void {
-  const isZhTw = lang === 'zh-TW';
-  const isZh = lang === 'zh';
+  ui: UIStrings
+): { headers: string[]; rows: string[][] } {
   const headers = [
     ui.reportColCancer,
     ui.reportColSex,
@@ -589,19 +619,25 @@ export function exportMatchedDetailsExcel(
     ui.reportColSampleResult,
     ui.reportColRefResult,
     ui.reportColRiskHint,
-    'GRCh38 Cytoband',
-    'GWAS OR (EA/NEA · Citation)',
-    'Strand QC',
+    'GRCh38_Cytoband',
+    'REF_ALT_Forward',
+    'Effect_Allele',
+    'GWAS_OR',
+    'CI_95',
+    'P_Value',
+    'Population_Ancestry',
+    'Citation_PMID_DOI',
+    'Strand_QC',
     ui.reportColSource,
   ];
 
-  const dataRows: string[][] = [];
+  const rows: string[][] = [];
   for (const g of groups) {
     const sexLabel = formatSexLabel(g.cancer.applicableSex, ui);
     for (const loc of g.loci) {
       const meta = getLocusVisualMeta(loc.rsid, g.cancer.id);
       const ev = meta.evidence;
-      dataRows.push([
+      rows.push([
         g.cancer.name,
         sexLabel,
         loc.gene,
@@ -610,28 +646,50 @@ export function exportMatchedDetailsExcel(
         loc.referenceGenotype,
         loc.riskDisplay,
         meta.hasVerifiedCytoband ? meta.cytoband : '—',
-        ev
-          ? `OR ${ev.effectOr.toFixed(2)} (${ev.effectAllele}/${ev.nonEffectAllele}${ev.ci95 !== '—' ? `, 95% CI ${ev.ci95}` : ''}; ${ev.citation})`
-          : '—',
-        loc.isPalindromic ? 'Palindromic A/T·C/G (Verify Strand)' : 'OK',
+        ev ? `${ev.nonEffectAllele}>${ev.effectAllele}` : '—',
+        ev ? ev.effectAllele : '—',
+        ev ? ev.effectOr.toFixed(2) : '—',
+        ev ? ev.ci95 : '—',
+        ev ? ev.pValue : '—',
+        ev ? ev.ancestry : '—',
+        ev ? ev.citation : '—',
+        formatStrandQcLabel(loc),
         loc.sourceLocation,
       ]);
     }
   }
+  return { headers, rows };
+}
 
-  const ws = XLSX.utils.aoa_to_sheet([headers, ...dataRows]);
+/** Export the cleaned, matched (and checked) locus rows to a local .xlsx workbook. */
+export function exportMatchedDetailsExcel(
+  groups: MatchedCancerGroup[],
+  ui: UIStrings,
+  lang: Language
+): void {
+  const isZhTw = lang === 'zh-TW';
+  const isZh = lang === 'zh';
+  const { headers, rows } = buildExportMatrix(groups, ui);
+
+  const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
   ws['!cols'] = [
-    { wch: 24 },
+    { wch: 22 },
+    { wch: 12 },
+    { wch: 14 },
+    { wch: 14 },
+    { wch: 14 },
+    { wch: 14 },
     { wch: 14 },
     { wch: 16 },
-    { wch: 16 },
-    { wch: 16 },
     { wch: 14 },
+    { wch: 12 },
+    { wch: 10 },
     { wch: 16 },
     { wch: 16 },
-    { wch: 36 },
+    { wch: 26 },
     { wch: 24 },
-    { wch: 20 },
+    { wch: 30 },
+    { wch: 16 },
   ];
 
   const wb = XLSX.utils.book_new();
@@ -649,4 +707,39 @@ export function exportMatchedDetailsExcel(
         ? `OncoLocus_匹配位点明细_${dateTag}.xlsx`
         : `OncoLocus_Matched_Loci_${dateTag}.xlsx`
   );
+}
+
+function csvEscape(cell: string): string {
+  if (/[",\n\r]/.test(cell)) {
+    return `"${cell.replace(/"/g, '""')}"`;
+  }
+  return cell;
+}
+
+/** Export atomic research-grade CSV (UTF-8 BOM) ready for R / Python downstream analysis. */
+export function exportMatchedDetailsCsv(
+  groups: MatchedCancerGroup[],
+  ui: UIStrings,
+  lang: Language
+): void {
+  const isZhTw = lang === 'zh-TW';
+  const isZh = lang === 'zh';
+  const { headers, rows } = buildExportMatrix(groups, ui);
+  const csvBody = [headers, ...rows]
+    .map((row) => row.map((cell) => csvEscape(cell)).join(','))
+    .join('\r\n');
+  const blob = new Blob([`\uFEFF${csvBody}`], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const dateTag = new Date().toISOString().slice(0, 10);
+  a.href = url;
+  a.download = isZhTw
+    ? `OncoLocus_匹配位點明細_${dateTag}.csv`
+    : isZh
+      ? `OncoLocus_匹配位点明细_${dateTag}.csv`
+      : `OncoLocus_Matched_Loci_${dateTag}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }

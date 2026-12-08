@@ -127,6 +127,12 @@ export interface ParsedSheet {
   rows: ImportedLocusRow[];
 }
 
+export type StrandAlignmentStatus =
+  | 'forward_match'
+  | 'palindromic'
+  | 'reverse_complement'
+  | 'unverified';
+
 export interface MatchedLocusItem {
   rsid: string;
   gene: string;
@@ -138,6 +144,8 @@ export interface MatchedLocusItem {
   sheetName: string;
   /** True when the sample or reference genotype is a palindromic A/T or C/G SNP requiring strand QC. */
   isPalindromic?: boolean;
+  /** Forward (+) strand alignment QC result for the sample genotype. */
+  strandStatus?: StrandAlignmentStatus;
 }
 
 export interface MatchedCancerGroup {
@@ -156,6 +164,7 @@ export interface BatchMatchResult {
   unmatchedRsids: string[];
   matchedCancers: MatchedCancerGroup[];
   palindromicCount?: number;
+  reverseStrandCount?: number;
 }
 
 export interface SubjectInfo {

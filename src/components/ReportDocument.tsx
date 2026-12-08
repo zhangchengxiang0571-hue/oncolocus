@@ -302,13 +302,22 @@ export function ReportDocument({
                       : ` (${matchResult.palindromicCount} palindromic SNP(s) flagged below)`}
                 </span>
               )}
+              {(matchResult.reverseStrandCount ?? 0) > 0 && (
+                <span className="ml-1.5 font-semibold text-[#BE123C]">
+                  {lang === 'zh'
+                    ? `（另检出 ${matchResult.reverseStrandCount} 个疑似反义链 (-) 基因型，请核对测序链向）`
+                    : lang === 'zh-TW'
+                      ? `（另檢出 ${matchResult.reverseStrandCount} 個疑似反義鏈 (-) 基因型，請核對定序鏈向）`
+                      : ` (${matchResult.reverseStrandCount} suspected reverse-strand (-) genotype(s) flagged)`}
+                </span>
+              )}
             </li>
             <li>
               {lang === 'zh'
-                ? '科研严谨性原则：明细表仅展示经核验的 GRCh38 染色体区段与对应癌种经同行评议的 GWAS 统计量（效应等位基因、OR、95% CI、PMID）；未核验项统一以 “—” 留空，不展示算法估算值，也不跨癌种复用 OR。'
+                ? '科研严谨性原则：明细表仅展示经核验的 GRCh38 染色体区段与对应癌种经同行评议的 GWAS 统计量（REF>ALT、OR、95% CI、P 值、研究人群与 PMID/DOI）；未核验项统一以 “—” 留空，不展示算法估算值，也不跨癌种复用 OR。'
                 : lang === 'zh-TW'
-                  ? '科研嚴謹性原則：明細表僅展示經核驗之 GRCh38 染色體區段與對應癌種經同儕審查之 GWAS 統計量（效應對偶基因、OR、95% CI、PMID）；未核驗項統一以「—」留空，不展示演算法推估值，亦不跨癌種複用 OR。'
-                  : 'Scientific rigor policy: Detail tables display only verified GRCh38 cytogenetic bands and cancer-specific peer-reviewed GWAS statistics (EA/NEA, OR, 95% CI, PMID); unverified fields remain “—” with zero algorithmic estimation or cross-cancer OR reuse.'}
+                  ? '科研嚴謹性原則：明細表僅展示經核驗之 GRCh38 染色體區段與對應癌種經同儕審查之 GWAS 統計量（REF>ALT、OR、95% CI、P 值、研究族群與 PMID/DOI）；未核驗項統一以「—」留空，不展示演算法推估值，亦不跨癌種複用 OR。'
+                  : 'Scientific rigor policy: Detail tables display only verified GRCh38 cytogenetic bands and cancer-specific peer-reviewed GWAS statistics (REF>ALT, OR, 95% CI, P-value, ancestry, and PMID/DOI); unverified fields remain “—” with zero estimation or cross-cancer OR reuse.'}
             </li>
           </ul>
         </div>
@@ -456,14 +465,28 @@ export function ReportDocument({
                           </td>
                           <td className="whitespace-nowrap px-3 py-2 font-mono text-xs font-semibold text-[#14191F]">
                             <span>{loc.sampleGenotype}</span>
-                            {loc.isPalindromic && (
+                            {loc.strandStatus === 'reverse_complement' ? (
+                              <span
+                                title="Suspected reverse (-) strand complement — verify orientation"
+                                className="ml-1 rounded bg-[#FFE4E6] px-1 py-0.5 text-[10px] font-medium text-[#BE123C]"
+                              >
+                                {lang === 'zh' ? '反链?' : lang === 'zh-TW' ? '反鏈?' : '(-)?'}
+                              </span>
+                            ) : loc.isPalindromic ? (
                               <span
                                 title="Palindromic A/T or C/G SNP — verify strand orientation"
                                 className="ml-1 rounded bg-[#FEF3C7] px-1 py-0.5 text-[10px] font-medium text-[#B45309]"
                               >
                                 A/T·C/G
                               </span>
-                            )}
+                            ) : loc.strandStatus === 'forward_match' ? (
+                              <span
+                                title="Forward (+) strand matched"
+                                className="ml-1 text-[10px] font-normal text-[#047857]"
+                              >
+                                (+)
+                              </span>
+                            ) : null}
                           </td>
                           <td className="whitespace-nowrap px-3 py-2 font-mono text-xs text-[#5E6873]">
                             {loc.referenceGenotype}
@@ -473,12 +496,26 @@ export function ReportDocument({
                           </td>
                           <td className="px-3 py-2 font-mono text-[11px] leading-[1.45] text-[#374151]">
                             {meta.hasVerifiedCytoband ? (
-                              <div>
-                                <span className="font-semibold text-[#14191F]">{meta.cytoband}</span>
+                              <div className="space-y-0.5">
+                                <div>
+                                  <span className="font-semibold text-[#14191F]">{meta.cytoband}</span>
+                                  {ev ? (
+                                    <span className="ml-1.5 text-[10.5px] text-[#5E6873]">
+                                      {ev.nonEffectAllele}&gt;{ev.effectAllele} (+)
+                                    </span>
+                                  ) : null}
+                                </div>
                                 {ev ? (
-                                  <div className="text-[10.5px] text-[#5E6873]">
-                                    OR {ev.effectOr.toFixed(2)} ({ev.effectAllele}/{ev.nonEffectAllele}) · {ev.citation}
-                                  </div>
+                                  <>
+                                    <div className="text-[10.5px] text-[#374151]">
+                                      OR {ev.effectOr.toFixed(2)}
+                                      {ev.ci95 !== '—' ? ` (95% CI: ${ev.ci95})` : ''}
+                                      {ev.pValue ? `, P=${ev.pValue}` : ''}
+                                    </div>
+                                    <div className="text-[10px] text-[#5E6873]">
+                                      {ev.ancestry} · {ev.citation}
+                                    </div>
+                                  </>
                                 ) : null}
                               </div>
                             ) : (

@@ -25,6 +25,7 @@ import { SPRINGS, EASINGS } from '../lib/motion';
 import {
   buildSampleSheets,
   downloadExcelTemplate,
+  exportMatchedDetailsCsv,
   exportMatchedDetailsExcel,
   matchImportedLoci,
   parsePastedLociText,
@@ -33,7 +34,11 @@ import {
 import { BatchTraceAccordion } from './BatchTraceAccordion';
 import { DelayedTooltip } from './DelayedTooltip';
 import { DnaHelix } from '../ui/DnaHelix';
-import { REFERENCE_GENOME_BUILD } from '../utils/locusMetrics';
+import {
+  assessStrandAlignment,
+  getLocusVisualMeta,
+  REFERENCE_GENOME_BUILD,
+} from '../utils/locusMetrics';
 import { ReportDocument, type ReportVisibleSections } from './ReportDocument';
 
 interface A4ProofingStudioProps {
@@ -202,16 +207,46 @@ export function A4ProofingStudio({
   };
 
   const pastedPreview = useMemo(() => {
-    if (!pasteText.trim()) return { count: 0, genotypeCount: 0, sheets: [] as ParsedSheet[] };
+    if (!pasteText.trim()) {
+      return {
+        count: 0,
+        genotypeCount: 0,
+        forwardCount: 0,
+        palindromicCount: 0,
+        reverseCount: 0,
+        sheets: [] as ParsedSheet[],
+      };
+    }
     const sheetName = lang === 'zh' ? '粘贴位点' : lang === 'zh-TW' ? '貼上位點' : 'Pasted Loci';
     const parsed = parsePastedLociText(pasteText, sheetName);
     const rows = parsed[0]?.rows ?? [];
+    let forwardCount = 0;
+    let palindromicCount = 0;
+    let reverseCount = 0;
+    for (const r of rows) {
+      if (!r.sampleGenotype) continue;
+      const locus = kb.loci[r.rsid.toLowerCase()];
+      const primaryAssoc = locus?.associations[0];
+      const ev = primaryAssoc ? getLocusVisualMeta(r.rsid, primaryAssoc.cancerId).evidence : null;
+      const st = assessStrandAlignment(
+        r.sampleGenotype,
+        primaryAssoc?.referenceGenotype,
+        ev?.effectAllele,
+        ev?.nonEffectAllele
+      );
+      if (st === 'forward_match') forwardCount++;
+      else if (st === 'palindromic') palindromicCount++;
+      else if (st === 'reverse_complement') reverseCount++;
+    }
     return {
       count: rows.length,
       genotypeCount: rows.filter((r) => Boolean(r.sampleGenotype)).length,
+      forwardCount,
+      palindromicCount,
+      reverseCount,
       sheets: parsed,
     };
-  }, [pasteText, lang]);
+  }, [pasteText, lang, kb]);
 
   const handleSubmitPaste = () => {
     if (pastedPreview.count === 0) return;
@@ -462,6 +497,37 @@ export function A4ProofingStudio({
                 }
                 className="mt-3 min-h-[124px] flex-1 resize-none rounded-[8px] border border-black/[0.08] bg-[#FAFAFA] px-3.5 py-2.5 font-data text-[13px] leading-[1.65] text-[#0F1115] placeholder:text-[#9CA3AF] transition-[border-color,background-color,box-shadow] duration-150 focus:border-[#6366F1]/50 focus:bg-white focus:ring-2 focus:ring-[#6366F1]/12 focus:outline-none"
               />
+              {pastedPreview.genotypeCount > 0 && (
+                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-data text-[11.5px]">
+                  {pastedPreview.forwardCount > 0 && (
+                    <span className="text-[#047857]">
+                      {lang === 'zh'
+                        ? `✓ ${pastedPreview.forwardCount} 个符合正链 (+)`
+                        : lang === 'zh-TW'
+                          ? `✓ ${pastedPreview.forwardCount} 個符合正鏈 (+)`
+                          : `✓ ${pastedPreview.forwardCount} forward (+) matched`}
+                    </span>
+                  )}
+                  {pastedPreview.palindromicCount > 0 && (
+                    <span className="text-[#B45309]">
+                      {lang === 'zh'
+                        ? `⚠ ${pastedPreview.palindromicCount} 个回文 A/T·C/G 需复核链向`
+                        : lang === 'zh-TW'
+                          ? `⚠ ${pastedPreview.palindromicCount} 個迴文 A/T·C/G 需複核鏈向`
+                          : `⚠ ${pastedPreview.palindromicCount} palindromic A/T·C/G`}
+                    </span>
+                  )}
+                  {pastedPreview.reverseCount > 0 && (
+                    <span className="font-medium text-[#BE123C]">
+                      {lang === 'zh'
+                        ? `✕ ${pastedPreview.reverseCount} 个疑似反义链 (-) 互补碱基`
+                        : lang === 'zh-TW'
+                          ? `✕ ${pastedPreview.reverseCount} 個疑似反義鏈 (-) 互補鹼基`
+                          : `✕ ${pastedPreview.reverseCount} suspected reverse (-) strand`}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
 
             <div className="mt-4 flex items-center justify-between gap-3 border-t border-black/[0.06] pt-4">
@@ -874,18 +940,32 @@ export function A4ProofingStudio({
               </span>
             </button>
 
-            <button
-              type="button"
-              disabled={!reportResult || reportResult.matchedCancers.length === 0}
-              onClick={() =>
-                reportResult &&
-                exportMatchedDetailsExcel(reportResult.matchedCancers, ui, lang)
-              }
-              className="flex h-9 w-full items-center justify-center gap-1.5 rounded-full border border-black/[0.10] bg-white px-4 text-[13px] font-medium text-[#0F1115] transition-colors hover:bg-[#F7F7F8] disabled:opacity-40"
-            >
-              <FileDown className="h-3.5 w-3.5 text-[#6B7280]" strokeWidth={1.65} />
-              <span>{ui.exportMatchedExcel}</span>
-            </button>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                disabled={!reportResult || reportResult.matchedCancers.length === 0}
+                onClick={() =>
+                  reportResult &&
+                  exportMatchedDetailsExcel(reportResult.matchedCancers, ui, lang)
+                }
+                className="flex h-9 items-center justify-center gap-1.5 rounded-full border border-black/[0.10] bg-white px-3 text-[12.5px] font-medium text-[#0F1115] transition-colors hover:bg-[#F7F7F8] disabled:opacity-40"
+              >
+                <FileDown className="h-3.5 w-3.5 shrink-0 text-[#6B7280]" strokeWidth={1.65} />
+                <span className="truncate">.xlsx</span>
+              </button>
+              <button
+                type="button"
+                disabled={!reportResult || reportResult.matchedCancers.length === 0}
+                onClick={() =>
+                  reportResult &&
+                  exportMatchedDetailsCsv(reportResult.matchedCancers, ui, lang)
+                }
+                className="flex h-9 items-center justify-center gap-1.5 rounded-full border border-black/[0.10] bg-white px-3 text-[12.5px] font-medium text-[#0F1115] transition-colors hover:bg-[#F7F7F8] disabled:opacity-40"
+              >
+                <FileDown className="h-3.5 w-3.5 shrink-0 text-[#6B7280]" strokeWidth={1.65} />
+                <span className="truncate">.csv (R/Py)</span>
+              </button>
+            </div>
           </div>
         </aside>
 

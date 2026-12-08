@@ -336,6 +336,28 @@ const CURATED_LOCUS_META: Record<string, CuratedLocusRecord> = {
 };
 
 /**
+ * Resolves a curated citation string (`PMID: ...`, `PMC...`, `DOI: ...`) into a
+ * direct clickable PubMed / PMC / DOI URL. Returns null for non-identifier strings.
+ */
+export function getCitationUrl(citation: string | undefined): string | null {
+  if (!citation) return null;
+  const pmid = citation.match(/PMID:\s*(\d+)/i);
+  if (pmid) return `https://pubmed.ncbi.nlm.nih.gov/${pmid[1]}/`;
+  const pmc = citation.match(/\b(PMC\d+)\b/i);
+  if (pmc) return `https://pmc.ncbi.nlm.nih.gov/articles/${pmc[1].toUpperCase()}/`;
+  const doi = citation.match(/DOI:\s*(10\.[^\s;]+)/i);
+  if (doi) return `https://doi.org/${doi[1]}`;
+  return null;
+}
+
+const COMPLEMENT_BASE: Record<string, string> = {
+  A: 'T',
+  T: 'A',
+  C: 'G',
+  G: 'C',
+};
+
+/**
  * Detects palindromic SNP genotypes (A/T or C/G) whose strand orientation
  * cannot be inferred from allele letters alone during batch Excel matching.
  */
@@ -343,6 +365,51 @@ export function isPalindromicGenotype(genotype: string | undefined): boolean {
   if (!genotype) return false;
   const cleaned = genotype.replace(/[^ACGT]/gi, '').toUpperCase();
   return cleaned === 'AT' || cleaned === 'TA' || cleaned === 'CG' || cleaned === 'GC';
+}
+
+/**
+ * Evaluates whether a sample genotype aligns with the expected forward (+) strand
+ * alleles (from curated EA/NEA and/or panel reference genotype), is a palindromic
+ * A/T or C/G variant, or matches only after Watson-Crick reverse-complementation.
+ */
+export function assessStrandAlignment(
+  sampleGenotype: string | undefined,
+  referenceGenotype: string | undefined,
+  effectAllele?: string,
+  nonEffectAllele?: string
+): 'forward_match' | 'palindromic' | 'reverse_complement' | 'unverified' {
+  if (!sampleGenotype || sampleGenotype === '—') return 'unverified';
+  const sampleBases = sampleGenotype.replace(/[^ACGT]/gi, '').toUpperCase().split('');
+  if (sampleBases.length === 0) return 'unverified';
+
+  if (isPalindromicGenotype(sampleGenotype)) return 'palindromic';
+  if (effectAllele && nonEffectAllele && isPalindromicGenotype(`${effectAllele}${nonEffectAllele}`)) {
+    return 'palindromic';
+  }
+
+  const expected = new Set<string>();
+  if (effectAllele && /^[ACGT]$/i.test(effectAllele)) expected.add(effectAllele.toUpperCase());
+  if (nonEffectAllele && /^[ACGT]$/i.test(nonEffectAllele)) expected.add(nonEffectAllele.toUpperCase());
+  if (referenceGenotype) {
+    for (const ch of referenceGenotype.replace(/[^ACGT]/gi, '').toUpperCase()) {
+      expected.add(ch);
+    }
+  }
+  if (expected.size === 0) return 'unverified';
+
+  if (expected.size >= 2) {
+    const allMatchForward = sampleBases.every((b) => expected.has(b));
+    if (allMatchForward) return 'forward_match';
+    const allMatchComplement = sampleBases.every((b) => expected.has(COMPLEMENT_BASE[b] ?? ''));
+    if (allMatchComplement) return 'reverse_complement';
+    return 'unverified';
+  }
+
+  const [refBase] = Array.from(expected);
+  const compBase = COMPLEMENT_BASE[refBase];
+  if (sampleBases.includes(refBase)) return 'forward_match';
+  if (sampleBases.every((b) => b === compBase)) return 'reverse_complement';
+  return 'unverified';
 }
 
 export function getLocusVisualMeta(
