@@ -320,6 +320,15 @@ export interface UIStrings {
   sampleSheetFull: string;
   sampleSheetOnly: string;
   sampleSheetNotes: string;
+  /** v1.0.3 Polish keys */
+  proofingExportExcel: string;
+  proofingExportCsv: string;
+  proofingExportCsvTooltip: string;
+  reportColGeneLocus: string;
+  reportColSampleShort: string;
+  reportColRefShort: string;
+  reportColGrch38Band: string;
+  reportColGwasEvidence: string;
 }
 
 export type BaseLanguage = 'zh' | 'en';
@@ -633,6 +642,14 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     sampleSheetFull: '示例 · 完整位点表',
     sampleSheetOnly: '示例 · 仅 rsID',
     sampleSheetNotes: '说明',
+    proofingExportExcel: '导出 Excel',
+    proofingExportCsv: '导出 CSV',
+    proofingExportCsvTooltip: '导出明细 CSV（适用于 R / Python 下游分析）',
+    reportColGeneLocus: '基因 / 位点',
+    reportColSampleShort: '样本基因型',
+    reportColRefShort: '参考型',
+    reportColGrch38Band: 'GRCh38 定位',
+    reportColGwasEvidence: 'GWAS 证据与溯源',
   },
   en: {
     brandName: APP_BRAND.en,
@@ -942,6 +959,14 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     proofingExportDone: 'Exported',
     proofingPageCount: (current: number, total: number) =>
       `${String(current).padStart(2, '0')} / ${String(total).padStart(2, '0')}`,
+    proofingExportExcel: 'Export Excel',
+    proofingExportCsv: 'Export CSV',
+    proofingExportCsvTooltip: 'Export matched CSV (for R / Python downstream analysis)',
+    reportColGeneLocus: 'Gene / Locus',
+    reportColSampleShort: 'Sample',
+    reportColRefShort: 'Ref',
+    reportColGrch38Band: 'GRCh38 Band',
+    reportColGwasEvidence: 'GWAS Evidence & Citation',
   },
 };
 

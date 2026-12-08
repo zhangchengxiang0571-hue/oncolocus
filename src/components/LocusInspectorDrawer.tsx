@@ -8,7 +8,13 @@ import type { KnowledgeBase, LocusEntry } from '../types/knowledge';
 import { SPRINGS } from '../lib/motion';
 import { BilingualText } from '../ui/BilingualText';
 import { CopyButton } from '../ui/CopyButton';
-import { buildGaussianPaths, getCitationUrl, getLocusVisualMeta } from '../utils/locusMetrics';
+import {
+  buildGaussianPaths,
+  formatAncestryLabel,
+  formatPValue,
+  getCitationUrl,
+  getLocusVisualMeta,
+} from '../utils/locusMetrics';
 import { AnimatedOrValue } from './AnimatedOrValue';
 
 interface LocusInspectorDrawerProps {
@@ -371,7 +377,11 @@ export function LocusInspectorDrawer({
                   <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 rounded-[8px] border border-black/[0.06] bg-[#F7F7F8]/70 px-3.5 py-2.5 text-[11.5px]">
                     <div>
                       <dt className="text-[#71717A]">
-                        {lang === 'zh' ? '变异等位基因 (REF > ALT · 正链)' : lang === 'zh-TW' ? '變異對偶基因 (REF > ALT · 正鏈)' : 'Variant (REF > ALT · +)'}
+                        {lang === 'zh'
+                          ? '变异等位基因（正链 +）'
+                          : lang === 'zh-TW'
+                            ? '變異對偶基因（正鏈 +）'
+                            : 'Variant (REF > ALT · +)'}
                       </dt>
                       <dd className="mt-0.5 font-data font-semibold text-[#0F1115]">
                         {evidence.nonEffectAllele} &gt; {evidence.effectAllele}
@@ -384,18 +394,21 @@ export function LocusInspectorDrawer({
                       <dt className="text-[#71717A]">OR (95% CI) · P</dt>
                       <dd className="mt-0.5 font-data font-medium text-[#0F1115]">
                         {evidence.effectOr.toFixed(2)}
-                        {evidence.ci95 !== '—' ? ` (${evidence.ci95})` : ''} · P={evidence.pValue}
+                        {evidence.ci95 !== '—' ? ` (${evidence.ci95})` : ''} ·{' '}
+                        {formatPValue(evidence.pValue, lang)}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-[#71717A]">
-                        {lang === 'zh' ? '研究人群 (Population)' : lang === 'zh-TW' ? '研究族群 (Population)' : 'Study Ancestry'}
+                        {lang === 'zh' ? '研究人群' : lang === 'zh-TW' ? '研究族群' : 'Study Ancestry'}
                       </dt>
-                      <dd className="mt-0.5 font-medium text-[#0F1115]">{evidence.ancestry}</dd>
+                      <dd className="mt-0.5 font-medium text-[#0F1115]">
+                        {formatAncestryLabel(evidence.ancestry, lang)}
+                      </dd>
                     </div>
                     <div>
                       <dt className="text-[#71717A]">
-                        {lang === 'zh' ? '原始文献 (PMID / DOI)' : lang === 'zh-TW' ? '原始文獻 (PMID / DOI)' : 'Primary Citation'}
+                        {lang === 'zh' ? '原始文献' : lang === 'zh-TW' ? '原始文獻' : 'Primary Citation'}
                       </dt>
                       <dd className="mt-0.5 font-data font-medium">
                         {(() => {

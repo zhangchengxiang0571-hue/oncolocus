@@ -308,4 +308,12 @@ export const UI_ZH_TW: UIStrings = {
     sampleSheetFull: '示例 · 完整位點表',
     sampleSheetOnly: '示例 · 僅 rsID',
     sampleSheetNotes: '說明',
+    proofingExportExcel: '匯出 Excel',
+    proofingExportCsv: '匯出 CSV',
+    proofingExportCsvTooltip: '匯出明細 CSV（適用於 R / Python 下游分析）',
+    reportColGeneLocus: '基因 / 位點',
+    reportColSampleShort: '樣本基因型',
+    reportColRefShort: '參考型',
+    reportColGrch38Band: 'GRCh38 定位',
+    reportColGwasEvidence: 'GWAS 證據與溯源',
 };

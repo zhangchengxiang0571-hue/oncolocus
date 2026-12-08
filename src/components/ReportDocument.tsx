@@ -13,7 +13,12 @@ import { RiskBadge } from '../ui/RiskBadge';
 import { DnaHelix } from '../ui/DnaHelix';
 import { SequencingBarcodeRule } from '../ui/GenomicHelixArt';
 import { READING_WIDTH } from '../ui/tokens';
-import { getLocusVisualMeta, REFERENCE_GENOME_BUILD } from '../utils/locusMetrics';
+import {
+  formatAncestryLabel,
+  formatPValue,
+  getLocusVisualMeta,
+  REFERENCE_GENOME_BUILD,
+} from '../utils/locusMetrics';
 
 const REPORT_MEDICAL_SECTIONS = [
   { key: 'etiology', num: '01' },
@@ -439,16 +444,23 @@ export function ReportDocument({
                 {ui.reportMatchedLociTableTitle}
               </h3>
               <div className="overflow-x-auto">
-                <table className="academic-table text-left text-xs sm:text-[13px]">
-                  <thead className="text-[11.5px] font-semibold text-[#14191F]">
+                <table className="academic-table w-full table-fixed text-left text-xs sm:text-[13px]">
+                  <colgroup>
+                    <col className="w-[21%]" />
+                    <col className="w-[12%]" />
+                    <col className="w-[9%]" />
+                    <col className="w-[15%]" />
+                    <col className="w-[13%]" />
+                    <col className="w-[30%]" />
+                  </colgroup>
+                  <thead className="text-[11px] font-semibold text-[#14191F]">
                     <tr>
-                      <th className="px-3 py-2.5 text-left">{ui.reportColGene}</th>
-                      <th className="px-3 py-2.5 text-left">{ui.reportColRsid}</th>
-                      <th className="px-3 py-2.5 text-left">{ui.reportColSampleResult}</th>
-                      <th className="px-3 py-2.5 text-left">{ui.reportColRefResult}</th>
-                      <th className="px-3 py-2.5 text-left">{ui.reportColRiskHint}</th>
-                      <th className="px-3 py-2.5 text-left">GRCh38 / GWAS</th>
-                      <th className="px-3 py-2.5 text-left">{ui.reportColSource}</th>
+                      <th className="whitespace-nowrap px-2.5 py-2.5 text-left">{ui.reportColGeneLocus}</th>
+                      <th className="whitespace-nowrap px-2.5 py-2.5 text-left">{ui.reportColSampleShort}</th>
+                      <th className="whitespace-nowrap px-2.5 py-2.5 text-left">{ui.reportColRefShort}</th>
+                      <th className="whitespace-nowrap px-2.5 py-2.5 text-left">{ui.reportColRiskHint}</th>
+                      <th className="whitespace-nowrap px-2.5 py-2.5 text-left">{ui.reportColGrch38Band}</th>
+                      <th className="whitespace-nowrap px-2.5 py-2.5 text-left">{ui.reportColGwasEvidence}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -457,25 +469,32 @@ export function ReportDocument({
                       const ev = meta.evidence;
                       return (
                         <tr key={`${group.cancer.id}-${loc.rsid}`}>
-                          <td className="whitespace-nowrap px-3 py-2 font-mono text-xs font-semibold text-[#14191F]">
-                            {loc.gene}
+                          <td className="px-2.5 py-2.5 align-top">
+                            <div className="font-mono text-xs font-semibold leading-snug text-[#14191F]">
+                              {loc.gene}
+                            </div>
+                            <div className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                              <span className="font-mono text-[11px] font-semibold text-[#0E416D]">
+                                {loc.rsid}
+                              </span>
+                              <span className="text-[10px] text-[#71717A]">
+                                {formatSourceLocation(loc.sourceLocation, ui)}
+                              </span>
+                            </div>
                           </td>
-                          <td className="whitespace-nowrap px-3 py-2 font-mono text-xs font-semibold text-[#0E416D]">
-                            {loc.rsid}
-                          </td>
-                          <td className="whitespace-nowrap px-3 py-2 font-mono text-xs font-semibold text-[#14191F]">
+                          <td className="whitespace-nowrap px-2.5 py-2.5 align-top font-mono text-xs font-semibold text-[#14191F]">
                             <span>{loc.sampleGenotype}</span>
                             {loc.strandStatus === 'reverse_complement' ? (
                               <span
                                 title="Suspected reverse (-) strand complement — verify orientation"
-                                className="ml-1 rounded bg-[#FFE4E6] px-1 py-0.5 text-[10px] font-medium text-[#BE123C]"
+                                className="ml-1 rounded bg-[#FFE4E6] px-1 py-0.5 text-[9.5px] font-medium text-[#BE123C]"
                               >
                                 {lang === 'zh' ? '反链?' : lang === 'zh-TW' ? '反鏈?' : '(-)?'}
                               </span>
                             ) : loc.isPalindromic ? (
                               <span
                                 title="Palindromic A/T or C/G SNP — verify strand orientation"
-                                className="ml-1 rounded bg-[#FEF3C7] px-1 py-0.5 text-[10px] font-medium text-[#B45309]"
+                                className="ml-1 rounded bg-[#FEF3C7] px-1 py-0.5 text-[9.5px] font-medium text-[#B45309]"
                               >
                                 A/T·C/G
                               </span>
@@ -488,42 +507,50 @@ export function ReportDocument({
                               </span>
                             ) : null}
                           </td>
-                          <td className="whitespace-nowrap px-3 py-2 font-mono text-xs text-[#5E6873]">
+                          <td className="whitespace-nowrap px-2.5 py-2.5 align-top font-mono text-xs text-[#5E6873]">
                             {loc.referenceGenotype}
                           </td>
-                          <td className="px-3 py-2">
+                          <td className="whitespace-nowrap px-2.5 py-2.5 align-top">
                             <RiskBadge level={loc.riskLevel} label={loc.riskDisplay} />
                           </td>
-                          <td className="px-3 py-2 font-mono text-[11px] leading-[1.45] text-[#374151]">
+                          <td className="px-2.5 py-2.5 align-top font-mono text-[11px] leading-[1.45] text-[#374151]">
                             {meta.hasVerifiedCytoband ? (
-                              <div className="space-y-0.5">
-                                <div>
-                                  <span className="font-semibold text-[#14191F]">{meta.cytoband}</span>
-                                  {ev ? (
-                                    <span className="ml-1.5 text-[10.5px] text-[#5E6873]">
-                                      {ev.nonEffectAllele}&gt;{ev.effectAllele} (+)
-                                    </span>
-                                  ) : null}
-                                </div>
+                              <div>
+                                <div className="font-semibold text-[#14191F]">{meta.cytoband}</div>
                                 {ev ? (
-                                  <>
-                                    <div className="text-[10.5px] text-[#374151]">
-                                      OR {ev.effectOr.toFixed(2)}
-                                      {ev.ci95 !== '—' ? ` (95% CI: ${ev.ci95})` : ''}
-                                      {ev.pValue ? `, P=${ev.pValue}` : ''}
-                                    </div>
-                                    <div className="text-[10px] text-[#5E6873]">
-                                      {ev.ancestry} · {ev.citation}
-                                    </div>
-                                  </>
+                                  <div className="mt-0.5 text-[10.5px] text-[#5E6873]">
+                                    {ev.nonEffectAllele}&gt;{ev.effectAllele} (+)
+                                  </div>
                                 ) : null}
                               </div>
                             ) : (
                               <span className="text-[#9CA3AF]">—</span>
                             )}
                           </td>
-                          <td className="px-3 py-2 text-xs text-[#5E6873]">
-                            {formatSourceLocation(loc.sourceLocation, ui)}
+                          <td className="px-2.5 py-2.5 align-top text-[11px] leading-[1.45] text-[#374151]">
+                            {ev ? (
+                              <div className="space-y-0.5">
+                                <div className="font-mono text-[11px]">
+                                  <span className="font-semibold text-[#14191F]">
+                                    OR {ev.effectOr.toFixed(2)}
+                                  </span>
+                                  {ev.ci95 !== '—' ? (
+                                    <span className="ml-1 text-[#5E6873]">({ev.ci95})</span>
+                                  ) : null}
+                                  {ev.pValue ? (
+                                    <span className="text-[#5E6873]">
+                                      {' · '}
+                                      {formatPValue(ev.pValue, lang)}
+                                    </span>
+                                  ) : null}
+                                </div>
+                                <div className="break-words text-[10.5px] text-[#5E6873]">
+                                  {formatAncestryLabel(ev.ancestry, lang)} · {ev.citation}
+                                </div>
+                              </div>
+                            ) : (
+                              <span className="font-mono text-[#9CA3AF]">—</span>
+                            )}
                           </td>
                         </tr>
                       );

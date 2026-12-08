@@ -1,4 +1,5 @@
 import type { LocusEntry } from '../types/knowledge';
+import type { LocaleCode } from '../i18n/locales';
 
 export const REFERENCE_GENOME_BUILD = 'GRCh38 / hg38';
 
@@ -350,6 +351,44 @@ export function getCitationUrl(citation: string | undefined): string | null {
   return null;
 }
 
+/**
+ * Formats a GWAS P-value string without producing `P=<` syntax errors.
+ */
+export function formatPValue(pValue: string, lang: LocaleCode = 'zh'): string {
+  const trimmed = pValue.trim();
+  if (!trimmed || trimmed === '—') return '—';
+  if (/^[<>≤≥]/.test(trimmed)) return `P ${trimmed}`;
+  if (trimmed === 'GWAS-sig') {
+    if (lang === 'zh') return '达全基因组显著性';
+    if (lang === 'zh-TW') return '達全基因組顯著性';
+    return 'GWAS-sig';
+  }
+  return `P = ${trimmed}`;
+}
+
+const ANCESTRY_LOCALE_MAP: Record<string, { zh: string; 'zh-TW': string }> = {
+  European: { zh: '欧洲人群', 'zh-TW': '歐洲族群' },
+  'East Asian (Chinese)': { zh: '东亚人群（中国队列）', 'zh-TW': '東亞族群（華人佇列）' },
+  'East Asian (Japanese)': { zh: '东亚人群（日本队列）', 'zh-TW': '東亞族群（日本佇列）' },
+  'East Asian (Meta-analysis)': { zh: '东亚人群（Meta 分析）', 'zh-TW': '東亞族群（統合分析）' },
+  'Multi-ethnic (Meta-analysis)': { zh: '多人群（Meta 分析）', 'zh-TW': '多族群（統合分析）' },
+  'Multi-ethnic (East Asian & European)': { zh: '多人群（东亚与欧洲）', 'zh-TW': '多族群（東亞與歐洲）' },
+  'Multi-ethnic (Asian OR 1.33)': { zh: '多人群（亚洲人群 OR 1.33）', 'zh-TW': '多族群（亞洲族群 OR 1.33）' },
+  'Multi-ethnic (VA MVP Cohort)': { zh: '多人群（VA MVP 队列）', 'zh-TW': '多族群（VA MVP 佇列）' },
+};
+
+/**
+ * Maps English GWAS ancestry labels to localized Chinese labels for zh / zh-TW,
+ * falling back to the standard English label for other locales.
+ */
+export function formatAncestryLabel(ancestry: string, lang: LocaleCode): string {
+  if (lang === 'zh' || lang === 'zh-TW') {
+    const mapped = ANCESTRY_LOCALE_MAP[ancestry];
+    if (mapped) return mapped[lang];
+  }
+  return ancestry;
+}
+
 const COMPLEMENT_BASE: Record<string, string> = {
   A: 'T',
   T: 'A',
@@ -387,14 +426,33 @@ export function assessStrandAlignment(
     return 'palindromic';
   }
 
-  const expected = new Set<string>();
-  if (effectAllele && /^[ACGT]$/i.test(effectAllele)) expected.add(effectAllele.toUpperCase());
-  if (nonEffectAllele && /^[ACGT]$/i.test(nonEffectAllele)) expected.add(nonEffectAllele.toUpperCase());
+  const gwasBases = new Set<string>();
+  if (effectAllele && /^[ACGT]$/i.test(effectAllele)) gwasBases.add(effectAllele.toUpperCase());
+  if (nonEffectAllele && /^[ACGT]$/i.test(nonEffectAllele)) gwasBases.add(nonEffectAllele.toUpperCase());
+
+  const refBases = new Set<string>();
   if (referenceGenotype) {
     for (const ch of referenceGenotype.replace(/[^ACGT]/gi, '').toUpperCase()) {
-      expected.add(ch);
+      refBases.add(ch);
     }
   }
+
+  // When both GWAS EA/NEA are curated (non-palindromic biallelic), distinguish
+  // panel notation strand from true sample reverse-complement mismatches.
+  if (gwasBases.size === 2) {
+    if (sampleBases.every((b) => gwasBases.has(b))) return 'forward_match';
+    const gwasComp = new Set(Array.from(gwasBases, (b) => COMPLEMENT_BASE[b] ?? ''));
+    if (sampleBases.every((b) => gwasComp.has(b))) {
+      // If the panel reference genotype itself uses the complement alphabet (e.g. ref=TT for A>G),
+      // a sample on that same complement alphabet (e.g. CC) aligns with the panel strand.
+      const panelUsesComp =
+        refBases.size > 0 && Array.from(refBases).every((b) => gwasComp.has(b) && !gwasBases.has(b));
+      return panelUsesComp ? 'forward_match' : 'reverse_complement';
+    }
+    return 'unverified';
+  }
+
+  const expected = new Set<string>([...gwasBases, ...refBases]);
   if (expected.size === 0) return 'unverified';
 
   if (expected.size >= 2) {

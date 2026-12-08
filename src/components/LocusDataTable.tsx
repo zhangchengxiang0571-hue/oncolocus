@@ -6,7 +6,8 @@ import { getLocalizedCancerName, type LocaleCode } from '../i18n/locales';
 import type { CancerEntry, KnowledgeBase, LocusEntry } from '../types/knowledge';
 import { EASINGS } from '../lib/motion';
 import { BilingualText } from '../ui/BilingualText';
-import { getLocusVisualMeta } from '../utils/locusMetrics';
+import { DelayedTooltip } from './DelayedTooltip';
+import { formatAncestryLabel, formatPValue, getLocusVisualMeta } from '../utils/locusMetrics';
 
 export interface WorkbenchRow {
   locus: LocusEntry;
@@ -97,7 +98,7 @@ export function LocusDataTable({
   return (
     <section aria-label={ui.workbenchTitle} className="w-full">
       {/* Subtle monochrome column header */}
-      <div className="grid grid-cols-[minmax(0,1.45fr)_minmax(0,0.75fr)_minmax(0,0.55fr)_minmax(0,1.45fr)] items-center gap-3 border-b border-black/[0.08] px-3 py-3 text-[12px] font-medium tracking-[0.02em] text-[#6B7280]">
+      <div className="grid grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)_minmax(0,0.5fr)_minmax(0,1.65fr)] items-center gap-4 border-b border-black/[0.08] px-3 py-3 text-[12px] font-medium tracking-[0.02em] text-[#6B7280]">
         <span>{ui.workbenchColGeneRsid}</span>
         <span className="hidden sm:block">{ui.workbenchColBand} · GRCh38</span>
         <span className="text-right">{ui.workbenchColOr}</span>
@@ -162,7 +163,7 @@ export function LocusDataTable({
                     delay: staggerDelay,
                     ease: EASINGS.smoothOut,
                   }}
-                  className={`group relative grid min-h-[54px] cursor-pointer grid-cols-[minmax(0,1.45fr)_minmax(0,0.75fr)_minmax(0,0.55fr)_minmax(0,1.45fr)] items-center gap-3 px-3 transition-colors duration-150 ${
+                  className={`group relative grid h-[54px] cursor-pointer grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)_minmax(0,0.5fr)_minmax(0,1.65fr)] items-center gap-4 px-3 transition-colors duration-150 ${
                     active ? 'bg-[#F7F7F8]' : 'hover:bg-[#F7F7F8]'
                   }`}
                 >
@@ -201,31 +202,41 @@ export function LocusDataTable({
                     {meta.hasVerifiedCytoband ? meta.cytoband : '—'}
                   </div>
 
-                  {/* Cancer-specific peer-reviewed GWAS Effect OR (+ subtle 95% CI & P) */}
-                  <div className="flex flex-col items-end justify-center">
-                    <div
-                      className={`flex items-center justify-end gap-1.5 font-data text-[14px] tabular-nums ${
-                        !hasEvidence
-                          ? 'font-normal text-[#9CA3AF]'
-                          : isHighEffect
-                            ? 'font-semibold text-[#BE123C]'
-                            : isProtective
-                              ? 'font-medium text-[#0D9488]'
-                              : 'font-medium text-[#0F1115]'
-                      }`}
-                    >
-                      {isHighEffect && (
-                        <span
-                          aria-hidden="true"
-                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#E11D48]"
-                        />
-                      )}
-                      <span>{hasEvidence ? `${meta.effectOr.toFixed(2)}×` : '—'}</span>
-                    </div>
-                    {meta.evidence && (
-                      <span className="hidden truncate font-data text-[10.5px] leading-tight text-[#9CA3AF] tabular-nums md:block">
-                        {meta.evidence.ci95 !== '—' ? `${meta.evidence.ci95} · ` : ''}
-                        P={meta.evidence.pValue}
+                  {/* Cancer-specific peer-reviewed GWAS Effect OR (strict single-line baseline + hover summary) */}
+                  <div className="flex items-center justify-end">
+                    {meta.evidence ? (
+                      <DelayedTooltip
+                        delayMs={350}
+                        content={[
+                          `OR ${meta.evidence.effectOr.toFixed(2)}${
+                            meta.evidence.ci95 !== '—' ? ` (95% CI: ${meta.evidence.ci95})` : ''
+                          }`,
+                          formatPValue(meta.evidence.pValue, lang),
+                          formatAncestryLabel(meta.evidence.ancestry, lang),
+                          meta.evidence.citation,
+                        ].join(' · ')}
+                      >
+                        <div
+                          className={`flex items-center justify-end gap-1.5 font-data text-[14px] tabular-nums ${
+                            isHighEffect
+                              ? 'font-semibold text-[#BE123C]'
+                              : isProtective
+                                ? 'font-medium text-[#0D9488]'
+                                : 'font-medium text-[#0F1115]'
+                          }`}
+                        >
+                          {isHighEffect && (
+                            <span
+                              aria-hidden="true"
+                              className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#E11D48]"
+                            />
+                          )}
+                          <span>{`${meta.effectOr.toFixed(2)}×`}</span>
+                        </div>
+                      </DelayedTooltip>
+                    ) : (
+                      <span className="font-data text-[14px] font-normal text-[#9CA3AF] tabular-nums">
+                        —
                       </span>
                     )}
                   </div>

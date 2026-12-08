@@ -590,7 +590,11 @@ export function A4ProofingStudio({
               {lang === 'zh' ? '本地面板覆盖' : lang === 'zh-TW' ? '本地面板涵蓋' : 'Local Coverage'}
             </dt>
             <dd className="mt-1 font-data text-[13px] font-medium text-[#0F1115]">
-              {kb.meta.totalCancers} Panels · {kb.meta.totalUniqueRsids} rsIDs
+              {lang === 'zh'
+                ? `${kb.meta.totalCancers} 个癌种面板 · ${kb.meta.totalUniqueRsids} 个位点`
+                : lang === 'zh-TW'
+                  ? `${kb.meta.totalCancers} 個癌種面板 · ${kb.meta.totalUniqueRsids} 個位點`
+                  : `${kb.meta.totalCancers} Panels · ${kb.meta.totalUniqueRsids} rsIDs`}
             </dd>
           </div>
           <div>
@@ -951,20 +955,22 @@ export function A4ProofingStudio({
                 className="flex h-9 items-center justify-center gap-1.5 rounded-full border border-black/[0.10] bg-white px-3 text-[12.5px] font-medium text-[#0F1115] transition-colors hover:bg-[#F7F7F8] disabled:opacity-40"
               >
                 <FileDown className="h-3.5 w-3.5 shrink-0 text-[#6B7280]" strokeWidth={1.65} />
-                <span className="truncate">.xlsx</span>
+                <span className="truncate">{ui.proofingExportExcel}</span>
               </button>
-              <button
-                type="button"
-                disabled={!reportResult || reportResult.matchedCancers.length === 0}
-                onClick={() =>
-                  reportResult &&
-                  exportMatchedDetailsCsv(reportResult.matchedCancers, ui, lang)
-                }
-                className="flex h-9 items-center justify-center gap-1.5 rounded-full border border-black/[0.10] bg-white px-3 text-[12.5px] font-medium text-[#0F1115] transition-colors hover:bg-[#F7F7F8] disabled:opacity-40"
-              >
-                <FileDown className="h-3.5 w-3.5 shrink-0 text-[#6B7280]" strokeWidth={1.65} />
-                <span className="truncate">.csv (R/Py)</span>
-              </button>
+              <DelayedTooltip content={ui.proofingExportCsvTooltip} className="flex w-full">
+                <button
+                  type="button"
+                  disabled={!reportResult || reportResult.matchedCancers.length === 0}
+                  onClick={() =>
+                    reportResult &&
+                    exportMatchedDetailsCsv(reportResult.matchedCancers, ui, lang)
+                  }
+                  className="flex h-9 w-full items-center justify-center gap-1.5 rounded-full border border-black/[0.10] bg-white px-3 text-[12.5px] font-medium text-[#0F1115] transition-colors hover:bg-[#F7F7F8] disabled:opacity-40"
+                >
+                  <FileDown className="h-3.5 w-3.5 shrink-0 text-[#6B7280]" strokeWidth={1.65} />
+                  <span className="truncate">{ui.proofingExportCsv}</span>
+                </button>
+              </DelayedTooltip>
             </div>
           </div>
         </aside>
