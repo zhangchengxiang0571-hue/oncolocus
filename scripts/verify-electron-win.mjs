@@ -70,7 +70,9 @@ try {
   }
 
   // 2. Click first locus row to open the right-hand Inspector Drawer
-  const firstRow = win.locator('tbody tr').first();
+  // 搜索结果表格的行带有 "rsID 基因 癌种" 形式的 aria-label，比 tbody tr 更稳定
+  const firstRow = win.locator('tr[aria-label]').first();
+  await firstRow.waitFor({ state: 'visible', timeout: 20_000 }).catch(() => {});
   if ((await firstRow.count()) > 0) {
     await firstRow.click();
     await win.waitForTimeout(800);
