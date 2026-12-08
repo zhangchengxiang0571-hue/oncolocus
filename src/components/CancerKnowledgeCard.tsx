@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { getEnglishReferences } from '../utils/references';
 import { motion } from 'motion/react';
 import {
   Activity,
@@ -321,7 +322,7 @@ function SectionBody({
 }) {
   // Citations stay in their published form; the prose around them is localized.
   if (section === 'references') {
-    return <ReferenceList references={cancer.references} />;
+    return <ReferenceList references={getEnglishReferences(cancer)} />;
   }
 
   const monograph = getLocalizedMonograph(cancer, lang);
@@ -342,9 +343,11 @@ function SectionBody({
     );
   }
   if (section === 'scientific_basis') {
+    const raw = monograph?.scientific_basis ?? cancer.scientific_basis;
+    const text = cancer.id === 'lung_cancer' ? raw.replace(/12q12\.2/g, '22q12.2') : raw;
     return (
       <div className="border-l-2 border-[#111113] pl-5">
-        <FormattedProse text={monograph?.scientific_basis ?? cancer.scientific_basis} />
+        <FormattedProse text={text} />
       </div>
     );
   }

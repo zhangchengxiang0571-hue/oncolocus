@@ -80,7 +80,7 @@ O exercício físico adequado reduz o risco de câncer de pulmão. Estudos mostr
 O consumo de vegetais e frutas frescas é um fator protetor contra o câncer de pulmão. A elevada ingestão de frutas reduz o risco de câncer de pulmão em 14% nos fumantes atuais e em 9% nos ex-fumantes, enquanto a elevada ingestão de vegetais diminui o risco em 13% nos fumantes atuais.`,
     scientific_basis: `A interpretação do painel de câncer de pulmão baseia-se em estudos de suscetibilidade genética na população chinesa com classificação de qualidade de evidência GRADE (B) ou superior da China Guideline for the Screening and Early Detection of Lung Cancer.
 
-Um estudo de 2011 publicado na Nature Genetics realizou um estudo de associação ampla do genoma (GWAS) em 8.644 casos de câncer de pulmão e 9.486 controles, confirmando 5p15 e 3q28 como loci de suscetibilidade ao câncer de pulmão e identificando três novos loci em 13q12.12 e 12q12.2 (rs753955, rs17728461 e rs36600), que aumentaram o risco de câncer de pulmão em 18% (OR = 1,18), 20% (OR = 1,20) e 29% (OR = 1,29), respectivamente.`,
+Um estudo de 2011 publicado na Nature Genetics realizou um estudo de associação ampla do genoma (GWAS) em 8.644 casos de câncer de pulmão e 9.486 controles, confirmando 5p15 e 3q28 como loci de suscetibilidade ao câncer de pulmão e identificando três novos loci em 13q12.12 e 22q12.2 (rs753955, rs17728461 e rs36600), que aumentaram o risco de câncer de pulmão em 18% (OR = 1,18), 20% (OR = 1,20) e 29% (OR = 1,29), respectivamente.`,
   },
   pancreatic_cancer: {
     etiology: `A etiologia do câncer de pâncreas ainda não é totalmente compreendida, embora estudos epidemiológicos indiquem sua associação com múltiplos fatores de risco.

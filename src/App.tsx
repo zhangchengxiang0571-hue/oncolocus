@@ -209,7 +209,7 @@ function AppShell() {
   };
 
   const handleOpenSampleBatch = () => {
-    const parsed = buildSampleSheets(kb);
+    const parsed = buildSampleSheets(kb, ui);
     const selected = parsed
       .filter((s) => s.detectedRsidCount > 0)
       .map((s) => s.name);

@@ -329,6 +329,41 @@ export interface UIStrings {
   reportColRefShort: string;
   reportColGrch38Band: string;
   reportColGwasEvidence: string;
+  /** v1.0.4 Full 10-locale completion keys */
+  pastePanelSheetName: string;
+  pastePanelTitle: string;
+  pastePanelCount: (count: number, genoCount: number) => string;
+  pastePanelIdleHint: string;
+  pastePanelPlaceholder: string;
+  pastePanelForwardCount: (n: number) => string;
+  pastePanelPalindromicCount: (n: number) => string;
+  pastePanelReverseCount: (n: number) => string;
+  pastePanelSeparators: string;
+  pastePanelClear: string;
+  pastePanelSubmit: string;
+  specRefBuildLabel: string;
+  specCoverageLabel: string;
+  specCoverageValue: (cancers: number, rsids: number) => string;
+  specStrandQcLabel: string;
+  specStrandQcValue: string;
+  specOfflineDisclaimer: string;
+  drawerVariantLabel: string;
+  drawerAncestryLabel: string;
+  drawerCitationLabel: string;
+  drawerPendingCancerTitle: string;
+  drawerPendingGlobalTitle: string;
+  drawerPendingCancerBody: string;
+  drawerPendingGlobalBody: string;
+  reportCoverRefBuildLabel: string;
+  reportQcSpecTitle: string;
+  reportQcSpecCoord: (build: string) => string;
+  reportQcSpecPalindromicNote: (n: number) => string;
+  reportQcSpecReverseNote: (n: number) => string;
+  reportQcSpecRigor: string;
+  reportReverseStrandBadge: string;
+  strandQcReverse: string;
+  strandQcPalindromic: string;
+  strandQcForward: string;
 }
 
 export type BaseLanguage = 'zh' | 'en';
@@ -615,7 +650,7 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     ],
     proofingZoomFit: '适应宽度',
     proofingZoom100: '100%',
-    proofingZoomSpread: '双页',
+    proofingZoomSpread: '75%',
     proofingMarginsToggle: '页边距',
     proofingSectionCover: '封面与受检者信息',
     proofingSectionGuide: '阅读须知与局限性',
@@ -650,6 +685,47 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     reportColRefShort: '参考型',
     reportColGrch38Band: 'GRCh38 定位',
     reportColGwasEvidence: 'GWAS 证据与溯源',
+    pastePanelSheetName: '粘贴位点',
+    pastePanelTitle: '直接粘贴位点 / 基因型',
+    pastePanelCount: (count, genoCount) =>
+      `已识别 ${count} 个位点${genoCount > 0 ? ` · ${genoCount} 个基因型` : ''}`,
+    pastePanelIdleHint: '支持单列 rsID 或带基因型',
+    pastePanelPlaceholder:
+      'rs4488809  CC  ↑\nrs2274223  AG\nrs10936599\n（支持直接从 Excel、终端或文献复制粘贴）',
+    pastePanelForwardCount: (n) => `✓ ${n} 个符合正链 (+)`,
+    pastePanelPalindromicCount: (n) => `⚠ ${n} 个回文 A/T·C/G 需复核链向`,
+    pastePanelReverseCount: (n) => `✕ ${n} 个疑似反义链 (-) 互补碱基`,
+    pastePanelSeparators: '空格 / Tab / 逗号 / 换行分隔',
+    pastePanelClear: '清空',
+    pastePanelSubmit: '解析并生成报告',
+    specRefBuildLabel: '参考基因组坐标系',
+    specCoverageLabel: '本地面板覆盖',
+    specCoverageValue: (cancers, rsids) => `${cancers} 个癌种面板 · ${rsids} 个位点`,
+    specStrandQcLabel: '链向与回文质控',
+    specStrandQcValue: 'A/T · C/G 自动标记',
+    specOfflineDisclaimer:
+      '批量匹配按基因型字符与正链（+）参考库直接比对，不自动执行正负链翻转；导入与粘贴数据全程留存本地内存，零外网请求。',
+    drawerVariantLabel: '变异等位基因（正链 +）',
+    drawerAncestryLabel: '研究人群',
+    drawerCitationLabel: '原始文献',
+    drawerPendingCancerTitle: '当前癌种特异性 GWAS 效应量待补充',
+    drawerPendingGlobalTitle: 'GWAS 细胞遗传学定位与效应量待注释',
+    drawerPendingCancerBody:
+      '已核验 GRCh38 染色体定位，但当前所选癌种的经同行评议效应等位基因、OR、95% CI 与 PMID 尚未接入本地；为保证科研严谨性，系统不跨癌种复用或估算 OR。',
+    drawerPendingGlobalBody:
+      '该位点已收录于检测面板知识库，但本地尚未接入其 GRCh38 精确染色体区段与经同行评议的 GWAS OR 效应量；为保证科研严谨性，系统不展示估算值。',
+    reportCoverRefBuildLabel: '参考基因组与链向',
+    reportQcSpecTitle: '生信坐标系、链向质控与 GWAS 证据标注规范',
+    reportQcSpecCoord: (build) =>
+      `参考坐标系：${build}（正链 +）。批量导入比对按基因型字符精确匹配，不执行自动正负链翻转；若样本包含回文位点（A/T、C/G），需由研究者复核测序链向。`,
+    reportQcSpecPalindromicNote: (n) => `（本次检出 ${n} 个回文位点，已在明细表标注）`,
+    reportQcSpecReverseNote: (n) => `（另检出 ${n} 个疑似反义链 (-) 基因型，请核对测序链向）`,
+    reportQcSpecRigor:
+      '科研严谨性原则：明细表仅展示经核验的 GRCh38 染色体区段与对应癌种经同行评议的 GWAS 统计量（REF>ALT、OR、95% CI、P 值、研究人群与 PMID/DOI）；未核验项统一以 “—” 留空，不展示算法估算值，也不跨癌种复用 OR。',
+    reportReverseStrandBadge: '反链?',
+    strandQcReverse: '疑似反义链 (-) — 请核对链向',
+    strandQcPalindromic: '回文 A/T·C/G — 请复核链向',
+    strandQcForward: '正链 (+) 匹配',
   },
   en: {
     brandName: APP_BRAND.en,
@@ -946,7 +1022,7 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     ],
     proofingZoomFit: 'Fit',
     proofingZoom100: '100%',
-    proofingZoomSpread: 'Spread',
+    proofingZoomSpread: '75%',
     proofingMarginsToggle: 'Margins',
     proofingSectionCover: 'Cover & Subject Info',
     proofingSectionGuide: 'Reading Guide & Limitations',
@@ -967,6 +1043,47 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     reportColRefShort: 'Ref',
     reportColGrch38Band: 'GRCh38 Band',
     reportColGwasEvidence: 'GWAS Evidence & Citation',
+    pastePanelSheetName: 'Pasted Loci',
+    pastePanelTitle: 'Paste rsIDs & Genotypes',
+    pastePanelCount: (count, genoCount) =>
+      `${count} rsIDs${genoCount > 0 ? ` · ${genoCount} genotypes` : ''}`,
+    pastePanelIdleHint: 'rsID list or rsID + genotype',
+    pastePanelPlaceholder:
+      'rs4488809  CC  ↑\nrs2274223  AG\nrs10936599\n(Paste directly from Excel, terminal, or publications)',
+    pastePanelForwardCount: (n) => `✓ ${n} forward (+) matched`,
+    pastePanelPalindromicCount: (n) => `⚠ ${n} palindromic A/T·C/G`,
+    pastePanelReverseCount: (n) => `✕ ${n} suspected reverse (-) strand`,
+    pastePanelSeparators: 'Space, Tab, comma, or newline',
+    pastePanelClear: 'Clear',
+    pastePanelSubmit: 'Generate Report',
+    specRefBuildLabel: 'Reference Build',
+    specCoverageLabel: 'Local Coverage',
+    specCoverageValue: (cancers, rsids) => `${cancers} Panels · ${rsids} rsIDs`,
+    specStrandQcLabel: 'Strand & Palindrome QC',
+    specStrandQcValue: 'A/T · C/G Auto-Flagged',
+    specOfflineDisclaimer:
+      'Batch matching compares genotype strings directly against the forward (+) strand without automatic strand flipping. All imported and pasted data stay strictly in local memory.',
+    drawerVariantLabel: 'Variant (REF > ALT · +)',
+    drawerAncestryLabel: 'Study Ancestry',
+    drawerCitationLabel: 'Primary Citation',
+    drawerPendingCancerTitle: 'Cancer-Specific GWAS Effect Size Pending',
+    drawerPendingGlobalTitle: 'GWAS Cytogenetic & Effect Size Annotation Pending',
+    drawerPendingCancerBody:
+      'GRCh38 cytogenetic position is verified, while cancer-specific peer-reviewed EA/NEA, OR, 95% CI, and PMID are not yet bundled locally. Cross-cancer reuse or estimated ORs are omitted for scientific rigor.',
+    drawerPendingGlobalBody:
+      'This locus is curated in the panel knowledge base, but verified GRCh38 cytogenetic band and peer-reviewed GWAS OR are not yet bundled locally. Unverified estimates are omitted for scientific rigor.',
+    reportCoverRefBuildLabel: 'Reference Build & Strand',
+    reportQcSpecTitle: 'Genomic Build, Strand-Alignment QC & GWAS Evidence Policy',
+    reportQcSpecCoord: (build) =>
+      `Coordinate system: ${build} (forward + strand). Batch matching compares genotype strings directly without automatic +/- strand flipping; palindromic SNPs (A/T, C/G) require manual strand verification.`,
+    reportQcSpecPalindromicNote: (n) => ` (${n} palindromic SNP(s) flagged below)`,
+    reportQcSpecReverseNote: (n) => ` (${n} suspected reverse-strand (-) genotype(s) flagged)`,
+    reportQcSpecRigor:
+      'Scientific rigor policy: Detail tables display only verified GRCh38 cytogenetic bands and cancer-specific peer-reviewed GWAS statistics (REF>ALT, OR, 95% CI, P-value, ancestry, and PMID/DOI); unverified fields remain “—” with zero estimation or cross-cancer OR reuse.',
+    reportReverseStrandBadge: '(-)?',
+    strandQcReverse: 'Suspected Reverse Strand (-) — Verify Orientation',
+    strandQcPalindromic: 'Palindromic A/T·C/G — Verify Strand',
+    strandQcForward: 'Forward (+) Matched',
   },
 };
 

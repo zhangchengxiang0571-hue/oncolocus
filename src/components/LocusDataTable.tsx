@@ -98,7 +98,7 @@ export function LocusDataTable({
   return (
     <section aria-label={ui.workbenchTitle} className="w-full">
       {/* Subtle monochrome column header */}
-      <div className="grid grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)_minmax(0,0.5fr)_minmax(0,1.65fr)] items-center gap-4 border-b border-black/[0.08] px-3 py-3 text-[12px] font-medium tracking-[0.02em] text-[#6B7280]">
+      <div className="grid grid-cols-[minmax(0,1.35fr)_minmax(0,0.55fr)_minmax(0,1.35fr)] items-center gap-4 border-b border-black/[0.08] px-3 py-3 text-[12px] font-medium tracking-[0.02em] text-[#6B7280] sm:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)_minmax(0,0.5fr)_minmax(0,1.65fr)]">
         <span>{ui.workbenchColGeneRsid}</span>
         <span className="hidden sm:block">{ui.workbenchColBand} · GRCh38</span>
         <span className="text-right">{ui.workbenchColOr}</span>
@@ -163,7 +163,7 @@ export function LocusDataTable({
                     delay: staggerDelay,
                     ease: EASINGS.smoothOut,
                   }}
-                  className={`group relative grid h-[54px] cursor-pointer grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)_minmax(0,0.5fr)_minmax(0,1.65fr)] items-center gap-4 px-3 transition-colors duration-150 ${
+                  className={`group relative grid h-[54px] cursor-pointer grid-cols-[minmax(0,1.35fr)_minmax(0,0.55fr)_minmax(0,1.35fr)] items-center gap-4 px-3 transition-colors duration-150 sm:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)_minmax(0,0.5fr)_minmax(0,1.65fr)] ${
                     active ? 'bg-[#F7F7F8]' : 'hover:bg-[#F7F7F8]'
                   }`}
                 >

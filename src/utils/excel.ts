@@ -432,7 +432,7 @@ export function downloadExcelTemplate(lang: Language): void {
  * Three sheets exercise the tolerant parser: full columns, a headerless rsID-only list,
  * and a sheet with no loci (which must not be auto-selected).
  */
-export function buildSampleSheets(kb?: KnowledgeBase): ParsedSheet[] {
+export function buildSampleSheets(kb?: KnowledgeBase, ui?: UIStrings): ParsedSheet[] {
   const refOf = (rsid: string, fallback: string) => kb?.loci[rsid]?.associations[0]?.referenceGenotype || fallback;
   const geneOf = (rsid: string, fallback: string) => kb?.loci[rsid]?.genes[0] || fallback;
   const mk = (sheetName: string) => (row: [string, string, string, string], i: number): ImportedLocusRow => {
@@ -470,9 +470,9 @@ export function buildSampleSheets(kb?: KnowledgeBase): ParsedSheet[] {
   const only: string[] = ['rs753955', 'rs17728461', 'rs36600'];
 
   const isZh = kb?.lang === 'zh';
-  const fullName = isZh ? '示例 · 完整位点表' : 'Sample · Full';
-  const onlyName = isZh ? '示例 · 仅 rsID' : 'Sample · rsID only';
-  const notesName = isZh ? '说明' : 'Notes';
+  const fullName = ui?.sampleSheetFull ?? (isZh ? '示例 · 完整位点表' : 'Sample · Full');
+  const onlyName = ui?.sampleSheetOnly ?? (isZh ? '示例 · 仅 rsID' : 'Sample · rsID only');
+  const notesName = ui?.sampleSheetNotes ?? (isZh ? '说明' : 'Notes');
 
   return [
     {
@@ -594,15 +594,15 @@ export function parsePastedLociText(rawText: string, sheetName: string): ParsedS
   ];
 }
 
-function formatStrandQcLabel(loc: MatchedLocusItem): string {
+function formatStrandQcLabel(loc: MatchedLocusItem, ui: UIStrings): string {
   if (loc.strandStatus === 'reverse_complement') {
-    return 'Suspected Reverse Strand (-) — Verify Orientation';
+    return ui.strandQcReverse;
   }
   if (loc.isPalindromic || loc.strandStatus === 'palindromic') {
-    return 'Palindromic A/T·C/G — Verify Strand';
+    return ui.strandQcPalindromic;
   }
   if (loc.strandStatus === 'forward_match') {
-    return 'Forward (+) Matched';
+    return ui.strandQcForward;
   }
   return '—';
 }
@@ -653,7 +653,7 @@ function buildExportMatrix(
         ev ? ev.pValue : '—',
         ev ? ev.ancestry : '—',
         ev ? ev.citation : '—',
-        formatStrandQcLabel(loc),
+        formatStrandQcLabel(loc, ui),
         loc.sourceLocation,
       ]);
     }

@@ -151,18 +151,54 @@ const CURATED_LOCUS_META: Record<string, CuratedLocusRecord> = {
     cytoband: '22q12.2',
     centromerePos: 0.28,
     armPosition: 0.61,
+    perCancer: {
+      lung_cancer: {
+        effectAllele: 'T',
+        nonEffectAllele: 'C',
+        effectOr: 1.29,
+        ci95: '1.20–1.38',
+        pValue: '6.20 × 10⁻¹³',
+        ancestry: 'East Asian (Chinese)',
+        citation: 'PMID: 21725308',
+        scopeNote: 'Han Chinese GWAS (8,644 cases / 9,486 controls; GRCh38 + strand C>T)',
+      },
+    },
   },
   rs17728461: {
     chromosome: '22',
     cytoband: '22q12.2',
     centromerePos: 0.28,
     armPosition: 0.58,
+    perCancer: {
+      lung_cancer: {
+        effectAllele: 'G',
+        nonEffectAllele: 'C',
+        effectOr: 1.20,
+        ci95: '1.14–1.27',
+        pValue: '1.10 × 10⁻¹¹',
+        ancestry: 'East Asian (Chinese)',
+        citation: 'PMID: 21725308',
+        scopeNote: 'Han Chinese GWAS (8,644 cases / 9,486 controls; HORMAD2-LIF, palindromic C>G)',
+      },
+    },
   },
   rs753955: {
     chromosome: '13',
     cytoband: '13q12.12',
     centromerePos: 0.18,
     armPosition: 0.27,
+    perCancer: {
+      lung_cancer: {
+        effectAllele: 'G',
+        nonEffectAllele: 'A',
+        effectOr: 1.18,
+        ci95: '1.13–1.24',
+        pValue: '1.50 × 10⁻¹²',
+        ancestry: 'East Asian (Chinese)',
+        citation: 'PMID: 21725308',
+        scopeNote: 'Han Chinese GWAS (8,644 cases / 9,486 controls; MIPEP-TNFRSF19)',
+      },
+    },
   },
   rs372883: {
     chromosome: '21',
@@ -351,6 +387,19 @@ export function getCitationUrl(citation: string | undefined): string | null {
   return null;
 }
 
+const GWAS_SIG_LABELS: Record<LocaleCode, string> = {
+  zh: '达全基因组显著性',
+  'zh-TW': '達全基因組顯著性',
+  en: 'GWAS-sig',
+  ja: 'ゲノムワイド有意',
+  ko: '전장유전체 유의',
+  es: 'Sig. GWAS',
+  fr: 'Sig. GWAS',
+  de: 'GWAS-sig.',
+  ru: 'GWAS-знач.',
+  pt: 'Sig. GWAS',
+};
+
 /**
  * Formats a GWAS P-value string without producing `P=<` syntax errors.
  */
@@ -359,34 +408,109 @@ export function formatPValue(pValue: string, lang: LocaleCode = 'zh'): string {
   if (!trimmed || trimmed === '—') return '—';
   if (/^[<>≤≥]/.test(trimmed)) return `P ${trimmed}`;
   if (trimmed === 'GWAS-sig') {
-    if (lang === 'zh') return '达全基因组显著性';
-    if (lang === 'zh-TW') return '達全基因組顯著性';
-    return 'GWAS-sig';
+    return GWAS_SIG_LABELS[lang] ?? 'GWAS-sig';
   }
   return `P = ${trimmed}`;
 }
 
-const ANCESTRY_LOCALE_MAP: Record<string, { zh: string; 'zh-TW': string }> = {
-  European: { zh: '欧洲人群', 'zh-TW': '歐洲族群' },
-  'East Asian (Chinese)': { zh: '东亚人群（中国队列）', 'zh-TW': '東亞族群（華人佇列）' },
-  'East Asian (Japanese)': { zh: '东亚人群（日本队列）', 'zh-TW': '東亞族群（日本佇列）' },
-  'East Asian (Meta-analysis)': { zh: '东亚人群（Meta 分析）', 'zh-TW': '東亞族群（統合分析）' },
-  'Multi-ethnic (Meta-analysis)': { zh: '多人群（Meta 分析）', 'zh-TW': '多族群（統合分析）' },
-  'Multi-ethnic (East Asian & European)': { zh: '多人群（东亚与欧洲）', 'zh-TW': '多族群（東亞與歐洲）' },
-  'Multi-ethnic (Asian OR 1.33)': { zh: '多人群（亚洲人群 OR 1.33）', 'zh-TW': '多族群（亞洲族群 OR 1.33）' },
-  'Multi-ethnic (VA MVP Cohort)': { zh: '多人群（VA MVP 队列）', 'zh-TW': '多族群（VA MVP 佇列）' },
+const ANCESTRY_LOCALE_MAP: Record<string, Partial<Record<LocaleCode, string>>> = {
+  European: {
+    zh: '欧洲人群',
+    'zh-TW': '歐洲族群',
+    ja: '欧州系集団',
+    ko: '유럽인 집단',
+    es: 'Población europea',
+    fr: 'Population européenne',
+    de: 'Europäische Population',
+    ru: 'Европейская популяция',
+    pt: 'População europeia',
+  },
+  'East Asian (Chinese)': {
+    zh: '东亚人群（中国队列）',
+    'zh-TW': '東亞族群（華人佇列）',
+    ja: '東アジア人（中国コホート）',
+    ko: '동아시아인(중국 코호트)',
+    es: 'Asia oriental (cohorte china)',
+    fr: 'Asie de l’Est (cohorte chinoise)',
+    de: 'Ostasiatisch (chinesische Kohorte)',
+    ru: 'Восточноазиатская (китайская когорта)',
+    pt: 'Leste Asiático (coorte chinesa)',
+  },
+  'East Asian (Japanese)': {
+    zh: '东亚人群（日本队列）',
+    'zh-TW': '東亞族群（日本佇列）',
+    ja: '東アジア人（日本コホート）',
+    ko: '동아시아인(일본 코호트)',
+    es: 'Asia oriental (cohorte japonesa)',
+    fr: 'Asie de l’Est (cohorte japonaise)',
+    de: 'Ostasiatisch (japanische Kohorte)',
+    ru: 'Восточноазиатская (японская когорта)',
+    pt: 'Leste Asiático (coorte japonesa)',
+  },
+  'East Asian (Meta-analysis)': {
+    zh: '东亚人群（Meta 分析）',
+    'zh-TW': '東亞族群（統合分析）',
+    ja: '東アジア人（メタ解析）',
+    ko: '동아시아인(메타분석)',
+    es: 'Asia oriental (metaanálisis)',
+    fr: 'Asie de l’Est (méta-analyse)',
+    de: 'Ostasiatisch (Meta-Analyse)',
+    ru: 'Восточноазиатская (метаанализ)',
+    pt: 'Leste Asiático (metanálise)',
+  },
+  'Multi-ethnic (Meta-analysis)': {
+    zh: '多人群（Meta 分析）',
+    'zh-TW': '多族群（統合分析）',
+    ja: '多集団（メタ解析）',
+    ko: '다인종(메타분석)',
+    es: 'Multiétnica (metaanálisis)',
+    fr: 'Multi-ethnique (méta-analyse)',
+    de: 'Multiethnisch (Meta-Analyse)',
+    ru: 'Мультиэтническая (метаанализ)',
+    pt: 'Multiétnica (metanálise)',
+  },
+  'Multi-ethnic (East Asian & European)': {
+    zh: '多人群（东亚与欧洲）',
+    'zh-TW': '多族群（東亞與歐洲）',
+    ja: '多集団（東アジア・欧州）',
+    ko: '다인종(동아시아·유럽)',
+    es: 'Multiétnica (Asia oriental y Europa)',
+    fr: 'Multi-ethnique (Asie de l’Est & Europe)',
+    de: 'Multiethnisch (Ostasiatisch & Europäisch)',
+    ru: 'Мультиэтническая (Восточная Азия и Европа)',
+    pt: 'Multiétnica (Leste Asiático e Europa)',
+  },
+  'Multi-ethnic (Asian OR 1.33)': {
+    zh: '多人群（亚洲人群 OR 1.33）',
+    'zh-TW': '多族群（亞洲族群 OR 1.33）',
+    ja: '多集団（アジア人 OR 1.33）',
+    ko: '다인종(아시아인 OR 1.33)',
+    es: 'Multiétnica (asiática OR 1.33)',
+    fr: 'Multi-ethnique (asiatique OR 1.33)',
+    de: 'Multiethnisch (asiatisch OR 1,33)',
+    ru: 'Мультиэтническая (азиатская OR 1.33)',
+    pt: 'Multiétnica (asiática OR 1.33)',
+  },
+  'Multi-ethnic (VA MVP Cohort)': {
+    zh: '多人群（VA MVP 队列）',
+    'zh-TW': '多族群（VA MVP 佇列）',
+    ja: '多集団（VA MVP コホート）',
+    ko: '다인종(VA MVP 코호트)',
+    es: 'Multiétnica (cohorte VA MVP)',
+    fr: 'Multi-ethnique (cohorte VA MVP)',
+    de: 'Multiethnisch (VA-MVP-Kohorte)',
+    ru: 'Мультиэтническая (когорта VA MVP)',
+    pt: 'Multiétnica (coorte VA MVP)',
+  },
 };
 
 /**
- * Maps English GWAS ancestry labels to localized Chinese labels for zh / zh-TW,
- * falling back to the standard English label for other locales.
+ * Maps English GWAS ancestry labels to localized labels across supported locales,
+ * falling back to the standard English label.
  */
 export function formatAncestryLabel(ancestry: string, lang: LocaleCode): string {
-  if (lang === 'zh' || lang === 'zh-TW') {
-    const mapped = ANCESTRY_LOCALE_MAP[ancestry];
-    if (mapped) return mapped[lang];
-  }
-  return ancestry;
+  const mapped = ANCESTRY_LOCALE_MAP[ancestry]?.[lang];
+  return mapped ?? ancestry;
 }
 
 const COMPLEMENT_BASE: Record<string, string> = {

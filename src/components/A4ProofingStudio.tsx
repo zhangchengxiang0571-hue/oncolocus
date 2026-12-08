@@ -88,6 +88,7 @@ export function A4ProofingStudio({
   onUpdateSubjectInfo,
 }: A4ProofingStudioProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const previewScrollRef = useRef<HTMLElement>(null);
   const exportTimerRef = useRef<number | null>(null);
   const [dragging, setDragging] = useState(false);
   const [pasteText, setPasteText] = useState('');
@@ -99,6 +100,7 @@ export function A4ProofingStudio({
   const [showMarginGuides, setShowMarginGuides] = useState(false);
   const [highlightedTarget, setHighlightedTarget] = useState<string | null>(null);
   const [exportStage, setExportStage] = useState<ExportStage>('idle');
+  const [currentPage, setCurrentPage] = useState(1);
   const [visibleSections, setVisibleSections] = useState<ReportVisibleSections>({
     cover: true,
     guide: true,
@@ -195,7 +197,7 @@ export function A4ProofingStudio({
 
   const handleLoadSample = () => {
     setParseError(null);
-    const parsed: ParsedSheet[] = buildSampleSheets(kb);
+    const parsed: ParsedSheet[] = buildSampleSheets(kb, ui);
     const selected = parsed
       .filter((s) => s.detectedRsidCount > 0)
       .map((s) => s.name);
@@ -217,8 +219,7 @@ export function A4ProofingStudio({
         sheets: [] as ParsedSheet[],
       };
     }
-    const sheetName = lang === 'zh' ? '粘贴位点' : lang === 'zh-TW' ? '貼上位點' : 'Pasted Loci';
-    const parsed = parsePastedLociText(pasteText, sheetName);
+    const parsed = parsePastedLociText(pasteText, ui.pastePanelSheetName);
     const rows = parsed[0]?.rows ?? [];
     let forwardCount = 0;
     let palindromicCount = 0;
@@ -330,6 +331,45 @@ export function A4ProofingStudio({
     (visibleSections.guide ? 1 : 0) +
     (visibleSections.summary ? 1 : 0) +
     (visibleSections.chapters ? checkedVisibleCount : 0);
+
+  useEffect(() => {
+    setCurrentPage(1);
+    const rootEl = previewScrollRef.current;
+    if (!rootEl || typeof IntersectionObserver === 'undefined') return;
+    const nodes = Array.from(
+      rootEl.querySelectorAll<HTMLElement>(
+        '#proofing-sec-cover, #proofing-sec-guide, #proofing-sec-summary, [id^="report-cancer-"]'
+      )
+    );
+    if (nodes.length === 0) return;
+
+    const useContainerRoot = rootEl.scrollHeight > rootEl.clientHeight + 4;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        let bestIdx = -1;
+        let bestRatio = 0;
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio >= bestRatio) {
+            const idx = nodes.indexOf(entry.target as HTMLElement);
+            if (idx >= 0) {
+              bestRatio = entry.intersectionRatio;
+              bestIdx = idx;
+            }
+          }
+        }
+        if (bestIdx >= 0) {
+          setCurrentPage(bestIdx + 1);
+        }
+      },
+      {
+        root: useContainerRoot ? rootEl : null,
+        rootMargin: '-15% 0px -55% 0px',
+        threshold: [0.05, 0.25, 0.5],
+      }
+    );
+    nodes.forEach((n) => observer.observe(n));
+    return () => observer.disconnect();
+  }, [reportResult, visibleSections, zoomMode]);
 
   const highRiskCount = useMemo(
     () =>
@@ -451,11 +491,7 @@ export function A4ProofingStudio({
                   htmlFor="a4-direct-paste-input"
                   className="text-[15.5px] font-semibold tracking-[-0.01em] text-[#0F1115]"
                 >
-                  {lang === 'zh'
-                    ? '直接粘贴位点 / 基因型'
-                    : lang === 'zh-TW'
-                      ? '直接貼上位點 / 基因型'
-                      : 'Paste rsIDs & Genotypes'}
+                  {ui.pastePanelTitle}
                 </label>
                 <span
                   className={`font-data text-[12px] tabular-nums ${
@@ -463,16 +499,8 @@ export function A4ProofingStudio({
                   }`}
                 >
                   {pastedPreview.count > 0
-                    ? lang === 'zh'
-                      ? `已识别 ${pastedPreview.count} 个位点${pastedPreview.genotypeCount > 0 ? ` · ${pastedPreview.genotypeCount} 个基因型` : ''}`
-                      : lang === 'zh-TW'
-                        ? `已識別 ${pastedPreview.count} 個位點${pastedPreview.genotypeCount > 0 ? ` · ${pastedPreview.genotypeCount} 個基因型` : ''}`
-                        : `${pastedPreview.count} rsIDs${pastedPreview.genotypeCount > 0 ? ` · ${pastedPreview.genotypeCount} genotypes` : ''}`
-                    : lang === 'zh'
-                      ? '支持单列 rsID 或带基因型'
-                      : lang === 'zh-TW'
-                        ? '支援單欄 rsID 或含基因型'
-                        : 'rsID list or rsID + genotype'}
+                    ? ui.pastePanelCount(pastedPreview.count, pastedPreview.genotypeCount)
+                    : ui.pastePanelIdleHint}
                 </span>
               </div>
 
@@ -488,42 +516,24 @@ export function A4ProofingStudio({
                 }}
                 rows={5}
                 spellCheck={false}
-                placeholder={
-                  lang === 'zh'
-                    ? 'rs4488809  CC  ↑\nrs2274223  AG\nrs10936599\n（支持直接从 Excel、终端或文献复制粘贴）'
-                    : lang === 'zh-TW'
-                      ? 'rs4488809  CC  ↑\nrs2274223  AG\nrs10936599\n（支援直接從 Excel、終端或文獻複製貼上）'
-                      : 'rs4488809  CC  ↑\nrs2274223  AG\nrs10936599\n(Paste directly from Excel, terminal, or publications)'
-                }
+                placeholder={ui.pastePanelPlaceholder}
                 className="mt-3 min-h-[124px] flex-1 resize-none rounded-[8px] border border-black/[0.08] bg-[#FAFAFA] px-3.5 py-2.5 font-data text-[13px] leading-[1.65] text-[#0F1115] placeholder:text-[#9CA3AF] transition-[border-color,background-color,box-shadow] duration-150 focus:border-[#6366F1]/50 focus:bg-white focus:ring-2 focus:ring-[#6366F1]/12 focus:outline-none"
               />
               {pastedPreview.genotypeCount > 0 && (
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-data text-[11.5px]">
                   {pastedPreview.forwardCount > 0 && (
                     <span className="text-[#047857]">
-                      {lang === 'zh'
-                        ? `✓ ${pastedPreview.forwardCount} 个符合正链 (+)`
-                        : lang === 'zh-TW'
-                          ? `✓ ${pastedPreview.forwardCount} 個符合正鏈 (+)`
-                          : `✓ ${pastedPreview.forwardCount} forward (+) matched`}
+                      {ui.pastePanelForwardCount(pastedPreview.forwardCount)}
                     </span>
                   )}
                   {pastedPreview.palindromicCount > 0 && (
                     <span className="text-[#B45309]">
-                      {lang === 'zh'
-                        ? `⚠ ${pastedPreview.palindromicCount} 个回文 A/T·C/G 需复核链向`
-                        : lang === 'zh-TW'
-                          ? `⚠ ${pastedPreview.palindromicCount} 個迴文 A/T·C/G 需複核鏈向`
-                          : `⚠ ${pastedPreview.palindromicCount} palindromic A/T·C/G`}
+                      {ui.pastePanelPalindromicCount(pastedPreview.palindromicCount)}
                     </span>
                   )}
                   {pastedPreview.reverseCount > 0 && (
                     <span className="font-medium text-[#BE123C]">
-                      {lang === 'zh'
-                        ? `✕ ${pastedPreview.reverseCount} 个疑似反义链 (-) 互补碱基`
-                        : lang === 'zh-TW'
-                          ? `✕ ${pastedPreview.reverseCount} 個疑似反義鏈 (-) 互補鹼基`
-                          : `✕ ${pastedPreview.reverseCount} suspected reverse (-) strand`}
+                      {ui.pastePanelReverseCount(pastedPreview.reverseCount)}
                     </span>
                   )}
                 </div>
@@ -532,20 +542,14 @@ export function A4ProofingStudio({
 
             <div className="mt-4 flex items-center justify-between gap-3 border-t border-black/[0.06] pt-4">
               <div className="flex items-center gap-3">
-                <span className="text-[12px] text-[#71717A]">
-                  {lang === 'zh'
-                    ? '空格 / Tab / 逗号 / 换行分隔'
-                    : lang === 'zh-TW'
-                      ? '空格 / Tab / 逗號 / 換行分隔'
-                      : 'Space, Tab, comma, or newline'}
-                </span>
+                <span className="text-[12px] text-[#71717A]">{ui.pastePanelSeparators}</span>
                 {pasteText.trim().length > 0 && (
                   <button
                     type="button"
                     onClick={() => setPasteText('')}
                     className="text-[12px] font-medium text-[#71717A] transition-colors hover:text-[#0F1115]"
                   >
-                    {lang === 'zh' ? '清空' : lang === 'zh-TW' ? '清空' : 'Clear'}
+                    {ui.pastePanelClear}
                   </button>
                 )}
               </div>
@@ -556,13 +560,7 @@ export function A4ProofingStudio({
                 onClick={handleSubmitPaste}
                 className="btn-black-sheen inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium disabled:cursor-not-allowed disabled:opacity-35"
               >
-                <span>
-                  {lang === 'zh'
-                    ? '解析并生成报告'
-                    : lang === 'zh-TW'
-                      ? '解析並產生報告'
-                      : 'Generate Report'}
-                </span>
+                <span>{ui.pastePanelSubmit}</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
               </button>
             </div>
@@ -578,47 +576,33 @@ export function A4ProofingStudio({
         {/* Full-Width Technical Specification Strip — Swiss Instrument Style */}
         <dl className="mt-7 grid grid-cols-1 gap-4 border-t border-black/[0.08] pt-5 sm:grid-cols-3">
           <div>
-            <dt className="text-[11.5px] font-medium text-[#71717A]">
-              {lang === 'zh' ? '参考基因组坐标系' : lang === 'zh-TW' ? '參考基因體座標系' : 'Reference Build'}
-            </dt>
+            <dt className="text-[11.5px] font-medium text-[#71717A]">{ui.specRefBuildLabel}</dt>
             <dd className="mt-1 font-data text-[13px] font-medium text-[#0F1115]">
               GRCh38 / hg38 (+)
             </dd>
           </div>
           <div>
-            <dt className="text-[11.5px] font-medium text-[#71717A]">
-              {lang === 'zh' ? '本地面板覆盖' : lang === 'zh-TW' ? '本地面板涵蓋' : 'Local Coverage'}
-            </dt>
+            <dt className="text-[11.5px] font-medium text-[#71717A]">{ui.specCoverageLabel}</dt>
             <dd className="mt-1 font-data text-[13px] font-medium text-[#0F1115]">
-              {lang === 'zh'
-                ? `${kb.meta.totalCancers} 个癌种面板 · ${kb.meta.totalUniqueRsids} 个位点`
-                : lang === 'zh-TW'
-                  ? `${kb.meta.totalCancers} 個癌種面板 · ${kb.meta.totalUniqueRsids} 個位點`
-                  : `${kb.meta.totalCancers} Panels · ${kb.meta.totalUniqueRsids} rsIDs`}
+              {ui.specCoverageValue(kb.meta.totalCancers, kb.meta.totalUniqueRsids)}
             </dd>
           </div>
           <div>
-            <dt className="text-[11.5px] font-medium text-[#71717A]">
-              {lang === 'zh' ? '链向与回文质控' : lang === 'zh-TW' ? '鏈向與迴文質控' : 'Strand & Palindrome QC'}
-            </dt>
+            <dt className="text-[11.5px] font-medium text-[#71717A]">{ui.specStrandQcLabel}</dt>
             <dd className="mt-1 text-[13px] font-medium text-[#0F1115]">
-              {lang === 'zh' ? 'A/T · C/G 自动标记' : lang === 'zh-TW' ? 'A/T · C/G 自動標記' : 'A/T · C/G Auto-Flagged'}
+              {ui.specStrandQcValue}
             </dd>
           </div>
         </dl>
 
         <p className="mt-4 text-[12px] leading-[1.65] text-[#71717A]">
-          {lang === 'zh'
-            ? '批量匹配按基因型字符与正链（+）参考库直接比对，不自动执行正负链翻转；导入与粘贴数据全程留存本地内存，零外网请求。'
-            : lang === 'zh-TW'
-              ? '批次比對按基因型字元與正鏈（+）參考庫直接比對，不自動執行正負鏈翻轉；匯入與貼上資料全程留存本地記憶體，零外網請求。'
-              : 'Batch matching compares genotype strings directly against the forward (+) strand without automatic strand flipping. All imported and pasted data stay strictly in local memory.'}
+          {ui.specOfflineDisclaimer}
         </p>
       </main>
     );
   }
 
-  const paperScale = zoomMode === 'fit' ? 0.92 : zoomMode === 'spread' ? 0.72 : 1;
+  const paperScale = zoomMode === 'fit' ? 0.92 : zoomMode === 'spread' ? 0.75 : 1;
 
   return (
     <main className="min-h-screen lg:h-screen lg:overflow-hidden print:h-auto print:overflow-visible print:pt-0">
@@ -771,12 +755,21 @@ export function A4ProofingStudio({
                   })}
                 </div>
                 <input
+                  type="text"
+                  value={subjectInfo.age}
+                  onChange={(e) =>
+                    onUpdateSubjectInfo({ ...subjectInfo, age: e.target.value })
+                  }
+                  placeholder={ui.subjectFields.agePlaceholder}
+                  className={INPUT_MINIMAL}
+                />
+                <input
                   type="date"
                   value={subjectInfo.reportDate}
                   onChange={(e) =>
                     onUpdateSubjectInfo({ ...subjectInfo, reportDate: e.target.value })
                   }
-                  className={`${INPUT_MINIMAL} font-mono`}
+                  className={`col-span-2 ${INPUT_MINIMAL} font-mono`}
                 />
               </div>
             </div>
@@ -976,7 +969,10 @@ export function A4ProofingStudio({
         </aside>
 
         {/* Right Light-Gray Dot-Grid Lightbox (#F4F4F5) — independent scroll pane */}
-        <section className="lightbox-dot-grid-light min-w-0 px-4 pb-16 sm:px-8 lg:h-full lg:overflow-y-auto lg:overscroll-contain print:h-auto print:overflow-visible print:bg-white print:p-0">
+        <section
+          ref={previewScrollRef}
+          className="lightbox-dot-grid-light min-w-0 px-4 pb-16 sm:px-8 lg:h-full lg:overflow-y-auto lg:overscroll-contain print:h-auto print:overflow-visible print:bg-white print:p-0"
+        >
           <div className="pt-24 print:pt-0">
           {/* Top Floating Icy-White Frosted Ruler Bar (z-40 above blur z-20) */}
           <div className="no-print sticky top-20 z-40 mx-auto mb-5 flex max-w-[820px] flex-wrap items-center justify-between gap-3">
@@ -1028,7 +1024,10 @@ export function A4ProofingStudio({
               </DelayedTooltip>
 
               <span className="frosted-ice-glass rounded-full px-3 py-1 font-data text-[12.5px] text-[#0F1115]">
-                {ui.proofingPageCount(1, Math.max(1, totalPagesEstimate))}
+                {ui.proofingPageCount(
+                  Math.min(currentPage, Math.max(1, totalPagesEstimate)),
+                  Math.max(1, totalPagesEstimate)
+                )}
               </span>
             </div>
           </div>

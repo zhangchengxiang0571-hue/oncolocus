@@ -80,7 +80,7 @@ Angemessene körperliche Bewegung senkt das Lungenkrebsrisiko. Studien zeigen, d
 Der Verzehr von frischem Gemüse und Obst ist ein Schutzfaktor gegen Lungenkrebs. Eine hohe Obstaufnahme senkt das Lungenkrebsrisiko bei aktuellen Rauchern um 14% und bei ehemaligen Rauchern um 9%, während eine hohe Gemüseaufnahme das Risiko bei aktuellen Rauchern um 13% senkt.`,
     scientific_basis: `Die Interpretation des Lungenkrebs-Panels stützt sich auf Studien zur genetischen Suszeptibilität in der chinesischen Bevölkerung mit einer GRADE-Evidenzqualität von (B) oder höher gemäß der China Guideline for the Screening and Early Detection of Lung Cancer.
 
-Eine 2011 in Nature Genetics veröffentlichte Studie führte eine genomweite Assoziationsstudie (GWAS) bei 8,644 Lungenkrebsfällen und 9,486 Kontrollen durch, bestätigte 5p15 und 3q28 als Suszeptibilitätsloci für Lungenkrebs und identifizierte drei neue Loci auf 13q12.12 und 12q12.2 (rs753955, rs17728461 und rs36600), die das Lungenkrebsrisiko um 18% (OR = 1.18), 20% (OR = 1.20) bzw. 29% (OR = 1.29) erhöhten.`,
+Eine 2011 in Nature Genetics veröffentlichte Studie führte eine genomweite Assoziationsstudie (GWAS) bei 8,644 Lungenkrebsfällen und 9,486 Kontrollen durch, bestätigte 5p15 und 3q28 als Suszeptibilitätsloci für Lungenkrebs und identifizierte drei neue Loci auf 13q12.12 und 22q12.2 (rs753955, rs17728461 und rs36600), die das Lungenkrebsrisiko um 18% (OR = 1.18), 20% (OR = 1.20) bzw. 29% (OR = 1.29) erhöhten.`,
   },
   pancreatic_cancer: {
     etiology: `Die Ätiologie des Bauchspeicheldrüsenkrebses ist noch nicht vollständig verstanden, doch epidemiologische Studien zeigen, dass er mit mehreren Risikofaktoren assoziiert ist.

@@ -376,13 +376,7 @@ export function LocusInspectorDrawer({
                   {/* Peer-Reviewed GWAS Statistical Citation Strip */}
                   <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 rounded-[8px] border border-black/[0.06] bg-[#F7F7F8]/70 px-3.5 py-2.5 text-[11.5px]">
                     <div>
-                      <dt className="text-[#71717A]">
-                        {lang === 'zh'
-                          ? '变异等位基因（正链 +）'
-                          : lang === 'zh-TW'
-                            ? '變異對偶基因（正鏈 +）'
-                            : 'Variant (REF > ALT · +)'}
-                      </dt>
+                      <dt className="text-[#71717A]">{ui.drawerVariantLabel}</dt>
                       <dd className="mt-0.5 font-data font-semibold text-[#0F1115]">
                         {evidence.nonEffectAllele} &gt; {evidence.effectAllele}
                         <span className="ml-1.5 font-normal text-[#6B7280]">
@@ -399,17 +393,13 @@ export function LocusInspectorDrawer({
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[#71717A]">
-                        {lang === 'zh' ? '研究人群' : lang === 'zh-TW' ? '研究族群' : 'Study Ancestry'}
-                      </dt>
+                      <dt className="text-[#71717A]">{ui.drawerAncestryLabel}</dt>
                       <dd className="mt-0.5 font-medium text-[#0F1115]">
                         {formatAncestryLabel(evidence.ancestry, lang)}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[#71717A]">
-                        {lang === 'zh' ? '原始文献' : lang === 'zh-TW' ? '原始文獻' : 'Primary Citation'}
-                      </dt>
+                      <dt className="text-[#71717A]">{ui.drawerCitationLabel}</dt>
                       <dd className="mt-0.5 font-data font-medium">
                         {(() => {
                           const url = getCitationUrl(evidence.citation);
@@ -435,29 +425,13 @@ export function LocusInspectorDrawer({
                   <div className="rounded-[10px] border border-black/[0.08] bg-[#F7F7F8]/80 px-4 py-3.5 text-[12.5px] leading-[1.65] text-[#52525B]">
                     <div className="font-medium text-[#0F1115]">
                       {meta.hasVerifiedCytoband
-                        ? lang === 'zh'
-                          ? '当前癌种特异性 GWAS 效应量待补充'
-                          : lang === 'zh-TW'
-                            ? '當前癌種特異性 GWAS 效應量待補充'
-                            : 'Cancer-Specific GWAS Effect Size Pending'
-                        : lang === 'zh'
-                          ? 'GWAS 细胞遗传学定位与效应量待注释'
-                          : lang === 'zh-TW'
-                            ? 'GWAS 細胞遺傳學定位與效應量待註釋'
-                            : 'GWAS Cytogenetic & Effect Size Annotation Pending'}
+                        ? ui.drawerPendingCancerTitle
+                        : ui.drawerPendingGlobalTitle}
                     </div>
                     <p className="mt-1 text-[#6B7280]">
                       {meta.hasVerifiedCytoband
-                        ? lang === 'zh'
-                          ? '已核验 GRCh38 染色体定位，但当前所选癌种的经同行评议效应等位基因、OR、95% CI 与 PMID 尚未接入本地；为保证科研严谨性，系统不跨癌种复用或估算 OR。'
-                          : lang === 'zh-TW'
-                            ? '已核驗 GRCh38 染色體定位，但當前所選癌種經同儕審查之效應對偶基因、OR、95% CI 與 PMID 尚未接入本地；為確保科研嚴謹性，系統不跨癌種複用或推估 OR。'
-                            : 'GRCh38 cytogenetic position is verified, while cancer-specific peer-reviewed EA/NEA, OR, 95% CI, and PMID are not yet bundled locally. Cross-cancer reuse or estimated ORs are omitted for scientific rigor.'
-                        : lang === 'zh'
-                          ? '该位点已收录于检测面板知识库，但本地尚未接入其 GRCh38 精确染色体区段与经同行评议的 GWAS OR 效应量；为保证科研严谨性，系统不展示估算值。'
-                          : lang === 'zh-TW'
-                            ? '此位點已收錄於檢測面板知識庫，但本地尚未接入其 GRCh38 精確染色體區段與經同儕審查之 GWAS OR 效應量；為確保科研嚴謹性，系統不展示推估值。'
-                            : 'This locus is curated in the panel knowledge base, but verified GRCh38 cytogenetic band and peer-reviewed GWAS OR are not yet bundled locally. Unverified estimates are omitted for scientific rigor.'}
+                        ? ui.drawerPendingCancerBody
+                        : ui.drawerPendingGlobalBody}
                     </p>
                   </div>
                 </div>
