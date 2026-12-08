@@ -42,6 +42,20 @@ export function LocusInspectorDrawer({
   const [assocIdx, setAssocIdx] = useState(0);
   const reduced = useReducedMotion();
 
+  // 抽屉打开时允许 Esc 关闭。此前 Esc 只在 LocusDataTable 的键盘处理里存在，
+  // 而它在检测到 [role="dialog"] 时会提前 return，导致抽屉打开后按 Esc 无法关闭。
+  useEffect(() => {
+    if (!locus) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [locus, onClose]);
+
   useEffect(() => {
     if (!locus) return;
     if (preferredCancerId && preferredCancerId !== 'all') {

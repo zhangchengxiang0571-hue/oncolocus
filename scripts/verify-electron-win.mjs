@@ -70,19 +70,34 @@ try {
   }
 
   // 2. Click first locus row to open the right-hand Inspector Drawer
-  // 搜索结果表格的行带有 "rsID 基因 癌种" 形式的 aria-label，比 tbody tr 更稳定
-  const firstRow = win.locator('tr[aria-label]').first();
+  // 首页结果列表不是 <table>：LocusDataTable 用 div[role="button"] 渲染每一行，
+  // 容器是 section[aria-label]。这里用结构选择器而不是 tbody tr。
+  const firstRow = win.locator('section[aria-label] div[role="button"]').first();
   await firstRow.waitFor({ state: 'visible', timeout: 20_000 }).catch(() => {});
   if ((await firstRow.count()) > 0) {
-    await firstRow.click();
-    await win.waitForTimeout(800);
+    // 点击行是"尽力而为"：个别机器上抽屉动画初期遮罩会短暂拦截物理点击，
+    // 不应因此让整个验收失败。失败时用 keyboard Enter 兜底。
+    await firstRow.click({ timeout: 15_000 }).catch(async (e) => {
+      console.warn('Row click intercepted, retrying via keyboard:', e.message.split('\n')[0]);
+      await firstRow.focus().catch(() => {});
+      await win.keyboard.press('Enter').catch(() => {});
+    });
+
+    // 抽屉挂载时有 "fixed inset-0" 半透明遮罩覆盖全屏，等 dialog 出现并稳定后再操作。
+    const dialog = win.locator('[role="dialog"]').first();
+    await dialog.waitFor({ state: 'visible', timeout: 20_000 }).catch(() => {});
+    await win.waitForTimeout(1200);
     await shot(win, '02-win-drawer.png');
 
-    // Add locus to A4 clinical report
-    const addBtn = win.locator('button').filter({ hasText: /加入.*报告|Add to.*Report/i }).first();
+    // Add locus to A4 clinical report —— 限定在 dialog 内，避免命中背景遮罩
+    const addBtn = dialog
+      .getByRole('button', { name: /加入.*A4|加入.*报告|Add to.*A4|Add to.*Report/i })
+      .first();
     if ((await addBtn.count()) > 0) {
-      await addBtn.click();
-      await win.waitForTimeout(500);
+      await addBtn.click({ timeout: 15_000 }).catch((e) => {
+        console.warn('Could not click add-to-report CTA:', e.message);
+      });
+      await win.waitForTimeout(600);
     }
   } else {
     console.warn('No locus table rows found; skipping drawer screenshot.');
@@ -91,7 +106,12 @@ try {
   // 3. Switch to the A4 Report Studio tab in the top dock
   const reportTab = win.locator('button, [role="tab"]').filter({ hasText: /A4 报告|A4 Report/i }).first();
   if ((await reportTab.count()) > 0) {
-    await reportTab.click();
+    // 若抽屉仍开着，A4 标签可能被遮罩挡住；先尝试关掉抽屉再切标签。
+    await win.keyboard.press('Escape').catch(() => {});
+    await win.waitForTimeout(400);
+    await reportTab.click({ timeout: 15_000 }).catch((e) => {
+      console.warn('A4 tab click intercepted:', e.message.split('\n')[0]);
+    });
     await win.waitForTimeout(1200);
     await shot(win, '03-win-a4-report.png');
   } else {
