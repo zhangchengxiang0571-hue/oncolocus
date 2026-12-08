@@ -92,6 +92,7 @@ function createMainWindow() {
     minWidth: 1024,
     minHeight: 700,
     title: '位点图谱 · 肿瘤易感基因位点检索平台',
+    icon: !isMac ? path.join(__dirname, '../build/icon.png') : undefined,
     backgroundColor: '#FFFFFF',
     autoHideMenuBar: !isMac,
     titleBarStyle: isMac ? 'hiddenInset' : 'default',
