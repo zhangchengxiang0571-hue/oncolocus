@@ -117,7 +117,7 @@ export function DelayedTooltip({
               >
                 <span>{content}</span>
                 {shortcut && (
-                  <span className="ml-1.5 rounded border border-white/20 bg-white/10 px-1 py-0.5 font-sans text-[11px] text-white/85">
+                  <span className="ml-1.5 rounded border border-white/20 bg-white/10 px-1 py-0.5 font-sans text-[12px] text-white/85">
                     {shortcut}
                   </span>
                 )}

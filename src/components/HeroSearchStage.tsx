@@ -76,24 +76,11 @@ export function HeroSearchStage({
     if (!el) return;
     updateScrollEdges();
 
-    const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && e.deltaY !== 0) {
-        const atStart = el.scrollLeft <= 0 && e.deltaY < 0;
-        const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1 && e.deltaY > 0;
-        if (!atStart && !atEnd) {
-          e.preventDefault();
-          el.scrollLeft += e.deltaY;
-        }
-      }
-    };
-
     const ro = new ResizeObserver(updateScrollEdges);
     ro.observe(el);
-    el.addEventListener('wheel', onWheel, { passive: false });
     el.addEventListener('scroll', updateScrollEdges, { passive: true });
     return () => {
       ro.disconnect();
-      el.removeEventListener('wheel', onWheel);
       el.removeEventListener('scroll', updateScrollEdges);
     };
   }, [updateScrollEdges, cancers.length, lang]);
@@ -198,7 +185,7 @@ export function HeroSearchStage({
       <motion.div
         layout="position"
         transition={SPRINGS.layout}
-        className={`relative z-10 w-full ${isCompact ? 'pt-24' : 'pt-24 sm:pt-28'}`}
+        className={`relative z-10 w-full ${isCompact ? 'pt-20 sm:pt-22' : 'pt-20 sm:pt-24'}`}
       >
         {/* Collapsible Hero Headline (no eyebrow kicker above H1) */}
         <AnimatePresence initial={false}>
@@ -215,15 +202,15 @@ export function HeroSearchStage({
               transition={{ duration: 0.24, ease: EASINGS.smoothOut }}
               className="overflow-hidden text-center"
             >
-              <h1 className="font-serif-display text-[44px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#0F1115] sm:text-[48px] lg:text-[52px]">
+              <h1 className="font-serif-display text-balance text-[44px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#0F1115] sm:text-[48px] lg:text-[52px]">
                 <span>{ui.heroTitleBefore}</span>
                 <span className="text-[#6366F1]">{ui.heroTitleAccent}</span>
                 <span>{ui.heroTitleAfter}</span>
               </h1>
-              <p className="mx-auto mt-3.5 max-w-xl text-[15.5px] leading-[1.7] text-[#6B7280] sm:text-[16px]">
+              <p className="mx-auto mt-3.5 max-w-xl text-pretty text-[15.5px] leading-[1.7] text-[#6B7280] sm:text-[16px]">
                 {ui.homeSubtitle}
               </p>
-              <div className="h-7 sm:h-8" />
+              <div className="h-6 sm:h-7" />
             </motion.div>
           )}
         </AnimatePresence>
@@ -300,7 +287,7 @@ export function HeroSearchStage({
               const indexStr = String(idx + 1).padStart(2, '0');
               return (
                 <div key={c.id} className="flex shrink-0 items-center">
-                  <span className="h-6 w-[1px] shrink-0 bg-black/15" aria-hidden="true" />
+                  <span className="h-6 w-[1px] shrink-0 bg-black/[0.09]" aria-hidden="true" />
                   <button
                     type="button"
                     role="tab"
@@ -314,8 +301,8 @@ export function HeroSearchStage({
                   >
                     <div className="flex items-start gap-2 text-left">
                       <span
-                        className={`shrink-0 pt-[3px] font-data text-[11px] ${
-                          active ? 'font-semibold text-[#0F1115]' : 'text-[#9CA3AF]'
+                        className={`shrink-0 pt-[3px] font-data text-[12px] ${
+                          active ? 'font-semibold text-[#0F1115]' : 'text-[#71717A]'
                         }`}
                       >
                         {indexStr}
@@ -329,7 +316,7 @@ export function HeroSearchStage({
                           {primaryName}
                         </span>
                         {lang !== 'en' && (
-                          <span className="mt-0.5 whitespace-nowrap text-[10.5px] font-normal text-[#9CA3AF]">
+                          <span className="mt-0.5 whitespace-nowrap text-[12px] font-normal text-[#71717A]">
                             {c.nameEn}
                           </span>
                         )}

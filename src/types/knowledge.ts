@@ -1,4 +1,4 @@
-export type LocaleCode = 'zh' | 'en' | 'ja' | 'ko' | 'es' | 'fr' | 'de' | 'ru' | 'pt';
+export type LocaleCode = 'zh' | 'zh-TW' | 'en' | 'ja' | 'ko' | 'es' | 'fr' | 'de' | 'ru' | 'pt';
 export type Language = LocaleCode;
 export type ApplicableSex = 'both' | 'male' | 'female';
 export type AppMode = 'search' | 'batch' | 'catalog';
@@ -136,6 +136,8 @@ export interface MatchedLocusItem {
   riskDisplay: string;
   sourceLocation: string;
   sheetName: string;
+  /** True when the sample or reference genotype is a palindromic A/T or C/G SNP requiring strand QC. */
+  isPalindromic?: boolean;
 }
 
 export interface MatchedCancerGroup {
@@ -153,6 +155,7 @@ export interface BatchMatchResult {
   matchedUniqueRsids: number;
   unmatchedRsids: string[];
   matchedCancers: MatchedCancerGroup[];
+  palindromicCount?: number;
 }
 
 export interface SubjectInfo {

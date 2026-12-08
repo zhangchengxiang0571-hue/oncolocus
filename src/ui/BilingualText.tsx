@@ -18,7 +18,7 @@ export function BilingualText({
   en,
   locale,
   className = '',
-  enClassName = 'text-[11px] font-normal text-[#9CA3AF] ml-1.5 tracking-wide',
+  enClassName = 'text-[12px] font-normal text-[#9CA3AF] ml-1.5 tracking-wide',
 }: BilingualTextProps) {
   if (locale === 'en') {
     return <span className={className}>{en}</span>;

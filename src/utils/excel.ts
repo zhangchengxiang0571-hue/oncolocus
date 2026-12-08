@@ -1,5 +1,6 @@
 import * as XLSX from 'xlsx';
 import { formatSexLabel, type UIStrings } from '../i18n/ui';
+import { getLocusVisualMeta, isPalindromicGenotype } from './locusMetrics';
 import type {
   BatchMatchResult,
   ImportedLocusRow,
@@ -290,10 +291,11 @@ export function matchImportedLoci(
       const lociByRsid = cancerMap.get(assoc.cancerId) ?? new Map<string, MatchedLocusItem>();
       cancerMap.set(assoc.cancerId, lociByRsid);
 
+      const sampleGeno = appliesRowAnnotation && row.sampleGenotype ? row.sampleGenotype : '—';
       const item: MatchedLocusItem = {
         rsid: locus.rsid,
         gene: isExplicit && row.geneRaw ? row.geneRaw : assoc.gene,
-        sampleGenotype: appliesRowAnnotation && row.sampleGenotype ? row.sampleGenotype : '—',
+        sampleGenotype: sampleGeno,
         referenceGenotype: refGenotype,
         riskLevel,
         riskDisplay: riskLabels[riskLevel],
@@ -301,6 +303,7 @@ export function matchImportedLoci(
           ? translateSourceLocation(row.sourceLocationRaw, assoc.sourceLocation, kb.lang)
           : assoc.sourceLocation,
         sheetName: row.sheetName,
+        isPalindromic: isPalindromicGenotype(sampleGeno) || isPalindromicGenotype(refGenotype),
       };
 
       // Keep the best row per (cancer, rsID): an annotated beat an unannotated one.
@@ -343,20 +346,31 @@ export function matchImportedLoci(
     });
   }
 
+  const palindromicRsids = new Set<string>();
+  for (const g of matchedCancers) {
+    for (const loc of g.loci) {
+      if (loc.isPalindromic) palindromicRsids.add(loc.rsid.toLowerCase());
+    }
+  }
+
   return {
     totalImportedRows: selectedRows.length,
     uniqueImportedRsids: uniqueImportedSet.size,
     matchedUniqueRsids: matchedUniqueSet.size,
     unmatchedRsids: Array.from(unmatchedSet),
     matchedCancers,
+    palindromicCount: palindromicRsids.size,
   };
 }
 
 export function downloadExcelTemplate(lang: Language): void {
+  const isZhTw = lang === 'zh-TW';
   const isZh = lang === 'zh';
-  const headers = isZh
-    ? ['检测位点(rsID)', '样本检测结果(选填)', '参考结果(选填)', '风险提示(选填)', '检测基因(选填)']
-    : ['Locus(rsID)', 'Sample Genotype(Optional)', 'Reference(Optional)', 'Risk Indicator(Optional)', 'Gene(Optional)'];
+  const headers = isZhTw
+    ? ['檢測位點(rsID)', '樣本檢測結果(選填)', '參考結果(選填)', '風險提示(選填)', '檢測基因(選填)']
+    : isZh
+      ? ['检测位点(rsID)', '样本检测结果(选填)', '参考结果(选填)', '风险提示(选填)', '检测基因(选填)']
+      : ['Locus(rsID)', 'Sample Genotype(Optional)', 'Reference(Optional)', 'Risk Indicator(Optional)', 'Gene(Optional)'];
 
   const sampleRows = [
     ['rs372883', 'TC', 'TT', '↓', 'BACH1'],
@@ -377,8 +391,19 @@ export function downloadExcelTemplate(lang: Language): void {
   ];
 
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, isZh ? '位点导入模板' : 'Loci_Template');
-  XLSX.writeFile(wb, isZh ? 'GenoSearch_基因位点导入模板.xlsx' : 'GenoSearch_Loci_Template.xlsx');
+  XLSX.utils.book_append_sheet(
+    wb,
+    ws,
+    isZhTw ? '位點匯入範本' : isZh ? '位点导入模板' : 'Loci_Template'
+  );
+  XLSX.writeFile(
+    wb,
+    isZhTw
+      ? 'OncoLocus_基因位點匯入範本.xlsx'
+      : isZh
+        ? 'OncoLocus_基因位点导入模板.xlsx'
+        : 'OncoLocus_Loci_Template.xlsx'
+  );
 }
 
 /**
@@ -468,12 +493,93 @@ export function buildSheetsFromRsids(rsids: string[], sheetName: string): Parsed
   ];
 }
 
+const GENOTYPE_TOKEN = /^(?:[ACGT]{2}|[ACGT][/\-|][ACGT]|I\/?D|D\/?I|I{2}|D{2})$/i;
+
+/**
+ * Parse free-form pasted text containing rsIDs and optional sample genotypes / risk hints.
+ * Supports:
+ * - One rsID per line or separated by commas / spaces / semicolons (`rs4488809, rs2274223`)
+ * - Tab/space/comma-delimited rows with genotype and optional risk (`rs4488809\tCC\t↑` or `rs2274223 A/G`)
+ */
+export function parsePastedLociText(rawText: string, sheetName: string): ParsedSheet[] {
+  const rows: ImportedLocusRow[] = [];
+  const seen = new Set<string>();
+  const lines = rawText.split(/\r?\n/);
+
+  let rowCounter = 0;
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) continue;
+
+    const rsidMatches = line.match(/rs\d+/gi);
+    if (!rsidMatches || rsidMatches.length === 0) continue;
+
+    if (rsidMatches.length > 1) {
+      for (const m of rsidMatches) {
+        const rsid = m.toLowerCase();
+        if (seen.has(rsid)) continue;
+        seen.add(rsid);
+        rowCounter++;
+        rows.push({
+          rowIndex: rowCounter,
+          sheetName,
+          rsid,
+          riskLevel: 'unannotated',
+        });
+      }
+      continue;
+    }
+
+    const tokens = line
+      .split(/[\t,;，；\s]+/)
+      .map((t) => t.trim())
+      .filter(Boolean);
+    const rsidIdx = tokens.findIndex((t) => Boolean(normalizeRsid(t)));
+    if (rsidIdx === -1) continue;
+    const rsid = normalizeRsid(tokens[rsidIdx]);
+    if (!rsid || seen.has(rsid)) continue;
+    seen.add(rsid);
+    rowCounter++;
+
+    let sampleGenotype: string | undefined;
+    let riskRaw = '';
+    for (let i = rsidIdx + 1; i < tokens.length; i++) {
+      const tok = tokens[i];
+      if (!sampleGenotype && GENOTYPE_TOKEN.test(tok)) {
+        sampleGenotype = tok.replace(/[/\-|]/g, '').toUpperCase();
+      } else if (!riskRaw && normalizeRiskIndicator(tok) !== 'unannotated') {
+        riskRaw = tok;
+      }
+    }
+
+    rows.push({
+      rowIndex: rowCounter,
+      sheetName,
+      rsid,
+      sampleGenotype,
+      riskRaw: riskRaw || undefined,
+      riskLevel: normalizeRiskIndicator(riskRaw),
+    });
+  }
+
+  return [
+    {
+      name: sheetName,
+      totalRows: rows.length,
+      detectedRsidCount: rows.length,
+      hasCancerColumn: false,
+      rows,
+    },
+  ];
+}
+
 /** Export the cleaned, matched (and checked) locus rows to a local .xlsx workbook. */
 export function exportMatchedDetailsExcel(
   groups: MatchedCancerGroup[],
   ui: UIStrings,
   lang: Language
 ): void {
+  const isZhTw = lang === 'zh-TW';
   const isZh = lang === 'zh';
   const headers = [
     ui.reportColCancer,
@@ -483,6 +589,9 @@ export function exportMatchedDetailsExcel(
     ui.reportColSampleResult,
     ui.reportColRefResult,
     ui.reportColRiskHint,
+    'GRCh38 Cytoband',
+    'GWAS OR (EA/NEA · Citation)',
+    'Strand QC',
     ui.reportColSource,
   ];
 
@@ -490,6 +599,8 @@ export function exportMatchedDetailsExcel(
   for (const g of groups) {
     const sexLabel = formatSexLabel(g.cancer.applicableSex, ui);
     for (const loc of g.loci) {
+      const meta = getLocusVisualMeta(loc.rsid, g.cancer.id);
+      const ev = meta.evidence;
       dataRows.push([
         g.cancer.name,
         sexLabel,
@@ -498,6 +609,11 @@ export function exportMatchedDetailsExcel(
         loc.sampleGenotype,
         loc.referenceGenotype,
         loc.riskDisplay,
+        meta.hasVerifiedCytoband ? meta.cytoband : '—',
+        ev
+          ? `OR ${ev.effectOr.toFixed(2)} (${ev.effectAllele}/${ev.nonEffectAllele}${ev.ci95 !== '—' ? `, 95% CI ${ev.ci95}` : ''}; ${ev.citation})`
+          : '—',
+        loc.isPalindromic ? 'Palindromic A/T·C/G (Verify Strand)' : 'OK',
         loc.sourceLocation,
       ]);
     }
@@ -512,16 +628,25 @@ export function exportMatchedDetailsExcel(
     { wch: 16 },
     { wch: 14 },
     { wch: 16 },
+    { wch: 16 },
+    { wch: 36 },
+    { wch: 24 },
     { wch: 20 },
   ];
 
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, isZh ? '清洗后匹配明细' : 'Matched_Details');
+  XLSX.utils.book_append_sheet(
+    wb,
+    ws,
+    isZhTw ? '清洗後匹配明細' : isZh ? '清洗后匹配明细' : 'Matched_Details'
+  );
   const dateTag = new Date().toISOString().slice(0, 10);
   XLSX.writeFile(
     wb,
-    isZh
-      ? `GenoSearch_匹配位点明细_${dateTag}.xlsx`
-      : `GenoSearch_Matched_Loci_${dateTag}.xlsx`
+    isZhTw
+      ? `OncoLocus_匹配位點明細_${dateTag}.xlsx`
+      : isZh
+        ? `OncoLocus_匹配位点明细_${dateTag}.xlsx`
+        : `OncoLocus_Matched_Loci_${dateTag}.xlsx`
   );
 }

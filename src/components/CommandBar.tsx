@@ -330,12 +330,12 @@ export function CommandBar({
         <div
           id={listId}
           role="listbox"
-          className="search-popover absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-[16px] py-1.5"
+          className="search-popover absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-[12px] py-1.5"
         >
           {showingHistory ? (
             <>
               <div className="flex items-center justify-between px-4 pb-1 pt-1">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-wider text-[#9CA3AF]">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[12px] font-medium uppercase tracking-wider text-[#9CA3AF]">
                   <History className="h-3 w-3" strokeWidth={1.65} />
                   {ui.historyTitle}
                 </span>
@@ -346,7 +346,7 @@ export function CommandBar({
                     clearHistory();
                     setHistory([]);
                   }}
-                  className="text-[11px] font-medium text-[#9CA3AF] transition-colors hover:text-[#0F1115]"
+                  className="text-[12px] font-medium text-[#9CA3AF] transition-colors hover:text-[#0F1115]"
                 >
                   {ui.historyClear}
                 </button>
@@ -390,7 +390,7 @@ export function CommandBar({
                 }`}
               >
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="w-10 shrink-0 font-mono text-[10.5px] uppercase text-[#9CA3AF]">
+                  <span className="w-10 shrink-0 font-mono text-[12px] uppercase text-[#9CA3AF]">
                     {kindLabel(item.kind, ui)}
                   </span>
                   <span

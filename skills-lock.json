@@ -6,6 +6,13 @@
       "skillPath": ".agents/skills/impeccable/SKILL.md",
       "source": "pbakaus/impeccable",
       "sourceType": "github"
+    },
+    "pristine": {
+      "commit": "18efd16b4e8c19b6894c3454f7e3e419089c1dd6",
+      "computedHash": "1b2365fff1a1c23d98f6f4cc9adc2d519715a55f07d26464be455deef0f3fe66",
+      "skillPath": "skills/pristine/SKILL.md",
+      "source": "dhruvjainin/pristine",
+      "sourceType": "github"
     }
   },
   "version": 2

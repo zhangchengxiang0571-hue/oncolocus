@@ -128,7 +128,7 @@ export function CommandPalette({
         label: ui.cmdActionToggleLang,
         badge: lang.toUpperCase(),
         icon: 'lang',
-        keywords: 'lang language toggle zh en ja ko es fr de ru pt 中文 英文 日语 韩语 语言 切换',
+        keywords: 'lang language toggle zh zh-tw en ja ko es fr de ru pt 中文 简体 繁体 繁體 英文 日语 韩语 语言 切换',
         run: () => {
           setQuery('');
           setActiveIndex(0);
@@ -336,7 +336,7 @@ export function CommandPalette({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -4 }}
             transition={{ duration: 0.18, ease: EASINGS.smoothOut }}
-            className="frosted-ice-glass relative z-10 w-full max-w-[580px] overflow-hidden rounded-[16px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.18)]"
+            className="frosted-ice-glass relative z-10 w-full max-w-[580px] overflow-hidden rounded-[12px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.18)]"
           >
             {/* Input Bar */}
             <div className="flex h-12 items-center gap-2.5 border-b border-black/[0.08] px-4">
@@ -353,25 +353,30 @@ export function CommandPalette({
                 autoComplete="off"
                 className="min-w-0 flex-1 bg-transparent text-[14px] text-[#0F1115] placeholder:text-[#9CA3AF] focus:outline-none"
               />
-              <kbd className="rounded-[5px] border border-black/[0.08] bg-[#F7F7F8] px-1.5 py-0.5 font-mono text-[10px] text-[#6B7280]">
-                ESC
-              </kbd>
+              <button
+                type="button"
+                onClick={() => (langPickerOpen ? setLangPickerOpen(false) : onClose())}
+                aria-label={ui.drawerClose}
+                className="shrink-0 rounded-[6px] border border-black/[0.08] bg-[#F7F7F8] px-2 py-0.5 font-sans text-[12px] font-medium tracking-[0.01em] text-[#52525B] transition-colors hover:border-black/20 hover:bg-[#EFEFF1] hover:text-[#0F1115]"
+              >
+                Esc
+              </button>
             </div>
 
-            {/* Results List or Inline 9-Language Picker */}
+            {/* Results List or Inline 10-Language Picker */}
             <div className="max-h-[56vh] overflow-y-auto py-2">
               {langPickerOpen ? (
                 <div>
                   <div className="flex items-center justify-between px-4 pb-1.5 pt-1">
-                    <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#9CA3AF]">
+                    <span className="font-sans text-[12px] font-medium tracking-[0.04em] text-[#71717A]">
                       {ui.cmdActionToggleLang}
                     </span>
                     <button
                       type="button"
                       onClick={() => setLangPickerOpen(false)}
-                      className="text-[11px] font-medium text-[#6366F1] hover:underline"
+                      className="rounded-[5px] px-1.5 py-0.5 font-sans text-[12px] font-medium text-[#6366F1] transition-colors hover:bg-[#6366F1]/10"
                     >
-                      ESC
+                      Esc
                     </button>
                   </div>
                   {LOCALE_LIST.map((item, idx) => {
@@ -393,16 +398,11 @@ export function CommandPalette({
                           active ? 'bg-[#F7F7F8]' : 'hover:bg-[#F7F7F8]/60'
                         }`}
                       >
-                        <span className="flex items-baseline gap-2">
-                          <span className="text-[13.5px] font-medium text-[#0F1115]">
-                            {item.nativeLabel}
-                          </span>
-                          {lang !== 'en' && item.code !== 'en' && (
-                            <span className="text-xs text-[#9CA3AF]">{item.englishLabel}</span>
-                          )}
+                        <span className="text-[13.5px] font-medium text-[#0F1115]">
+                          {item.nativeLabel}
                         </span>
                         <span className="flex items-center gap-2">
-                          <span className="rounded-[4px] border border-black/[0.08] bg-[#F7F7F8] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#6B7280]">
+                          <span className="rounded-[4px] border border-black/[0.08] bg-[#F7F7F8] px-1.5 py-0.5 font-mono text-[12px] uppercase text-[#6B7280]">
                             {item.code}
                           </span>
                           {current && (
@@ -424,7 +424,7 @@ export function CommandPalette({
 
                   return (
                     <div key={key} className="mb-2 last:mb-0">
-                      <div className="px-4 pb-1 pt-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#9CA3AF]">
+                      <div className="px-4 pb-1 pt-1.5 font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-[#9CA3AF]">
                         {title}
                       </div>
                       {groupItems.map((item) => {
@@ -448,7 +448,7 @@ export function CommandPalette({
                                 renderIcon(item.icon)
                               ) : item.badge ? (
                                 <span
-                                  className={`shrink-0 rounded-[4px] border px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
+                                  className={`shrink-0 rounded-[4px] border px-1.5 py-0.5 font-mono text-[12px] tabular-nums ${
                                     item.group === 'cancers'
                                       ? 'border-black/[0.08] bg-[#F7F7F8] text-[#6B7280]'
                                       : 'border-[#6366F1]/25 bg-[#6366F1]/10 text-[#6366F1]'
@@ -474,7 +474,7 @@ export function CommandPalette({
                                 </span>
                               )}
                               {item.icon && item.badge && (
-                                <span className="rounded-[4px] border border-black/[0.08] bg-[#F7F7F8] px-1.5 py-0.5 font-mono text-[10px] text-[#6B7280]">
+                                <span className="rounded-[4px] border border-black/[0.08] bg-[#F7F7F8] px-1.5 py-0.5 font-mono text-[12px] text-[#6B7280]">
                                   {item.badge}
                                 </span>
                               )}
@@ -489,7 +489,7 @@ export function CommandPalette({
             </div>
 
             {/* Footer Hints */}
-            <div className="flex items-center justify-between border-t border-black/[0.08] bg-white/45 px-4 py-2 font-mono text-[10.5px] text-[#6B7280]">
+            <div className="flex items-center justify-between border-t border-black/[0.08] bg-white/45 px-4 py-2 font-mono text-[12px] text-[#6B7280]">
               <span>{ui.cmdFooterNav}</span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />

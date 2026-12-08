@@ -1,6 +1,7 @@
 import type { CancerEntry } from '../../types/knowledge';
 import type { LocaleCode } from '../locales';
 import type { MonographByCancer, MonographLimitations, MonographSections } from './types';
+import { MONOGRAPH as ZH_TW, LIMITATIONS as ZH_TW_LIMITATIONS } from './zhTw';
 import { MONOGRAPH as ES, LIMITATIONS as ES_LIMITATIONS } from './es';
 import { MONOGRAPH as FR, LIMITATIONS as FR_LIMITATIONS } from './fr';
 import { MONOGRAPH as JA, LIMITATIONS as JA_LIMITATIONS } from './ja';
@@ -14,6 +15,7 @@ type NonZhEnLocale = Exclude<LocaleCode, 'zh' | 'en'>;
 const BY_LOCALE: Partial<
   Record<NonZhEnLocale, { monograph: MonographByCancer; limitations: MonographLimitations }>
 > = {
+  'zh-TW': { monograph: ZH_TW, limitations: ZH_TW_LIMITATIONS },
   es: { monograph: ES, limitations: ES_LIMITATIONS },
   fr: { monograph: FR, limitations: FR_LIMITATIONS },
   ja: { monograph: JA, limitations: JA_LIMITATIONS },

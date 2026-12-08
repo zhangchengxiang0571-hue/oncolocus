@@ -13,6 +13,7 @@ import { RiskBadge } from '../ui/RiskBadge';
 import { DnaHelix } from '../ui/DnaHelix';
 import { SequencingBarcodeRule } from '../ui/GenomicHelixArt';
 import { READING_WIDTH } from '../ui/tokens';
+import { getLocusVisualMeta, REFERENCE_GENOME_BUILD } from '../utils/locusMetrics';
 
 const REPORT_MEDICAL_SECTIONS = [
   { key: 'etiology', num: '01' },
@@ -136,6 +137,15 @@ export function ReportDocument({
                     [ui.subjectFields.age, subjectInfo.age.trim() || '—', false],
                     [ui.subjectFields.sampleId, subjectInfo.sampleId.trim() || '—', true],
                     [ui.subjectFields.reportDate, dateDisplay, true],
+                    [
+                      lang === 'zh'
+                        ? '参考基因组与链向'
+                        : lang === 'zh-TW'
+                          ? '參考基因體與鏈向'
+                          : 'Reference Build & Strand',
+                      `${REFERENCE_GENOME_BUILD} · Forward (+)`,
+                      true,
+                    ],
                   ] as [string, string, boolean][]
                 ).map(([label, value, mono]) => (
                   <tr key={label}>
@@ -266,6 +276,42 @@ export function ReportDocument({
             </div>
           </div>
         </div>
+
+        {/* Bioinformatics & Strand-Alignment QC Specification (Unified with Web UI) */}
+        <div className="mt-6 rounded-[6px] border border-[#DCD7CD] bg-[#FAF9F6] px-4 py-3.5 text-[12px] leading-[1.7] text-[#374151] print-avoid-break">
+          <div className="font-semibold text-[#14191F]">
+            {lang === 'zh'
+              ? '生信坐标系、链向质控与 GWAS 证据标注规范'
+              : lang === 'zh-TW'
+                ? '生資座標系、鏈向質控與 GWAS 證據標註規範'
+                : 'Genomic Build, Strand-Alignment QC & GWAS Evidence Policy'}
+          </div>
+          <ul className="mt-1.5 list-disc space-y-1 pl-4">
+            <li>
+              {lang === 'zh'
+                ? `参考坐标系：${REFERENCE_GENOME_BUILD}（正链 +）。批量导入比对按基因型字符精确匹配，不执行自动正负链翻转；若样本包含回文位点（A/T、C/G），需由研究者复核测序链向。`
+                : lang === 'zh-TW'
+                  ? `參考座標系：${REFERENCE_GENOME_BUILD}（正鏈 +）。批次匯入比對按基因型字元精確匹配，不執行自動正負鏈翻轉；若樣本包含迴文位點（A/T、C/G），需由研究者複核定序鏈向。`
+                  : `Coordinate system: ${REFERENCE_GENOME_BUILD} (forward + strand). Batch matching compares genotype strings directly without automatic +/- strand flipping; palindromic SNPs (A/T, C/G) require manual strand verification.`}
+              {(matchResult.palindromicCount ?? 0) > 0 && (
+                <span className="ml-1.5 font-semibold text-[#B45309]">
+                  {lang === 'zh'
+                    ? `（本次检出 ${matchResult.palindromicCount} 个回文位点，已在明细表标注）`
+                    : lang === 'zh-TW'
+                      ? `（本次檢出 ${matchResult.palindromicCount} 個迴文位點，已在明細表標註）`
+                      : ` (${matchResult.palindromicCount} palindromic SNP(s) flagged below)`}
+                </span>
+              )}
+            </li>
+            <li>
+              {lang === 'zh'
+                ? '科研严谨性原则：明细表仅展示经核验的 GRCh38 染色体区段与对应癌种经同行评议的 GWAS 统计量（效应等位基因、OR、95% CI、PMID）；未核验项统一以 “—” 留空，不展示算法估算值，也不跨癌种复用 OR。'
+                : lang === 'zh-TW'
+                  ? '科研嚴謹性原則：明細表僅展示經核驗之 GRCh38 染色體區段與對應癌種經同儕審查之 GWAS 統計量（效應對偶基因、OR、95% CI、PMID）；未核驗項統一以「—」留空，不展示演算法推估值，亦不跨癌種複用 OR。'
+                  : 'Scientific rigor policy: Detail tables display only verified GRCh38 cytogenetic bands and cancer-specific peer-reviewed GWAS statistics (EA/NEA, OR, 95% CI, PMID); unverified fields remain “—” with zero algorithmic estimation or cross-cancer OR reuse.'}
+            </li>
+          </ul>
+        </div>
       </section>
       )}
 
@@ -387,37 +433,64 @@ export function ReportDocument({
                 <table className="academic-table text-left text-xs sm:text-[13px]">
                   <thead className="text-[11.5px] font-semibold text-[#14191F]">
                     <tr>
-                      <th className="px-3.5 py-2.5 text-left">{ui.reportColGene}</th>
-                      <th className="px-3.5 py-2.5 text-left">{ui.reportColRsid}</th>
-                      <th className="px-3.5 py-2.5 text-left">{ui.reportColSampleResult}</th>
-                      <th className="px-3.5 py-2.5 text-left">{ui.reportColRefResult}</th>
-                      <th className="px-3.5 py-2.5 text-left">{ui.reportColRiskHint}</th>
-                      <th className="px-3.5 py-2.5 text-left">{ui.reportColSource}</th>
+                      <th className="px-3 py-2.5 text-left">{ui.reportColGene}</th>
+                      <th className="px-3 py-2.5 text-left">{ui.reportColRsid}</th>
+                      <th className="px-3 py-2.5 text-left">{ui.reportColSampleResult}</th>
+                      <th className="px-3 py-2.5 text-left">{ui.reportColRefResult}</th>
+                      <th className="px-3 py-2.5 text-left">{ui.reportColRiskHint}</th>
+                      <th className="px-3 py-2.5 text-left">GRCh38 / GWAS</th>
+                      <th className="px-3 py-2.5 text-left">{ui.reportColSource}</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {group.loci.map((loc) => (
-                      <tr key={`${group.cancer.id}-${loc.rsid}`}>
-                        <td className="whitespace-nowrap px-3.5 py-2 font-mono text-xs font-semibold text-[#14191F]">
-                          {loc.gene}
-                        </td>
-                        <td className="whitespace-nowrap px-3.5 py-2 font-mono text-xs font-semibold text-[#0E416D]">
-                          {loc.rsid}
-                        </td>
-                        <td className="whitespace-nowrap px-3.5 py-2 font-mono text-xs font-semibold text-[#14191F]">
-                          {loc.sampleGenotype}
-                        </td>
-                        <td className="whitespace-nowrap px-3.5 py-2 font-mono text-xs text-[#5E6873]">
-                          {loc.referenceGenotype}
-                        </td>
-                        <td className="px-3.5 py-2">
-                          <RiskBadge level={loc.riskLevel} label={loc.riskDisplay} />
-                        </td>
-                        <td className="px-3.5 py-2 text-xs text-[#5E6873]">
-                          {formatSourceLocation(loc.sourceLocation, ui)}
-                        </td>
-                      </tr>
-                    ))}
+                    {group.loci.map((loc) => {
+                      const meta = getLocusVisualMeta(loc.rsid, group.cancer.id);
+                      const ev = meta.evidence;
+                      return (
+                        <tr key={`${group.cancer.id}-${loc.rsid}`}>
+                          <td className="whitespace-nowrap px-3 py-2 font-mono text-xs font-semibold text-[#14191F]">
+                            {loc.gene}
+                          </td>
+                          <td className="whitespace-nowrap px-3 py-2 font-mono text-xs font-semibold text-[#0E416D]">
+                            {loc.rsid}
+                          </td>
+                          <td className="whitespace-nowrap px-3 py-2 font-mono text-xs font-semibold text-[#14191F]">
+                            <span>{loc.sampleGenotype}</span>
+                            {loc.isPalindromic && (
+                              <span
+                                title="Palindromic A/T or C/G SNP — verify strand orientation"
+                                className="ml-1 rounded bg-[#FEF3C7] px-1 py-0.5 text-[10px] font-medium text-[#B45309]"
+                              >
+                                A/T·C/G
+                              </span>
+                            )}
+                          </td>
+                          <td className="whitespace-nowrap px-3 py-2 font-mono text-xs text-[#5E6873]">
+                            {loc.referenceGenotype}
+                          </td>
+                          <td className="px-3 py-2">
+                            <RiskBadge level={loc.riskLevel} label={loc.riskDisplay} />
+                          </td>
+                          <td className="px-3 py-2 font-mono text-[11px] leading-[1.45] text-[#374151]">
+                            {meta.hasVerifiedCytoband ? (
+                              <div>
+                                <span className="font-semibold text-[#14191F]">{meta.cytoband}</span>
+                                {ev ? (
+                                  <div className="text-[10.5px] text-[#5E6873]">
+                                    OR {ev.effectOr.toFixed(2)} ({ev.effectAllele}/{ev.nonEffectAllele}) · {ev.citation}
+                                  </div>
+                                ) : null}
+                              </div>
+                            ) : (
+                              <span className="text-[#9CA3AF]">—</span>
+                            )}
+                          </td>
+                          <td className="px-3 py-2 text-xs text-[#5E6873]">
+                            {formatSourceLocation(loc.sourceLocation, ui)}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

@@ -1,12 +1,13 @@
 import type { LocaleCode } from './locales';
 import { UI_TEXT, type UIStrings } from './ui';
+import { UI_ZH_TW } from './uiZhTw';
 
 type PartialLocaleStrings = Partial<Omit<UIStrings, 'sections' | 'subjectFields'>> & {
   sections?: Partial<UIStrings['sections']>;
   subjectFields?: Partial<UIStrings['subjectFields']>;
 };
 
-const OVERRIDES: Record<Exclude<LocaleCode, 'zh' | 'en'>, PartialLocaleStrings> = {
+const OVERRIDES: Record<Exclude<LocaleCode, 'zh' | 'zh-TW' | 'en'>, PartialLocaleStrings> = {
   ja: {
     homeTitle: 'がん感受性遺伝子座検索',
     homeSubtitle: 'ローカルのがんゲノム知識ベースから rsID・遺伝子・25種のがんパネルを即座に検索',
@@ -1638,6 +1639,7 @@ const OVERRIDES: Record<Exclude<LocaleCode, 'zh' | 'en'>, PartialLocaleStrings> 
 
 export function getUIText(locale: LocaleCode): UIStrings {
   if (locale === 'zh') return UI_TEXT.zh;
+  if (locale === 'zh-TW') return UI_ZH_TW;
   if (locale === 'en') return UI_TEXT.en;
   const ov = OVERRIDES[locale];
   return {

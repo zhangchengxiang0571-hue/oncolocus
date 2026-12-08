@@ -1,9 +1,10 @@
 import type { CancerEntry } from '../types/knowledge';
 
-export type LocaleCode = 'zh' | 'en' | 'ja' | 'ko' | 'es' | 'fr' | 'de' | 'ru' | 'pt';
+export type LocaleCode = 'zh' | 'zh-TW' | 'en' | 'ja' | 'ko' | 'es' | 'fr' | 'de' | 'ru' | 'pt';
 
 export const LOCALE_LIST: { code: LocaleCode; nativeLabel: string; englishLabel: string }[] = [
-  { code: 'zh', nativeLabel: '中文', englishLabel: 'Chinese' },
+  { code: 'zh', nativeLabel: '简体中文', englishLabel: 'Simplified Chinese' },
+  { code: 'zh-TW', nativeLabel: '繁體中文', englishLabel: 'Traditional Chinese' },
   { code: 'en', nativeLabel: 'English', englishLabel: 'English' },
   { code: 'ja', nativeLabel: '日本語', englishLabel: 'Japanese' },
   { code: 'ko', nativeLabel: '한국어', englishLabel: 'Korean' },
@@ -15,6 +16,33 @@ export const LOCALE_LIST: { code: LocaleCode; nativeLabel: string; englishLabel:
 ];
 
 export const CANCER_NAMES_BY_LOCALE: Record<Exclude<LocaleCode, 'zh' | 'en'>, Record<string, string>> = {
+  'zh-TW': {
+    lung_cancer: '肺癌',
+    pancreatic_cancer: '胰臟癌',
+    colorectal_cancer: '大腸直腸癌',
+    gastric_cancer: '胃癌',
+    esophageal_cancer: '食道癌',
+    liver_cancer: '肝癌',
+    kidney_cancer: '腎臟癌',
+    bladder_cancer: '膀胱癌',
+    thyroid_cancer: '甲狀腺癌',
+    laryngeal_cancer: '喉癌',
+    oral_cancer: '口腔癌',
+    cll: '慢性淋巴性白血病',
+    lymphoma: '淋巴瘤',
+    multiple_myeloma: '多發性骨髓瘤',
+    basal_cell_carcinoma: '基底細胞癌',
+    glioma: '神經膠質瘤',
+    nasopharyngeal_cancer: '鼻咽癌',
+    melanoma: '黑色素瘤',
+    breast_cancer: '乳癌',
+    cervical_cancer: '子宮頸癌',
+    ovarian_cancer: '卵巢癌',
+    uterine_fibroids: '子宮肌瘤',
+    male_breast_cancer: '男性乳癌',
+    prostate_cancer: '攝護腺癌',
+    testicular_cancer: '睪丸癌',
+  },
   ja: {
     lung_cancer: '肺がん',
     pancreatic_cancer: '膵臓がん',

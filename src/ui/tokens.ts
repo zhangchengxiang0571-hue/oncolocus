@@ -11,10 +11,38 @@ export const T = {
   pillDark: '#111113',
   ink: '#0F1115',
   inkSecondary: '#6B7280',
-  inkMuted: '#9CA3AF',
+  inkMuted: '#71717A',
   accent: '#6366F1',
   riskHigh: '#E11D48',
   riskReady: '#10B981',
+} as const;
+
+/** Typographic scale shared by every non-print surface. */
+export const TYPE = {
+  micro: 'text-[12px]',
+  caption: 'text-[13px]',
+  body: 'text-[14px]',
+} as const;
+
+/** Radius tier: controls 8px, cards 12px. Pills intentionally stay 999px. */
+export const RADIUS = {
+  control: 'rounded-[8px]',
+  card: 'rounded-[12px]',
+} as const;
+
+/** Status semantics used by badges, icons and inline state text. */
+export const STATUS = {
+  success: '#10B981',
+  successInk: '#047857',
+  successSoft: '#ECFDF5',
+  successBorder: '#A7F3D0',
+  danger: '#E11D48',
+  dangerInk: '#BE123C',
+  dangerSoft: '#FFF1F2',
+  dangerBorder: '#FECDD3',
+  info: '#6366F1',
+  neutral: '#6B7280',
+  neutralMuted: '#71717A',
 } as const;
 
 export const ICON_STROKE = 1.65;
@@ -33,10 +61,10 @@ export type RiskBadgeLevel = 'increased' | 'decreased' | 'normal' | 'unannotated
 
 /** Clean paper-surface risk badges (A4 ReportDocument & print). */
 export const RISK_BADGE: Record<RiskBadgeLevel, string> = {
-  increased: 'border-[#FECDD3] bg-[#FFF1F2] text-[#BE123C]',
-  decreased: 'border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]',
-  normal: 'border-black/[0.10] bg-[#F7F7F8] text-[#4B5563]',
-  unannotated: 'border-black/[0.08] bg-white text-[#9CA3AF]',
+  increased: 'border-[var(--status-danger-border)] bg-[var(--status-danger-soft)] text-[var(--status-danger-ink)]',
+  decreased: 'border-[var(--status-success-border)] bg-[var(--status-success-soft)] text-[var(--status-success-ink)]',
+  normal: 'border-black/[0.10] bg-[var(--bg-subtle)] text-[#4B5563]',
+  unannotated: 'border-black/[0.08] bg-[var(--bg-paper)] text-[var(--text-muted)]',
 };
 
 /** Subtle monochrome light-UI risk badges. */

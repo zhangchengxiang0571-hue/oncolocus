@@ -62,7 +62,7 @@ function CancerUnderlineSwitcher({
             role="tab"
             aria-selected={active}
             onClick={() => onSelect(idx)}
-            className={`relative inline-flex shrink-0 items-baseline gap-2 whitespace-nowrap pb-3 pt-1 text-[14px] transition-colors focus:outline-none ${
+            className={`relative inline-flex shrink-0 items-baseline gap-2 whitespace-nowrap pb-3 pt-1 text-[14px] transition-colors ${
               active
                 ? 'font-semibold text-[#0F1115]'
                 : 'font-normal text-[#6B7280] hover:text-[#0F1115]'
@@ -70,7 +70,7 @@ function CancerUnderlineSwitcher({
           >
             <span>{it.name}</span>
             {it.detail && (
-              <span className="font-mono text-[11.5px] font-normal text-[#9CA3AF] tabular-nums">
+              <span className="font-mono text-[12px] font-normal text-[#71717A] tabular-nums">
                 {it.detail}
               </span>
             )}
@@ -121,14 +121,14 @@ function LociTable({
         <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-[#0F1115]">
           {ui.recordedLociTitle}
         </h2>
-        <span className="font-mono text-xs text-[#9CA3AF] tabular-nums">
+        <span className="font-mono text-xs text-[#71717A] tabular-nums">
           {ui.lociCountLabel(rows.length)}
         </span>
       </div>
       <div className="overflow-x-auto border-y border-black/[0.08]">
-        <table className="w-full border-collapse text-left text-[13px]">
+        <table className="w-full border-collapse text-left text-[13.5px]">
           <thead>
-            <tr className="border-b border-black/[0.08] text-[11.5px] font-medium text-[#9CA3AF]">
+            <tr className="border-b border-black/[0.08] text-[12px] font-medium tracking-[0.02em] text-[#6B7280]">
               <th className="py-2.5 pl-2 pr-3">{ui.reportColRsid}</th>
               <th className="px-3 py-2.5">{ui.reportColGene}</th>
               {showCancerCol && <th className="px-3 py-2.5">{ui.reportColCancer}</th>}
@@ -159,7 +159,7 @@ function LociTable({
                     <span className="inline-flex items-center gap-1.5 font-mono text-[13px] font-semibold text-[#0F1115]">
                       {rsid}
                       {totalCancers > 1 && (
-                        <span className="font-mono text-[10.5px] font-normal text-[#9CA3AF]">
+                        <span className="font-mono text-[12px] font-normal text-[#9CA3AF]">
                           ×{totalCancers}
                         </span>
                       )}
@@ -188,7 +188,7 @@ function LociTable({
                           e.stopPropagation();
                           onToggleReportRsid(rsid);
                         }}
-                        className={`no-print inline-flex h-7 items-center gap-1 rounded-full px-2.5 font-mono text-[11px] font-medium transition-colors ${
+                        className={`no-print inline-flex h-7 items-center gap-1 rounded-full px-2.5 font-mono text-[12px] font-medium transition-colors ${
                           inReport
                             ? 'bg-[#ECFDF5] text-[#047857]'
                             : 'bg-[#F7F7F8] text-[#0F1115] hover:bg-[#111113] hover:text-white'
@@ -405,7 +405,7 @@ function MultiRsidResultView({
               className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-[#F7F7F8] px-3 py-1 font-mono text-xs font-semibold text-[#0F1115] transition-colors hover:bg-[#111113] hover:text-white"
             >
               <span>{l.rsid}</span>
-              <span className="text-[10.5px] font-normal opacity-60">
+              <span className="text-[12px] font-normal opacity-60">
                 {l.associations.length}
               </span>
             </button>
@@ -414,7 +414,7 @@ function MultiRsidResultView({
             <span className="ml-auto flex flex-wrap items-center gap-1.5 text-xs text-[#9CA3AF]">
               <span>{ui.multiRsidUnmatchedLabel}:</span>
               {result.unmatchedRsids.map((id) => (
-                <code key={id} className="font-mono text-[11px] text-[#6B7280]">
+                <code key={id} className="font-mono text-[12px] text-[#6B7280]">
                   {id}
                 </code>
               ))}
@@ -445,9 +445,9 @@ function MultiRsidResultView({
               </div>
 
               <div className="overflow-x-auto border-y border-black/[0.08]">
-                <table className="w-full border-collapse text-left text-[13px]">
+                <table className="w-full border-collapse text-left text-[13.5px]">
                   <thead>
-                    <tr className="border-b border-black/[0.08] text-[11.5px] font-medium text-[#9CA3AF]">
+                    <tr className="border-b border-black/[0.08] text-[12px] font-medium text-[#9CA3AF]">
                       <th className="px-3 py-2">{ui.reportColRsid}</th>
                       <th className="px-3 py-2">{ui.reportColGene}</th>
                       <th className="px-3 py-2">{ui.referenceGenotypeLabel}</th>
@@ -515,8 +515,10 @@ function RsidResultView({
   const active = locus.associations[safeIdx];
   const activeCancer = kb.cancers[active.cancerId];
   const multi = locus.associations.length > 1;
-  const meta = getLocusVisualMeta(locus);
-  const isHighOr = meta.effectOr >= 1.6;
+  const meta = getLocusVisualMeta(locus, active.cancerId);
+  const evidence = meta.evidence;
+  const isHighOr = evidence !== null && meta.effectOr >= 1.6;
+  const isProtectiveOr = evidence !== null && meta.effectOr < 1.0;
 
   useEffect(() => {
     lastCancerIdRef.current = active.cancerId;
@@ -560,17 +562,38 @@ function RsidResultView({
                 {locus.rsid}
               </span>
               <CopyButton text={locus.rsid} ui={ui} />
-              <span className="text-[#D1D5DB]" aria-hidden="true">
-                ·
-              </span>
-              <AnimatedOrValue
-                value={meta.effectOr}
-                prefix="OR "
-                suffix="×"
-                className={`text-[13.5px] font-semibold ${
-                  isHighOr ? 'text-[#E11D48]' : 'text-[#0F1115]'
-                }`}
-              />
+              {meta.hasVerifiedCytoband && (
+                <>
+                  <span className="text-[#D1D5DB]" aria-hidden="true">
+                    ·
+                  </span>
+                  <span className="font-data text-xs font-medium text-[#52525B]">
+                    GRCh38 {meta.cytoband}
+                  </span>
+                </>
+              )}
+              {evidence && (
+                <>
+                  <span className="text-[#D1D5DB]" aria-hidden="true">
+                    ·
+                  </span>
+                  <AnimatedOrValue
+                    value={evidence.effectOr}
+                    prefix={`OR (${evidence.effectAllele}/${evidence.nonEffectAllele}) `}
+                    suffix="×"
+                    className={`text-[13.5px] font-semibold ${
+                      isHighOr
+                        ? 'text-[#E11D48]'
+                        : isProtectiveOr
+                          ? 'text-[#0D9488]'
+                          : 'text-[#0F1115]'
+                    }`}
+                  />
+                  <span className="font-data text-[12px] text-[#6366F1]">
+                    {evidence.citation}
+                  </span>
+                </>
+              )}
               <span className="text-[#D1D5DB]" aria-hidden="true">
                 ·
               </span>
@@ -610,7 +633,7 @@ function RsidResultView({
 
             <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-black/[0.08] pt-5 sm:grid-cols-4">
               <div>
-                <dt className="text-[11px] font-medium text-[#9CA3AF]">{ui.geneLabel}</dt>
+                <dt className="text-[12px] font-medium text-[#9CA3AF]">{ui.geneLabel}</dt>
                 <dd className="mt-1 flex flex-wrap items-center gap-1">
                   {locus.genes.map((g) => (
                     <button
@@ -626,21 +649,21 @@ function RsidResultView({
               </div>
 
               <div>
-                <dt className="text-[11px] font-medium text-[#9CA3AF]">{ui.referenceGenotypeLabel}</dt>
+                <dt className="text-[12px] font-medium text-[#9CA3AF]">{ui.referenceGenotypeLabel}</dt>
                 <dd className="mt-1 font-mono text-[13.5px] font-semibold text-[#0F1115] tabular-nums">
                   {active.referenceGenotype}
                 </dd>
               </div>
 
               <div>
-                <dt className="text-[11px] font-medium text-[#9CA3AF]">{ui.applicableSexLabel}</dt>
+                <dt className="text-[12px] font-medium text-[#9CA3AF]">{ui.applicableSexLabel}</dt>
                 <dd className="mt-1 text-[13.5px] font-medium text-[#0F1115]">
                   <SexText sex={active.applicableSex} ui={ui} />
                 </dd>
               </div>
 
               <div>
-                <dt className="text-[11px] font-medium text-[#9CA3AF]">{ui.sourceLocationLabel}</dt>
+                <dt className="text-[12px] font-medium text-[#9CA3AF]">{ui.sourceLocationLabel}</dt>
                 <dd className="mt-1 text-[13.5px] font-medium text-[#0F1115]">
                   {formatSourceLocation(active.sourceLocation, ui)}
                 </dd>

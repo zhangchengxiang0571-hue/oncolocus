@@ -22,9 +22,9 @@ interface LiquidGlassDockProps {
  * iOS 26 Liquid Glass Floating Dock, built with Glisse (Liquid Glass for the web):
  * - Main glass pill of three segments (`位点检索`, `25 癌种`, `A4 报告`) via `SegmentedControl`
  * - Two circular glass orbs on the right (`Search`, `Globe` 9-language menu) via `Button` / `Menu`
- * Glisse's glass bends and frosts what is behind it; the ambient halo behind the dock is
- * marked `data-glisse-backdrop` in App so the rim refraction reads in every browser.
- */
+  * Glisse's glass bends and frosts what is behind it; the ambient halo behind the dock is
+  * marked `data-glisse-backdrop` in App so the rim refraction reads in every browser.
+  */
 export function LiquidGlassDock({
   mode,
   lang,
@@ -82,7 +82,7 @@ export function LiquidGlassDock({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.16 }}
-                className="inline-flex items-center gap-1 rounded-full bg-[#10B981]/15 px-1.5 py-px text-[11px] font-semibold text-[#047857]"
+                className="inline-flex items-center gap-1 rounded-full bg-[#10B981]/15 px-1.5 py-px text-[12px] font-semibold text-[#047857]"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
                 <span>{ui.dockPulseAdded}</span>
@@ -108,12 +108,7 @@ export function LiquidGlassDock({
   const langItems: MenuEntry[] = LOCALE_LIST.map((item) => ({
     label: (
       <span className="flex w-full items-center justify-between gap-3">
-        <span className="flex min-w-0 items-baseline gap-2">
-          <span className="truncate">{item.nativeLabel}</span>
-          {lang !== 'en' && item.code !== 'en' && (
-            <span className="text-[11px] font-normal text-[#9CA3AF]">{item.englishLabel}</span>
-          )}
-        </span>
+        <span className="truncate">{item.nativeLabel}</span>
         {item.code === lang && (
           <Check className="h-3.5 w-3.5 shrink-0 text-[#6366F1]" strokeWidth={2.4} />
         )}

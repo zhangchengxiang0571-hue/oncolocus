@@ -1,7 +1,7 @@
 {
   "name": "genosearch-local-report",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "离线肿瘤易感基因位点检索与 A4 临床报告平台",
   "homepage": "https://github.com/zhangchengxiang0571-hue/oncolocus-desktop",
   "desktopName": "com.oncolocus.desktop.desktop",

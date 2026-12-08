@@ -97,9 +97,9 @@ export function LocusDataTable({
   return (
     <section aria-label={ui.workbenchTitle} className="w-full">
       {/* Subtle monochrome column header */}
-      <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,0.85fr)_minmax(0,0.6fr)_minmax(0,1.1fr)] items-center gap-3 border-b border-black/[0.08] px-3 py-2.5 text-[11.5px] font-medium text-[#9CA3AF]">
+      <div className="grid grid-cols-[minmax(0,1.45fr)_minmax(0,0.75fr)_minmax(0,0.55fr)_minmax(0,1.45fr)] items-center gap-3 border-b border-black/[0.08] px-3 py-3 text-[12px] font-medium tracking-[0.02em] text-[#6B7280]">
         <span>{ui.workbenchColGeneRsid}</span>
-        <span className="hidden sm:block">{ui.workbenchColBand}</span>
+        <span className="hidden sm:block">{ui.workbenchColBand} · GRCh38</span>
         <span className="text-right">{ui.workbenchColOr}</span>
         <span className="text-right">{ui.workbenchColTier}</span>
       </div>
@@ -129,8 +129,10 @@ export function LocusDataTable({
                 selectedRsid !== null &&
                 locus.rsid.toLowerCase() === selectedRsid.toLowerCase();
               const inReport = reportRsids.has(locus.rsid.toLowerCase());
-              const meta = getLocusVisualMeta(locus);
-              const isHighEffect = meta.effectOr >= 1.6;
+              const meta = getLocusVisualMeta(locus, primaryCancer.id);
+              const hasEvidence = meta.evidence !== null;
+              const isHighEffect = hasEvidence && meta.effectOr >= 1.6;
+              const isProtective = hasEvidence && meta.effectOr < 1.0;
               const staggerDelay = Math.min(idx, 10) * 0.02;
               const localizedCancer = getLocalizedCancerName(primaryCancer, lang);
 
@@ -160,7 +162,7 @@ export function LocusDataTable({
                     delay: staggerDelay,
                     ease: EASINGS.smoothOut,
                   }}
-                  className={`group relative grid min-h-[56px] cursor-pointer grid-cols-[minmax(0,1.6fr)_minmax(0,0.85fr)_minmax(0,0.6fr)_minmax(0,1.1fr)] items-center gap-3 px-3 transition-colors duration-150 ${
+                  className={`group relative grid min-h-[54px] cursor-pointer grid-cols-[minmax(0,1.45fr)_minmax(0,0.75fr)_minmax(0,0.55fr)_minmax(0,1.45fr)] items-center gap-3 px-3 transition-colors duration-150 ${
                     active ? 'bg-[#F7F7F8]' : 'hover:bg-[#F7F7F8]'
                   }`}
                 >
@@ -175,37 +177,49 @@ export function LocusDataTable({
                   {/* Gene / rsID */}
                   <div className="flex min-w-0 flex-col pl-1 sm:flex-row sm:items-baseline sm:gap-2.5">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="shrink-0 text-[14.5px] font-semibold text-[#0F1115]">
+                      <span className="shrink-0 text-[15px] font-semibold text-[#0F1115]">
                         {gene}
                       </span>
                       {locus.associations.length > 1 && (
-                        <span className="shrink-0 font-mono text-[11px] text-[#9CA3AF] tabular-nums sm:hidden">
+                        <span className="shrink-0 font-data text-[12px] text-[#71717A] tabular-nums sm:hidden">
                           ×{locus.associations.length}
                         </span>
                       )}
                     </div>
-                    <span className="truncate font-mono text-[13px] text-[#6B7280] tabular-nums sm:text-[13.5px]">
+                    <span className="truncate font-data text-[13.5px] text-[#6B7280] tabular-nums sm:text-[14px]">
                       {locus.rsid}
                     </span>
                     {locus.associations.length > 1 && (
-                      <span className="hidden shrink-0 font-mono text-[11px] text-[#9CA3AF] tabular-nums sm:inline">
+                      <span className="hidden shrink-0 font-data text-[12px] text-[#71717A] tabular-nums sm:inline">
                         ×{locus.associations.length}
                       </span>
                     )}
                   </div>
 
-                  {/* Cytogenetic Band */}
-                  <div className="hidden font-mono text-[13.5px] text-[#6B7280] tabular-nums sm:block">
-                    {meta.cytoband}
+                  {/* Cytogenetic Band (GRCh38) — only render verified coordinates */}
+                  <div className="hidden font-data text-[14px] text-[#6B7280] tabular-nums sm:block">
+                    {meta.hasVerifiedCytoband ? meta.cytoband : '—'}
                   </div>
 
-                  {/* Effect OR */}
+                  {/* Cancer-specific peer-reviewed GWAS Effect OR */}
                   <div
-                    className={`text-right font-mono text-[13.5px] font-medium tabular-nums ${
-                      isHighEffect ? 'text-[#E11D48]' : 'text-[#0F1115]'
+                    className={`flex items-center justify-end gap-1.5 font-data text-[14px] tabular-nums ${
+                      !hasEvidence
+                        ? 'font-normal text-[#9CA3AF]'
+                        : isHighEffect
+                          ? 'font-semibold text-[#BE123C]'
+                          : isProtective
+                            ? 'font-medium text-[#0D9488]'
+                            : 'font-medium text-[#0F1115]'
                     }`}
                   >
-                    {meta.effectOr.toFixed(2)}×
+                    {isHighEffect && (
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#E11D48]"
+                      />
+                    )}
+                    <span>{hasEvidence ? `${meta.effectOr.toFixed(2)}×` : '—'}</span>
                   </div>
 
                   {/* Cancer + Ready Check */}
@@ -214,8 +228,8 @@ export function LocusDataTable({
                       primary={localizedCancer}
                       en={primaryCancer.nameEn}
                       locale={lang}
-                      className="truncate text-[13px] text-[#6B7280]"
-                      enClassName="hidden md:inline text-[11px] font-normal text-[#9CA3AF] ml-1.5 tracking-wide"
+                      className="truncate text-[13.5px] text-[#6B7280]"
+                      enClassName="hidden md:inline text-[12px] font-normal text-[#71717A] ml-1.5 tracking-wide"
                     />
                     {inReport && (
                       <Check

@@ -73,7 +73,7 @@ export function BatchTraceAccordion({
             <ol className="mt-2.5 space-y-1.5 border-t border-black/[0.06] pb-1 pt-2.5 text-[12px] text-[#6B7280]">
               {ui.batchTraceSteps.map((step, idx) => (
                 <li key={idx} className="flex items-center gap-2">
-                  <span className="font-mono text-[10.5px] text-[#9CA3AF] tabular-nums">
+                  <span className="font-mono text-[12px] text-[#9CA3AF] tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <span>{step}</span>

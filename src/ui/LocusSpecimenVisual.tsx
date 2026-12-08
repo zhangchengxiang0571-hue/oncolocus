@@ -35,11 +35,9 @@ export function LocusSpecimenPlate({
   const isDiploid = /^[ACGT]{2}$/.test(rawGenotype);
   const base1 = isDiploid ? rawGenotype[0] : null;
   const base2 = isDiploid ? rawGenotype[1] : null;
-  const bondsCount =
-    isDiploid && (rawGenotype.includes('C') || rawGenotype.includes('G')) ? 3 : 2;
 
-  const meta = getLocusVisualMeta(locus);
-  const isHighEffect = meta.effectOr >= 1.6;
+  const meta = getLocusVisualMeta(locus, activeAssoc.cancerId);
+  const isHighEffect = meta.evidence !== null && meta.effectOr >= 1.6;
   const ringStroke = isHighEffect ? '#E11D48' : '#0F1115';
 
   const panelRsids = cancer.rsids.filter((id) => Boolean(kb.loci[id]));
@@ -61,12 +59,12 @@ export function LocusSpecimenPlate({
   return (
     <aside
       aria-label={`${locus.rsid} ${ui.specimenAlleleLabel}`}
-      className="no-print overflow-visible rounded-[14px] border border-black/[0.08] bg-white"
+      className="no-print overflow-visible rounded-[12px] border border-black/[0.08] bg-white"
     >
       {/* Upper: Journal-grade Reference Allele Pair */}
       <div className="border-b border-black/[0.08] px-4 pb-3.5 pt-3.5">
         <div className="mb-2.5 flex items-center justify-between gap-2">
-          <span className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#64748B]">
+          <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#64748B]">
             {ui.specimenAlleleLabel}
           </span>
           <span className="font-data text-[12.5px] font-semibold text-[#0F1115]">
@@ -127,23 +125,28 @@ export function LocusSpecimenPlate({
                 transition={{ duration: 0.2, ease: EASINGS.smoothOut }}
                 style={{ transformOrigin: '92px 34px' }}
               >
-                {/* Hydrogen bond micro-segments (3 for G/C, 2 for A/T) */}
-                {Array.from({ length: bondsCount }).map((_, idx) => {
-                  const offsetY = bondsCount === 3 ? (idx - 1) * 4.5 : (idx - 0.5) * 5.5;
-                  return (
-                    <line
-                      key={idx}
-                      x1="67"
-                      y1={34 + offsetY}
-                      x2="117"
-                      y2={34 + offsetY}
-                      stroke={`url(#${bondGradId})`}
-                      strokeWidth="1"
-                      strokeDasharray={idx === 1 && bondsCount === 3 ? undefined : '2.5 2'}
-                      strokeLinecap="round"
-                    />
-                  );
-                })}
+                {/* Neutral diploid homologous allele separator (diploid alleles reside on homologous chromosomes, not Watson-Crick base-paired by H-bonds) */}
+                <line
+                  x1="72"
+                  y1="34"
+                  x2="112"
+                  y2="34"
+                  stroke={`url(#${bondGradId})`}
+                  strokeWidth="1"
+                  strokeDasharray="2 3"
+                  strokeLinecap="round"
+                />
+                <text
+                  x="92"
+                  y="38"
+                  textAnchor="middle"
+                  fontFamily="var(--font-sans)"
+                  fontSize="12"
+                  fontWeight="500"
+                  fill="#94A3B8"
+                >
+                  /
+                </text>
 
                 {/* Allele 1 Dual-Layer Glass Ring */}
                 <circle
@@ -229,7 +232,7 @@ export function LocusSpecimenPlate({
       {/* Lower: Precision Gradient Panel Locus Track */}
       <div className="bg-[#F8FAFC]/70 px-4 pb-3.5 pt-3">
         <div className="mb-3 flex items-center justify-between gap-2">
-          <span className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
+          <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
             {ui.specimenTrackTitle(totalDots)}
           </span>
           <span className="truncate font-data text-[12px] font-medium text-[#6366F1]">
@@ -258,7 +261,7 @@ export function LocusSpecimenPlate({
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.14, ease: EASINGS.smoothOut }}
                 style={{ left: `${hoveredPct}%` }}
-                className="pointer-events-none absolute -top-7 z-30 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#111113]/92 px-2 py-0.5 font-data text-[11px] font-medium text-white shadow-md backdrop-blur-md"
+                className="pointer-events-none absolute -top-7 z-30 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#111113]/92 px-2 py-0.5 font-data text-[12px] font-medium text-white shadow-md backdrop-blur-md"
               >
                 {hoveredRsid} · {inspectAssoc.gene}
               </motion.div>
@@ -325,7 +328,7 @@ export function CancerPanelSummaryStrip({
   return (
     <div className="no-print mt-5 grid grid-cols-1 gap-4 border-y border-black/[0.08] py-4 sm:grid-cols-3 sm:items-center sm:divide-x sm:divide-black/[0.08]">
       <div className="sm:pr-4">
-        <div className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
+        <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
           {ui.panelLociSidebarTitle}
         </div>
         <div className="mt-1 font-data text-[16px] font-semibold text-[#0F1115]">
@@ -335,7 +338,7 @@ export function CancerPanelSummaryStrip({
 
       <div className="sm:px-5">
         <div className="flex items-center justify-between text-[12px] font-medium text-[#6B7280]">
-          <span className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
+          <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
             {ui.applicableSexLabel}
           </span>
           <span className="font-data">
@@ -357,7 +360,7 @@ export function CancerPanelSummaryStrip({
       </div>
 
       <div className="sm:pl-5">
-        <div className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
+        <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
           {ui.referencesCountLabel(cancer.references.length)}
         </div>
         <div className="mt-1 font-data text-[13.5px] font-semibold text-[#10B981]">

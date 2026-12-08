@@ -409,11 +409,11 @@ export function CancerKnowledgeCard({
               key={key}
               type="button"
               onClick={() => jumpTo(key)}
-              className={`inline-flex shrink-0 items-baseline gap-1.5 whitespace-nowrap text-xs transition-colors focus:outline-none ${
+              className={`inline-flex shrink-0 items-baseline gap-1.5 whitespace-nowrap text-xs transition-colors ${
                 active ? 'font-semibold text-[#0F1115]' : 'text-[#6B7280] hover:text-[#0F1115]'
               }`}
             >
-              <span className="font-mono text-[11px] tabular-nums">{num}</span>
+              <span className="font-mono text-[12px] tabular-nums">{num}</span>
               <span>{ui.sections[key]}</span>
             </button>
           );
@@ -424,7 +424,7 @@ export function CancerKnowledgeCard({
         <aside className="no-print hidden lg:block">
           <div className="sticky top-32 space-y-6">
             <nav aria-label={ui.tocTitle} className="border-r border-black/[0.08] pr-4">
-              <div className="mb-3 font-mono text-[11px] uppercase tracking-[0.08em] text-[#9CA3AF]">
+              <div className="mb-3 font-mono text-[12px] uppercase tracking-[0.08em] text-[#71717A]">
                 {ui.tocTitle}
               </div>
               <ul className="space-y-0.5">
@@ -438,7 +438,7 @@ export function CancerKnowledgeCard({
                         className={`relative flex w-full items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-left text-[14px] transition-colors ${
                           active
                             ? 'font-semibold text-[#0F1115]'
-                            : 'text-[#6B7280] hover:text-[#0F1115]'
+                            : 'text-[#6B7280] hover:bg-[#F7F7F8]/70 hover:text-[#0F1115]'
                         }`}
                       >
                         {active && (
@@ -450,14 +450,14 @@ export function CancerKnowledgeCard({
                         )}
                         <span
                           className={`relative z-10 font-mono text-[12px] tabular-nums ${
-                            active ? 'font-semibold text-[#6366F1]' : 'text-[#9CA3AF]'
+                            active ? 'font-semibold text-[#6366F1]' : 'text-[#71717A]'
                           }`}
                         >
                           {num}
                         </span>
                         <Icon
                           className={`relative z-10 h-3.5 w-3.5 shrink-0 ${
-                            active ? 'text-[#0F1115]' : 'text-[#9CA3AF]'
+                            active ? 'text-[#0F1115]' : 'text-[#71717A]'
                           }`}
                           strokeWidth={1.65}
                         />
@@ -466,7 +466,7 @@ export function CancerKnowledgeCard({
                             primary={ui.sections[key]}
                             en={UI_TEXT.en.sections[key]}
                             locale={lang}
-                            enClassName="block text-[10.5px] font-normal text-[#9CA3AF] tracking-wide"
+                            enClassName="block text-[12px] font-normal text-[#71717A] tracking-wide"
                           />
                         </span>
                       </button>
@@ -479,10 +479,10 @@ export function CancerKnowledgeCard({
             {kb && onSelectRsid && cancer.rsids.length > 0 && (
               <div className="pr-2">
                 <div className="mb-2 flex items-center justify-between gap-2 border-b border-black/[0.08] pb-2">
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#9CA3AF]">
+                  <span className="font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-[#9CA3AF]">
                     {ui.panelLociSidebarTitle}
                   </span>
-                  <span className="font-mono text-[11px] font-semibold text-[#0F1115] tabular-nums">
+                  <span className="font-mono text-[12px] font-semibold text-[#0F1115] tabular-nums">
                     {cancer.rsids.length}
                   </span>
                 </div>
@@ -538,7 +538,7 @@ export function CancerKnowledgeCard({
               <p className="max-w-[66ch] text-[16px] leading-[1.85] text-[#27272A]">
                 {getLocalizedCancerSummary(cancer, lang)}
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11.5px] text-[#6B7280] tabular-nums">
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[12px] text-[#6B7280] tabular-nums">
                 <span>{ui.lociCountLabel(cancer.rsids.length)}</span>
                 <span>·</span>
                 <span>{ui.referencesCountLabel(cancer.references.length)}</span>

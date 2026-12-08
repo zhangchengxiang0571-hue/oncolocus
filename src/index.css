@@ -10,6 +10,7 @@
   --bg-subtle: #F7F7F8;
   --bg-lightbox: #F4F4F5;
   --bg-pill-dark: #111113;
+  --bg-pill-dark-hover: #1C1C20;
   --bg-paper: #FFFFFF;
 
   --border-hairline: rgba(0, 0, 0, 0.08);
@@ -17,17 +18,45 @@
 
   --text-primary: #0F1115;
   --text-secondary: #6B7280;
-  --text-muted: #9CA3AF;
+  --text-muted: #71717A;
+  --text-label: #64748B;
 
   --accent-focus: #6366F1;
   --risk-high: #E11D48;
   --risk-ready: #10B981;
+
+  /* Typography scale — informational text never below 12px. */
+  --type-micro: 12px;
+  --type-caption: 13px;
+  --type-body: 14px;
+
+  /* Radius tier — cards 12px, controls 8px; pill buttons stay 999px. */
+  --radius-control: 8px;
+  --radius-card: 12px;
+
+  /* Status semantics — same meaning always uses the same value. */
+  --status-success: #10B981;
+  --status-success-ink: #047857;
+  --status-success-soft: #ECFDF5;
+  --status-success-border: #A7F3D0;
+  --status-danger: #E11D48;
+  --status-danger-ink: #BE123C;
+  --status-danger-soft: #FFF1F2;
+  --status-danger-border: #FECDD3;
+  --status-info: #6366F1;
+  --status-neutral: #6B7280;
+  --status-neutral-muted: #71717A;
 }
 
 :root[lang='zh'],
 :root[lang='zh-CN'] {
   --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+}
+
+:root[lang='zh-TW'] {
+  --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Hiragino Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font-serif: 'Noto Serif TC', 'Noto Serif SC', 'Songti TC', 'PMingLiU', Georgia, serif;
 }
 
 :root[lang='ja'] {
@@ -52,7 +81,7 @@
 
 @theme {
   --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, "Times New Roman", serif;
 }
 
@@ -163,7 +192,7 @@
   .btn-black-sheen {
     position: relative;
     overflow: hidden;
-    background-color: #111113;
+    background-color: var(--bg-pill-dark);
     color: #FFFFFF;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.14),
@@ -188,7 +217,7 @@
     pointer-events: none;
   }
   .btn-black-sheen:hover {
-    background-color: #1C1C20;
+    background-color: var(--bg-pill-dark-hover);
   }
   .btn-black-sheen:hover::after {
     transform: translateX(110%);
@@ -207,13 +236,13 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 132px;
+    height: 96px;
     pointer-events: none;
     z-index: 20;
     background: linear-gradient(
       to bottom,
       rgba(255, 255, 255, 0.42) 0%,
-      rgba(255, 255, 255, 0.14) 55%,
+      rgba(255, 255, 255, 0.14) 50%,
       rgba(255, 255, 255, 0) 100%
     );
   }
@@ -328,7 +357,7 @@
   /* Opaque elevated card for the search autocomplete — it overlays the cancer
      tab strip, so a translucent surface would slice the tabs in half. */
   .search-popover {
-    background: #FFFFFF;
+    background: var(--bg-paper);
     border: 1px solid rgba(15, 23, 42, 0.08);
     box-shadow:
       0 24px 48px -12px rgba(15, 23, 42, 0.18),
