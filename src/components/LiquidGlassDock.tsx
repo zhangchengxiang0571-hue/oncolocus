@@ -41,7 +41,7 @@ export function LiquidGlassDock({
   useEffect(() => {
     if (pulseKey <= 0) return;
     setPulsing(true);
-    const id = window.setTimeout(() => setPulsing(false), 1200);
+    const id = window.setTimeout(() => setPulsing(false), 1150);
     return () => window.clearTimeout(id);
   }, [pulseKey]);
 
@@ -64,7 +64,7 @@ export function LiquidGlassDock({
     const observer = new ResizeObserver(fit);
     observer.observe(bar);
     return () => observer.disconnect();
-  }, [lang, reportCount, pulsing]);
+  }, [lang, reportCount]);
 
   const segments = [
     { value: 'search', label: <span className="whitespace-nowrap">{ui.navLocusSearch}</span> },
@@ -72,34 +72,28 @@ export function LiquidGlassDock({
     {
       value: 'batch',
       label: (
-        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+        <span className="relative inline-flex items-center gap-1 whitespace-nowrap">
           <span>{ui.navA4Report}</span>
-          <AnimatePresence mode="wait" initial={false}>
-            {pulsing ? (
+          <span
+            className={`inline-flex overflow-hidden font-data text-[12px] tabular-nums transition-colors duration-300 ${
+              pulsing ? 'font-semibold text-[#047857] opacity-100' : 'opacity-70'
+            }`}
+          >
+            <span>(</span>
+            <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
-                key="pulse"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.16 }}
-                className="inline-flex items-center gap-1 rounded-full bg-[#10B981]/15 px-1.5 py-px text-[12px] font-semibold text-[#047857]"
+                key={reportCount}
+                initial={{ y: 9, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -9, opacity: 0 }}
+                transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.7 }}
+                className="inline-block"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
-                <span>{ui.dockPulseAdded}</span>
+                {reportCount}
               </motion.span>
-            ) : (
-              <motion.span
-                key="count"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.16 }}
-                className="font-data text-[12px] tabular-nums opacity-70"
-              >
-                ({reportCount})
-              </motion.span>
-            )}
-          </AnimatePresence>
+            </AnimatePresence>
+            <span>)</span>
+          </span>
         </span>
       ),
     },
@@ -130,14 +124,31 @@ export function LiquidGlassDock({
     >
       <nav aria-label={ui.ariaPrimaryNav} className="flex items-center gap-2.5">
       {/* Main Liquid Glass Capsule — three segments under one glass thumb */}
-      <SegmentedControl
-        ref={segmentedRef}
-        aria-label={ui.ariaPrimaryNav}
-        size="lg"
-        items={segments}
-        value={mode}
-        onValueChange={(v) => onChangeMode(v as AppMode)}
-      />
+      <div className="relative">
+        <SegmentedControl
+          ref={segmentedRef}
+          aria-label={ui.ariaPrimaryNav}
+          size="lg"
+          items={segments}
+          value={mode}
+          onValueChange={(v) => onChangeMode(v as AppMode)}
+        />
+        <AnimatePresence>
+          {pulsing && (
+            <motion.span
+              key={`float-${pulseKey}`}
+              aria-hidden="true"
+              initial={{ opacity: 0, y: 6, scale: 0.85 }}
+              animate={{ opacity: 1, y: -12, scale: 1 }}
+              exit={{ opacity: 0, y: -20, scale: 0.92 }}
+              transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none absolute -top-1 right-4 z-20 inline-flex items-center rounded-full bg-[#10B981] px-2 py-0.5 font-mono text-[10.5px] font-semibold leading-none text-white shadow-sm"
+            >
+              +1
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </div>
 
       {/* Right orb 1: Quick search */}
       <DelayedTooltip content={ui.dockSearchTooltip} shortcut="⌘K" side="bottom">

@@ -530,7 +530,7 @@ export function HeroSearchStage({
   const totalReportItems = batchSummary?.matchedCount ?? reportRsids.size;
 
   return (
-    <main className="locus-console-scope relative mx-auto flex min-h-screen w-full max-w-[1380px] flex-col px-5 pb-14 pt-20 sm:px-7 sm:pt-24 lg:h-screen lg:overflow-hidden lg:pb-0 print:h-auto print:overflow-visible">
+    <main className="locus-console-scope relative mx-auto flex min-h-screen w-full max-w-[1380px] flex-col px-5 pb-14 pt-20 sm:px-7 sm:pt-24 lg:h-screen lg:overflow-hidden lg:pb-0 print:h-auto print:overflow-visible print:px-0 print:pb-0 print:pt-0">
       {/* 1. Compact Header Bar — Single cohesive row instead of a tall split hero */}
       <header className="shrink-0 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-black/[0.09] pb-5 pt-2">
         <div className="min-w-0">
@@ -571,10 +571,10 @@ export function HeroSearchStage({
       </header>
 
       {/* 2. Unified Two-Column Researcher Workbench: Fixed Left Control Rail + Independently Scrollable Right Canvas */}
-      <div className="mt-6 grid grid-cols-1 items-start gap-7 lg:min-h-0 lg:flex-1 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-stretch xl:grid-cols-[360px_minmax(0,1fr)]">
+      <div className="mt-6 grid grid-cols-1 items-start gap-7 lg:min-h-0 lg:flex-1 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-stretch xl:grid-cols-[360px_minmax(0,1fr)] print:mt-4 print:block">
         {/* LEFT RAIL: Query Input, File Import, Scientific Filters & A4 Report Queue */}
         <aside
-          className="space-y-4 lg:h-full lg:overflow-y-auto lg:overscroll-contain lg:pb-8 lg:pr-1 no-scrollbar print:h-auto print:overflow-visible"
+          className="no-print space-y-4 lg:h-full lg:overflow-y-auto lg:overscroll-contain lg:pb-8 lg:pr-1 no-scrollbar"
           onDragEnter={(e) => {
             e.preventDefault();
             setInputTab('file');
@@ -972,7 +972,7 @@ export function HeroSearchStage({
         {/* RIGHT CANVAS: Cancer Strip + Unified Signal Card + High-Legibility Table */}
         <div className="no-scrollbar min-w-0 lg:h-full lg:overflow-y-auto lg:overscroll-contain lg:pb-10 lg:pr-1 print:h-auto print:overflow-visible">
           {/* 2.1 Hairline Cancer Filter Strip */}
-          <div className="relative mb-5">
+          <div className="no-print relative mb-5">
             {canScrollLeft && (
               <div className="pointer-events-none absolute inset-y-0 left-0 z-10 flex items-center bg-gradient-to-r from-white via-white/95 to-transparent pr-6">
                 <button
@@ -1298,7 +1298,7 @@ export function HeroSearchStage({
               </div>
 
               {/* Instant In-Table Filter */}
-              <div className="relative ml-auto flex items-center">
+              <div className="no-print relative ml-auto flex items-center">
                 <Search
                   className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#71717A]"
                   strokeWidth={1.8}
@@ -1322,7 +1322,7 @@ export function HeroSearchStage({
                 )}
               </div>
 
-              <div className="flex items-center gap-1">
+              <div className="no-print flex items-center gap-1">
                 <button
                   type="button"
                   onClick={() => setShowManhattan((prev) => !prev)}
@@ -1353,15 +1353,15 @@ export function HeroSearchStage({
             </div>
 
             {/* Streamlined 6-Column Table — Spacious 14px Typography, Zero Cramped Overflow */}
-            <div className="overflow-x-auto border-t border-black/[0.14]">
-              <table className="w-full min-w-[760px] table-fixed border-collapse text-[14px]">
+            <div className="overflow-x-auto border-t border-black/[0.14] print:overflow-visible">
+              <table className="w-full min-w-[760px] table-fixed border-collapse text-[14px] print:min-w-0">
                 <colgroup>
                   <col className="w-[5%]" />
                   <col className="w-[21%]" />
                   <col className="w-[19%]" />
                   <col className="w-[19%]" />
                   <col className="w-[22%]" />
-                  <col className="w-[14%]" />
+                  <col className="w-[14%] print:hidden" />
                 </colgroup>
                 <thead>
                   <tr className="border-b border-black/[0.1] text-left text-[12.5px] font-medium text-[#52525B]">
@@ -1414,7 +1414,7 @@ export function HeroSearchStage({
                           ))}
                       </button>
                     </th>
-                    <th className="py-2.5 pr-3 text-right font-medium">
+                    <th className="py-2.5 pr-3 text-right font-medium print:hidden">
                       {ui.consoleColReport}
                     </th>
                   </tr>
@@ -1649,7 +1649,7 @@ export function HeroSearchStage({
                               </td>
 
                               {/* Report Toggle + Expand Chevron */}
-                              <td className="whitespace-nowrap py-3.5 pr-3 text-right align-top">
+                              <td className="whitespace-nowrap py-3.5 pr-3 text-right align-top print:hidden">
                                 <div className="inline-flex items-center gap-3">
                                   <button
                                     type="button"
@@ -1855,7 +1855,7 @@ export function HeroSearchStage({
 
             {/* Expand / Collapse toggle when > 25 rows */}
             {sortedRows.length > DEFAULT_VISIBLE_ROWS && (
-              <div className="mt-3.5 flex justify-start border-b border-black/[0.08] pb-3.5">
+              <div className="no-print mt-3.5 flex justify-start border-b border-black/[0.08] pb-3.5">
                 <button
                   type="button"
                   onClick={() => setShowAllRows((prev) => !prev)}
