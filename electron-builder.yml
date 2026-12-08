@@ -61,11 +61,16 @@ win:
         - x64
 
 nsis:
+  artifactName: ${name}-${version}-win-${arch}-setup.${ext}
   oneClick: false
   allowToChangeInstallationDirectory: true
   perMachine: false
   createDesktopShortcut: true
   createStartMenuShortcut: true
+
+portable:
+  artifactName: ${name}-${version}-win-${arch}-portable.${ext}
+
 
 linux:
   icon: build/icon.png
