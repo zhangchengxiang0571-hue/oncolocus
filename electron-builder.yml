@@ -6,6 +6,10 @@ directories:
   output: release/${version}
   buildResources: build
 
+# 产物文件名使用 ASCII 的 productFilename，避免中文 productName 在 GitHub Release
+# 资源名里被 Unicode 替换（会出现 "位点图谱" -> "-" 的残缺文件名）。
+artifactName: ${name}-${version}-${os}-${arch}.${ext}
+
 files:
   - dist/**/*
   - electron/**/*
