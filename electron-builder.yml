@@ -16,6 +16,10 @@ files:
 asar: true
 npmRebuild: false
 
+# 发布统一交给 GitHub Actions 中的 softprops/action-gh-release 处理。
+# 显式置空可避免 electron-builder 在 tag 推送时触发隐式发布（缺少 GH_TOKEN 会直接让构建失败）。
+publish: null
+
 mac:
   category: public.app-category.medical
   icon: build/icon.png
@@ -63,6 +67,11 @@ linux:
   icon: build/icon.png
   category: Science
   maintainer: OncoLocus
+  synopsis: 离线肿瘤易感基因位点检索与 A4 临床报告平台
+  desktop:
+    entry:
+      Name: 位点图谱
+      Comment: 离线肿瘤易感基因位点检索与 A4 临床报告平台
   target:
     - target: AppImage
       arch:
