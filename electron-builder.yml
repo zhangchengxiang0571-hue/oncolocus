@@ -13,11 +13,16 @@ artifactName: ${name}-${version}-${os}-${arch}.${ext}
 files:
   - dist/**/*
   - electron/**/*
+  - build/icon.png
   - package.json
   - '!node_modules/**'
 
 asar: true
 npmRebuild: false
+
+# 发布统一交给 GitHub Actions 中的 softprops/action-gh-release 处理。
+# 显式置空可避免 electron-builder 在 tag 推送时触发隐式发布（缺少 GH_TOKEN 会直接让构建失败）。
+publish: null
 
 mac:
   category: public.app-category.medical
