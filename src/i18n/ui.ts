@@ -364,6 +364,70 @@ export interface UIStrings {
   strandQcReverse: string;
   strandQcPalindromic: string;
   strandQcForward: string;
+  /** v1.0.5 Locus Console full 10-locale keys */
+  consoleMetaLoci: string;
+  consoleMetaAssocs: string;
+  consoleMetaCancers: string;
+  consoleMetaRef: string;
+  consoleFileTitle: string;
+  consoleDropPrefix: string;
+  consoleDropBrowse: string;
+  consoleDropRelease: string;
+  consoleDropSub: string;
+  consoleFileReading: string;
+  consoleFileExcelLoaded: string;
+  consoleFileExtracted: (fmt: string, count: number) => string;
+  consoleOpenA4Studio: (count: number) => string;
+  consoleImportedPrefix: string;
+  consoleEditorTitle: string;
+  consoleEditorHint: string;
+  consoleEditorSample: string;
+  consoleEditorClear: string;
+  consoleEditorAria: string;
+  consoleEditorValidUnit: string;
+  consoleEditorKeywordHint: string;
+  consoleEditorInvalidHint: string;
+  consoleEditorLookupBtn: string;
+  consoleLeadSignal: string;
+  consoleNoHits: string;
+  consoleDataUnavailable: string;
+  consoleKpiHitQuery: string;
+  consoleKpiGenomeWide: string;
+  consoleKpiLociUnit: string;
+  consoleKpiInReport: string;
+  consoleManhattanAria: string;
+  consoleResultsTitle: string;
+  consoleResultsCount: (matched: number, unindexed: number) => string;
+  consoleCopyTsv: string;
+  consolePrint: string;
+  consoleColRsidTrait: string;
+  consoleColGeneBand: string;
+  consoleColPos: string;
+  consoleColAlleles: string;
+  consoleColReport: string;
+  consoleCopyRsidTitle: string;
+  consoleReportAdded: string;
+  consoleReportAdd: string;
+  consoleDetailCohort: string;
+  consoleDetailCitation: string;
+  consoleDetailRefGeno: string;
+  consoleDetailFallbackNote: (count: number) => string;
+  consoleDetailMonograph: string;
+  consoleDetailRemoveA4: string;
+  consoleDetailAddA4: string;
+  consoleDetailCopyRsid: string;
+  consoleUnindexedTitle: string;
+  consoleUnindexedBody: string;
+  consoleExpandAllRows: (total: number) => string;
+  consoleCollapseRows: string;
+  consoleLegendRisk: string;
+  consoleLegendProtective: string;
+  consoleLegendGw: string;
+  consoleStatusReady: string;
+  consoleStatusDone: (count: number) => string;
+  consoleStatusCopied: string;
+  consoleStatusLines: string;
+  consoleStatusQuery: string;
 }
 
 export type BaseLanguage = 'zh' | 'en';
@@ -726,6 +790,70 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     strandQcReverse: '疑似反义链 (-) — 请核对链向',
     strandQcPalindromic: '回文 A/T·C/G — 请复核链向',
     strandQcForward: '正链 (+) 匹配',
+    consoleMetaLoci: '索引条目',
+    consoleMetaAssocs: '关联记录',
+    consoleMetaCancers: '覆盖癌种',
+    consoleMetaRef: '参考基因组',
+    consoleFileTitle: '从文件导入',
+    consoleDropPrefix: '将文件拖到这里，或',
+    consoleDropBrowse: '浏览本地文件',
+    consoleDropRelease: '松开以导入',
+    consoleDropSub: '自动识别格式并抽取 rsID 至右侧，或生成 A4 临床报告',
+    consoleFileReading: '正在读取…',
+    consoleFileExcelLoaded: '识别为 Excel 工作簿 · 已载入 A4 校样队列',
+    consoleFileExtracted: (fmt, count) => `识别为 ${fmt} · 抽取 ${count.toLocaleString()} 个 rsID`,
+    consoleOpenA4Studio: (count) => `打开 A4 校样 (${count})`,
+    consoleImportedPrefix: '已导入',
+    consoleEditorTitle: '粘贴 rsID 或检索基因 / 癌种',
+    consoleEditorHint: '每行一个，或逗号 / 空格分隔',
+    consoleEditorSample: '示例',
+    consoleEditorClear: '清空',
+    consoleEditorAria: 'rsID 列表或检索词',
+    consoleEditorValidUnit: '个有效 rsID',
+    consoleEditorKeywordHint: '行按关键词检索',
+    consoleEditorInvalidHint: '行非 rsID 格式',
+    consoleEditorLookupBtn: '检索',
+    consoleLeadSignal: '最强关联信号',
+    consoleNoHits: '没有命中的位点',
+    consoleDataUnavailable: '数据缺失',
+    consoleKpiHitQuery: '命中 / 查询',
+    consoleKpiGenomeWide: '全基因组显著',
+    consoleKpiLociUnit: '个位点',
+    consoleKpiInReport: '已加入报告',
+    consoleManhattanAria: '查询位点在基因组上的分布',
+    consoleResultsTitle: '关联结果',
+    consoleResultsCount: (matched, unindexed) => `${matched} 条关联 · ${unindexed} 未收录`,
+    consoleCopyTsv: '复制为 TSV',
+    consolePrint: '打印',
+    consoleColRsidTrait: 'rsID · 表型',
+    consoleColGeneBand: '基因 · 区带',
+    consoleColPos: '位置 GRCh38',
+    consoleColAlleles: '参考 › 效应',
+    consoleColReport: '报告',
+    consoleCopyRsidTitle: '点击复制 rsID',
+    consoleReportAdded: '已选',
+    consoleReportAdd: '+ 报告',
+    consoleDetailCohort: '研究队列',
+    consoleDetailCitation: '文献来源',
+    consoleDetailRefGeno: '参考基因型',
+    consoleDetailFallbackNote: (count) =>
+      `收录于 ${count} 项肿瘤易感关联记录，点击下方按钮可查看完整专著解读。`,
+    consoleDetailMonograph: '完整专著详情',
+    consoleDetailRemoveA4: '移出 A4 报告',
+    consoleDetailAddA4: '加入 A4 报告',
+    consoleDetailCopyRsid: '复制 rsID',
+    consoleUnindexedTitle: '未在本地索引中找到',
+    consoleUnindexedBody: '该位点暂无已收录的肿瘤易感关联。可检查是否为合并后的旧 rsID。',
+    consoleExpandAllRows: (total) => `展开全部 ${total} 条关联`,
+    consoleCollapseRows: '收起至前 25 条',
+    consoleLegendRisk: '效应等位提高风险（OR > 1）',
+    consoleLegendProtective: '效应等位为保护性（OR < 1）',
+    consoleLegendGw: '全基因组显著线 −log₁₀P = 7.3',
+    consoleStatusReady: '就绪',
+    consoleStatusDone: (count) => `完成 · ${count} 个位点`,
+    consoleStatusCopied: '已复制',
+    consoleStatusLines: '行',
+    consoleStatusQuery: '检索',
   },
   en: {
     brandName: APP_BRAND.en,
@@ -1084,6 +1212,70 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     strandQcReverse: 'Suspected Reverse Strand (-) — Verify Orientation',
     strandQcPalindromic: 'Palindromic A/T·C/G — Verify Strand',
     strandQcForward: 'Forward (+) Matched',
+    consoleMetaLoci: 'Indexed loci',
+    consoleMetaAssocs: 'Associations',
+    consoleMetaCancers: 'Cancers',
+    consoleMetaRef: 'Reference',
+    consoleFileTitle: 'Import from file',
+    consoleDropPrefix: 'Drop genotype file here, or',
+    consoleDropBrowse: 'browse local',
+    consoleDropRelease: 'Release to import',
+    consoleDropSub: 'Auto-detects format & extracts rsIDs, or opens A4 clinical proofing',
+    consoleFileReading: 'Reading…',
+    consoleFileExcelLoaded: 'Excel workbook · loaded into A4 proofing',
+    consoleFileExtracted: (fmt, count) => `${fmt} · extracted ${count.toLocaleString()} rsIDs`,
+    consoleOpenA4Studio: (count) => `Open A4 Studio (${count})`,
+    consoleImportedPrefix: 'Imported',
+    consoleEditorTitle: 'Paste rsIDs or query gene / cancer',
+    consoleEditorHint: 'One per line, or comma / space',
+    consoleEditorSample: 'sample',
+    consoleEditorClear: 'clear',
+    consoleEditorAria: 'rsID list or query',
+    consoleEditorValidUnit: 'valid rsIDs',
+    consoleEditorKeywordHint: 'keyword query',
+    consoleEditorInvalidHint: 'non-rsID lines',
+    consoleEditorLookupBtn: 'Lookup',
+    consoleLeadSignal: 'Lead signal',
+    consoleNoHits: 'No matching loci',
+    consoleDataUnavailable: 'Data unavailable',
+    consoleKpiHitQuery: 'Hit / Query',
+    consoleKpiGenomeWide: 'Genome-wide sig.',
+    consoleKpiLociUnit: 'loci',
+    consoleKpiInReport: 'In A4 report',
+    consoleManhattanAria: 'Genomic distribution of queried loci',
+    consoleResultsTitle: 'Association results',
+    consoleResultsCount: (matched, unindexed) => `${matched} matched · ${unindexed} unindexed`,
+    consoleCopyTsv: 'Copy TSV',
+    consolePrint: 'Print',
+    consoleColRsidTrait: 'rsID · Trait',
+    consoleColGeneBand: 'Gene · Band',
+    consoleColPos: 'Position GRCh38',
+    consoleColAlleles: 'Ref › Effect',
+    consoleColReport: 'Report',
+    consoleCopyRsidTitle: 'Copy rsID',
+    consoleReportAdded: 'Added',
+    consoleReportAdd: '+ Report',
+    consoleDetailCohort: 'Cohort',
+    consoleDetailCitation: 'Citation',
+    consoleDetailRefGeno: 'Reference',
+    consoleDetailFallbackNote: (count) =>
+      `Indexed across ${count} cancer susceptibility association(s). Open full monograph for details.`,
+    consoleDetailMonograph: 'Full monograph',
+    consoleDetailRemoveA4: 'Remove from A4',
+    consoleDetailAddA4: 'Add to A4 report',
+    consoleDetailCopyRsid: 'Copy rsID',
+    consoleUnindexedTitle: 'Not in local index',
+    consoleUnindexedBody: 'No indexed cancer susceptibility association found for this rsID.',
+    consoleExpandAllRows: (total) => `Show all ${total} associations`,
+    consoleCollapseRows: 'Show top 25',
+    consoleLegendRisk: 'Risk-increasing allele (OR > 1)',
+    consoleLegendProtective: 'Protective allele (OR < 1)',
+    consoleLegendGw: 'Genome-wide significance −log₁₀P = 7.3',
+    consoleStatusReady: 'Ready',
+    consoleStatusDone: (count) => `Done · ${count} loci`,
+    consoleStatusCopied: 'Copied',
+    consoleStatusLines: 'Ln',
+    consoleStatusQuery: 'Query',
   },
 };
 

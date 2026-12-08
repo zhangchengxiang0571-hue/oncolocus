@@ -638,3 +638,73 @@
     text-decoration: none !important;
   }
 }
+
+/* ───────────────────────────────────────────────────────────────
+   Locus Console (HeroSearchStage) — Editorial / IDE Precision
+   ─────────────────────────────────────────────────────────────── */
+.locus-console-scope {
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+.lc-drop {
+  position: relative;
+  display: grid;
+  place-items: start;
+  align-content: end;
+  gap: 6px;
+  height: 172px;
+  padding: 20px 22px;
+  cursor: pointer;
+  transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lc-drop .lc-mark {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: #111113;
+  border-style: solid;
+  border-width: 0;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
+}
+.lc-drop .lc-tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.lc-drop .lc-tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.lc-drop .lc-bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.lc-drop .lc-br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+.lc-drop:hover,
+.lc-drop.is-over {
+  background: #F3F3F0;
+}
+.lc-drop:hover .lc-tl,
+.lc-drop.is-over .lc-tl { transform: translate(6px, 6px); }
+.lc-drop:hover .lc-tr,
+.lc-drop.is-over .lc-tr { transform: translate(-6px, 6px); }
+.lc-drop:hover .lc-bl,
+.lc-drop.is-over .lc-bl { transform: translate(6px, -6px); }
+.lc-drop:hover .lc-br,
+.lc-drop.is-over .lc-br { transform: translate(-6px, -6px); }
+.lc-drop:hover .lc-ico,
+.lc-drop.is-over .lc-ico {
+  transform: translateY(-3px);
+  color: #111113;
+}
+
+.lc-drawn .lc-grow {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: lcGrow 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms + 90ms);
+}
+.lc-drawn .lc-rise {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: lcRise 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+@keyframes lcGrow { from { transform: scaleX(0); } }
+@keyframes lcRise { from { transform: scaleY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-drawn .lc-grow,
+  .lc-drawn .lc-rise {
+    animation: none !important;
+  }
+}
