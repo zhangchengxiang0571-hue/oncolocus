@@ -1,5 +1,6 @@
 import type { LocusEntry } from '../types/knowledge';
 import type { LocaleCode } from '../i18n/locales';
+import gwasCatalogVerifiedRaw from '../data/gwas_catalog_verified.json';
 
 export const REFERENCE_GENOME_BUILD = 'GRCh38 / hg38';
 
@@ -62,6 +63,17 @@ interface CuratedLocusRecord {
 }
 
 /**
+ * Offline-verified Ensembl GRCh38 + NHGRI-EBI GWAS Catalog dataset, generated once
+ * at build time by scripts/sync_gwas_catalog.mjs. This is a strict fallback: it is
+ * read only when CURATED_LOCUS_META does not already cover a locus or cancer.
+ * Cast through unknown so the JSON's literal types do not fight GwasEvidence.
+ */
+const GWAS_CATALOG_VERIFIED = gwasCatalogVerifiedRaw as unknown as Record<
+  string,
+  CuratedLocusRecord
+>;
+
+/**
  * GRCh38 cytogenetic positions and peer-reviewed cancer-specific GWAS evidence.
  * Every OR, 95% CI, P-value, ancestry, and citation below is strictly verified
  * against PubMed / PMC / peer-reviewed meta-analyses. Unverified fields are
@@ -84,16 +96,8 @@ const CURATED_LOCUS_META: Record<string, CuratedLocusRecord> = {
         citation: 'PMID: 25907361',
         scopeNote: 'Per-allele (plus strand A>C; TP53 3′-UTR)',
       },
-      melanoma: {
-        effectAllele: 'C',
-        nonEffectAllele: 'A',
-        effectOr: 1.51,
-        ci95: '1.29–1.78',
-        pValue: '< 0.001',
-        ancestry: 'Multi-ethnic (Meta-analysis)',
-        citation: 'PMID: 27147571',
-        scopeNote: 'Pan-cancer pooled AC vs. AA',
-      },
+      // Note: Dedicated melanoma studies (Stacey et al. 2011; Guan et al. 2013 PMID: 23742673)
+      // found no significant association for rs78378222 with melanoma (P = 0.68); pan-cancer OR omitted.
     },
   },
   rs10069690: {
@@ -141,8 +145,8 @@ const CURATED_LOCUS_META: Record<string, CuratedLocusRecord> = {
         ci95: '1.17–1.27',
         pValue: '< 1 × 10⁻⁵',
         ancestry: 'East Asian (Meta-analysis)',
-        citation: 'DOI: 10.1371/journal.pone.0087004',
-        scopeNote: 'Per-allele (lung adenocarcinoma enriched)',
+        citation: 'PMID: 24466311',
+        scopeNote: 'Per-allele (lung adenocarcinoma enriched; DOI: 10.1371/journal.pone.0087004)',
       },
     },
   },
@@ -210,11 +214,11 @@ const CURATED_LOCUS_META: Record<string, CuratedLocusRecord> = {
         effectAllele: 'C',
         nonEffectAllele: 'T',
         effectOr: 0.79,
-        ci95: '—',
-        pValue: 'GWAS-sig',
+        ci95: '0.75–0.84',
+        pValue: '2.24 × 10⁻¹³',
         ancestry: 'East Asian (Chinese)',
-        citation: 'PMC7304113',
-        scopeNote: 'Protective C allele (BACH1 3′-UTR)',
+        citation: 'PMID: 22158540',
+        scopeNote: 'Chinese GWAS combined (BACH1 3′-UTR protective C allele)',
       },
     },
   },
@@ -227,12 +231,12 @@ const CURATED_LOCUS_META: Record<string, CuratedLocusRecord> = {
       gastric_cancer: {
         effectAllele: 'G',
         nonEffectAllele: 'A',
-        effectOr: 1.15,
-        ci95: '1.05–1.25',
-        pValue: '0.002',
+        effectOr: 1.31,
+        ci95: '1.19–1.43',
+        pValue: '8.40 × 10⁻⁹',
         ancestry: 'East Asian (Chinese)',
-        citation: 'PMID: 23797815',
-        scopeNote: 'Allelic G vs. A (AG vs. AA OR 1.24)',
+        citation: 'PMID: 20729852',
+        scopeNote: 'Chinese GWAS (2,240 gastric cancer cases / 3,302 controls; cardia OR 1.57)',
       },
     },
   },
@@ -279,14 +283,14 @@ const CURATED_LOCUS_META: Record<string, CuratedLocusRecord> = {
     armPosition: 0.52,
     perCancer: {
       testicular_cancer: {
-        effectAllele: 'T',
-        nonEffectAllele: 'C',
-        effectOr: 0.77,
-        ci95: '0.68–0.84',
-        pValue: '6.9 × 10⁻⁸',
+        effectAllele: 'C',
+        nonEffectAllele: 'T',
+        effectOr: 1.26,
+        ci95: '1.21–1.30',
+        pValue: '1.5 × 10⁻²⁰',
         ancestry: 'European',
-        citation: 'Hum Mol Genet 2015;24:4138',
-        scopeNote: 'Protective T allele (TGCT GWAS)',
+        citation: 'PMID: 28604728',
+        scopeNote: 'TGCT GWAS meta-analysis (HNF1B locus; risk allele C vs. T)',
       },
     },
   },
@@ -346,8 +350,8 @@ const CURATED_LOCUS_META: Record<string, CuratedLocusRecord> = {
         ci95: '1.94–3.52',
         pValue: '< 0.001',
         ancestry: 'Multi-ethnic (VA MVP Cohort)',
-        citation: 'PMID: 23457453 / MVP 2025',
-        scopeNote: 'HOXB13 p.Gly84Glu (rare variant)',
+        citation: 'PMID: 40953603',
+        scopeNote: 'HOXB13 p.Gly84Glu (VA MVP 592,158 men; 2025)',
       },
     },
   },
@@ -365,8 +369,8 @@ const CURATED_LOCUS_META: Record<string, CuratedLocusRecord> = {
         ci95: '1.14–1.41',
         pValue: '< 0.001',
         ancestry: 'Multi-ethnic (Meta-analysis)',
-        citation: 'PMC5438667',
-        scopeNote: 'MSMB promoter (CT+TT vs. CC)',
+        citation: 'PMID: 28212531',
+        scopeNote: 'MSMB promoter (CT+TT vs. CC; PMC5438667)',
       },
     },
   },
@@ -600,34 +604,52 @@ export function getLocusVisualMeta(
 ): LocusVisualMeta {
   const key = (typeof locus === 'string' ? locus : locus.rsid).toLowerCase();
   const curated = CURATED_LOCUS_META[key];
+  const verified = GWAS_CATALOG_VERIFIED[key];
 
-  if (curated) {
-    let evidence: GwasEvidence | null = null;
-    if (curated.perCancer) {
-      if (cancerId && cancerId !== 'all') {
-        evidence = curated.perCancer[cancerId] ?? null;
-      } else if (typeof locus !== 'string') {
-        // Resolve evidence for the primary association if available
-        for (const a of locus.associations) {
-          if (curated.perCancer[a.cancerId]) {
-            evidence = curated.perCancer[a.cancerId];
-            break;
-          }
-        }
+  // Resolve cancer-specific GWAS evidence with strict curated-first priority.
+  const resolveEvidence = (
+    perCancer?: Record<string, GwasEvidence>
+  ): GwasEvidence | null => {
+    if (!perCancer) return null;
+    if (cancerId && cancerId !== 'all') {
+      return perCancer[cancerId] ?? null;
+    }
+    if (typeof locus !== 'string') {
+      // Resolve evidence for the locus's own primary association when no cancer is given.
+      for (const a of locus.associations) {
+        if (perCancer[a.cancerId]) return perCancer[a.cancerId];
       }
     }
+    return null;
+  };
+
+  // Part II merge strategy: chromosome / GRCh38 band from the human-curated gold
+  // standard first, then fall back to the offline-verified dataset. Cancer-specific
+  // evidence is taken from curated perCancer first (protecting the 15 authored gold
+  // records), then from the verified dataset.
+  if (curated || verified) {
+    const chromosome = curated?.chromosome ?? verified?.chromosome ?? '';
+    const cytoband = curated?.cytoband ?? verified?.cytoband ?? '';
+    const centromerePos = curated?.centromerePos ?? verified?.centromerePos ?? 0.35;
+    const armPosition = curated?.armPosition ?? verified?.armPosition ?? 0.5;
+    const mafLabel = curated?.mafLabel ?? verified?.mafLabel ?? '—';
+
+    const evidence =
+      resolveEvidence(curated?.perCancer) ?? resolveEvidence(verified?.perCancer);
+
+    const hasVerifiedCytoband = cytoband !== '';
 
     return {
       genomeBuild: REFERENCE_GENOME_BUILD,
-      chromosome: curated.chromosome,
-      cytoband: curated.cytoband,
-      centromerePos: curated.centromerePos,
-      armPosition: curated.armPosition,
+      chromosome,
+      cytoband,
+      centromerePos,
+      armPosition,
       effectOr: evidence ? evidence.effectOr : 1.0,
-      mafLabel: curated.mafLabel ?? '—',
-      hasVerifiedCytoband: true,
+      mafLabel,
+      hasVerifiedCytoband,
       evidence,
-      isEstimated: false,
+      isEstimated: !hasVerifiedCytoband && !evidence,
     };
   }
 

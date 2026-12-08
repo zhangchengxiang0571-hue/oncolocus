@@ -120,7 +120,7 @@ export function LiquidGlassDock({
   return (
     <div
       data-theme="light"
-      className="glisse-dock no-print fixed top-4 left-1/2 z-50 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-2.5"
+      className="glisse-dock no-print fixed top-8 left-1/2 z-50 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-2.5"
       style={
         {
           '--lg-foreground': 'rgba(15, 17, 21, 0.92)',

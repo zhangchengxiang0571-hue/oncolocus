@@ -650,11 +650,11 @@
   display: grid;
   place-items: start;
   align-content: end;
-  gap: 6px;
-  height: 172px;
-  padding: 20px 22px;
+  gap: 8px;
+  min-height: 184px;
+  padding: 20px;
   cursor: pointer;
-  transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .lc-drop .lc-mark {
   position: absolute;
@@ -690,14 +690,14 @@
 .lc-drawn .lc-grow {
   transform-box: fill-box;
   transform-origin: left center;
-  animation: lcGrow 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--i, 0) * 55ms + 90ms);
+  animation: lcGrow 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 18ms);
 }
 .lc-drawn .lc-rise {
   transform-box: fill-box;
   transform-origin: center bottom;
-  animation: lcRise 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--i, 0) * 55ms);
+  animation: lcRise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 20ms);
 }
 @keyframes lcGrow { from { transform: scaleX(0); } }
 @keyframes lcRise { from { transform: scaleY(0); } }

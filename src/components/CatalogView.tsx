@@ -65,7 +65,7 @@ export function CatalogView({ kb, ui, lang, onSelect }: CatalogViewProps) {
       <header className="border-b border-black/[0.08] pb-6">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <div>
-            <h1 className="text-balance text-[28px] font-semibold tracking-[-0.025em] text-[#0F1115] sm:text-[34px]">
+            <h1 className="font-serif-display text-balance text-[30px] font-bold leading-[1.12] tracking-[-0.03em] text-[#0F1115] sm:text-[38px]">
               {ui.catalogTitle}
             </h1>
             <p className="mt-1.5 text-sm leading-[1.65] text-[#6B7280]">{ui.catalogSubtitle}</p>

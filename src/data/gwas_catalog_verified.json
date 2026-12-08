@@ -1,0 +1,5000 @@
+{
+  "rs1002658": {
+    "chromosome": "6",
+    "cytoband": "6q23.3",
+    "centromerePos": 0.354,
+    "armPosition": 0.806,
+    "mafLabel": "13.1%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.19,
+        "ci95": "1.12–1.26",
+        "pValue": "3.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 30194254"
+      }
+    }
+  },
+  "rs10054504": {
+    "chromosome": "5",
+    "cytoband": "5p13.3",
+    "centromerePos": 0.269,
+    "armPosition": 0.176
+  },
+  "rs10069690": {
+    "chromosome": "5",
+    "cytoband": "5p15.33",
+    "centromerePos": 0.269,
+    "armPosition": 0.02,
+    "perCancer": {
+      "cll": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.16,
+        "ci95": "—",
+        "pValue": "5.00 × 10⁻⁹",
+        "ancestry": "Multi-ethnic (Meta-analysis)",
+        "citation": "PMID: 31407831"
+      },
+      "glioma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.61,
+        "ci95": "1.53–1.69",
+        "pValue": "8.00 × 10⁻⁷⁴",
+        "ancestry": "European",
+        "citation": "PMID: 28346443"
+      },
+      "uterine_fibroids": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 0.9,
+        "ci95": "0.88–0.91",
+        "pValue": "4.00 × 10⁻³⁸",
+        "ancestry": "European",
+        "citation": "PMID: 40069456"
+      }
+    }
+  },
+  "rs1009647": {
+    "chromosome": "14",
+    "cytoband": "14q22.3",
+    "centromerePos": 0.16,
+    "armPosition": 0.518,
+    "mafLabel": "22.5%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.15,
+        "ci95": "1.10–1.21",
+        "pValue": "3.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs1011970": {
+    "chromosome": "9",
+    "cytoband": "9p21.3",
+    "centromerePos": 0.317,
+    "armPosition": 0.159,
+    "mafLabel": "24.6%",
+    "perCancer": {
+      "male_breast_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "G",
+        "effectOr": 1.07,
+        "ci95": "1.04–1.09",
+        "pValue": "1.00 × 10⁻¹⁵",
+        "ancestry": "Multi-ethnic (East Asian & European)",
+        "citation": "PMID: 29059683"
+      }
+    }
+  },
+  "rs10131032": {
+    "chromosome": "14",
+    "cytoband": "14q12",
+    "centromerePos": 0.16,
+    "armPosition": 0.306,
+    "mafLabel": "13.2%",
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.33,
+        "ci95": "1.22–1.44",
+        "pValue": "5.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 28346443"
+      }
+    }
+  },
+  "rs1014971": {
+    "chromosome": "22",
+    "cytoband": "22q13.1",
+    "centromerePos": 0.306,
+    "armPosition": 0.766,
+    "perCancer": {
+      "bladder_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.13,
+        "ci95": "1.09–1.17",
+        "pValue": "1.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 24163127"
+      }
+    }
+  },
+  "rs1033667": {
+    "chromosome": "22",
+    "cytoband": "22q12.1",
+    "centromerePos": 0.306,
+    "armPosition": 0.565,
+    "perCancer": {
+      "esophageal_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.84,
+        "ci95": "1.76–1.92",
+        "pValue": "1.00 × 10⁻⁹",
+        "ancestry": "East Asian (Meta-analysis)",
+        "citation": "PMID: 37673066"
+      }
+    }
+  },
+  "rs1036935": {
+    "chromosome": "18",
+    "cytoband": "18q21.1",
+    "centromerePos": 0.23,
+    "armPosition": 0.626,
+    "mafLabel": "21.3%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 1.15,
+        "ci95": "1.10–1.21",
+        "pValue": "3.00 × 10⁻⁸",
+        "ancestry": "Multi-ethnic (Meta-analysis)",
+        "citation": "PMID: 28165464"
+      }
+    }
+  },
+  "rs1042026": {
+    "chromosome": "4",
+    "cytoband": "4q23",
+    "centromerePos": 0.263,
+    "armPosition": 0.522,
+    "mafLabel": "36.6%"
+  },
+  "rs1044873": {
+    "chromosome": "16",
+    "cytoband": "16q24.1",
+    "centromerePos": 0.408,
+    "armPosition": 0.951,
+    "mafLabel": "35.8%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "C",
+        "nonEffectAllele": "A",
+        "effectOr": 1.29,
+        "ci95": "—",
+        "pValue": "1.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 24292274"
+      }
+    }
+  },
+  "rs1049334": {
+    "chromosome": "7",
+    "cytoband": "7q31.2",
+    "centromerePos": 0.377,
+    "armPosition": 0.731,
+    "mafLabel": "10.6%"
+  },
+  "rs1049380": {
+    "chromosome": "12",
+    "cytoband": "12p11.23",
+    "centromerePos": 0.266,
+    "armPosition": 0.198,
+    "mafLabel": "34.0%"
+  },
+  "rs1050529": {
+    "chromosome": "6",
+    "cytoband": "6p21.33",
+    "centromerePos": 0.354,
+    "armPosition": 0.184,
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.11,
+        "ci95": "—",
+        "pValue": "3.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 27539887"
+      }
+    }
+  },
+  "rs10510452": {
+    "chromosome": "3",
+    "cytoband": "3p24.3",
+    "centromerePos": 0.458,
+    "armPosition": 0.084,
+    "mafLabel": "16.6%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.22,
+        "ci95": "1.15–1.30",
+        "pValue": "3.00 × 10⁻¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 28604732"
+      }
+    }
+  },
+  "rs1052501": {
+    "chromosome": "3",
+    "cytoband": "3p22.1",
+    "centromerePos": 0.458,
+    "armPosition": 0.211,
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "C",
+        "effectOr": 1.32,
+        "ci95": "1.20–1.45",
+        "pValue": "2.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 22120009"
+      }
+    }
+  },
+  "rs1055259": {
+    "chromosome": "1",
+    "cytoband": "1p13.3",
+    "centromerePos": 0.496,
+    "armPosition": 0.441,
+    "mafLabel": "12.9%"
+  },
+  "rs1056827": {
+    "chromosome": "2",
+    "cytoband": "2p22.2",
+    "centromerePos": 0.388,
+    "armPosition": 0.157
+  },
+  "rs1056836": {
+    "chromosome": "2",
+    "cytoband": "2p22.2",
+    "centromerePos": 0.388,
+    "armPosition": 0.157
+  },
+  "rs1058026": {
+    "chromosome": "6",
+    "cytoband": "6p21.33",
+    "centromerePos": 0.354,
+    "armPosition": 0.184,
+    "mafLabel": "27.2%"
+  },
+  "rs10739221": {
+    "chromosome": "9",
+    "cytoband": "9q31.2",
+    "centromerePos": 0.317,
+    "armPosition": 0.768,
+    "mafLabel": "35.8%",
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "A",
+        "effectOr": 1.13,
+        "ci95": "—",
+        "pValue": "7.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 28212542"
+      }
+    }
+  },
+  "rs1078643": {
+    "chromosome": "17",
+    "cytoband": "17p12",
+    "centromerePos": 0.301,
+    "armPosition": 0.13,
+    "mafLabel": "44.9%",
+    "perCancer": {
+      "colorectal_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.13,
+        "ci95": "1.09–1.17",
+        "pValue": "8.00 × 10⁻¹³",
+        "ancestry": "East Asian (Meta-analysis)",
+        "citation": "PMID: 30529582"
+      }
+    }
+  },
+  "rs10810657": {
+    "chromosome": "9",
+    "cytoband": "9p22.2",
+    "centromerePos": 0.317,
+    "armPosition": 0.122,
+    "mafLabel": "29.2%",
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "T",
+        "effectOr": 1.1,
+        "ci95": "1.08–1.11",
+        "pValue": "4.00 × 10⁻²⁶",
+        "ancestry": "European",
+        "citation": "PMID: 31174203"
+      }
+    }
+  },
+  "rs10936599": {
+    "chromosome": "3",
+    "cytoband": "3q26.2",
+    "centromerePos": 0.458,
+    "armPosition": 0.856,
+    "perCancer": {
+      "bladder_cancer": {
+        "effectAllele": "C",
+        "nonEffectAllele": "G",
+        "effectOr": 1.08,
+        "ci95": "1.06–1.10",
+        "pValue": "1.00 × 10⁻¹⁴",
+        "ancestry": "Multi-ethnic (East Asian & European)",
+        "citation": "PMID: 42706231"
+      },
+      "cll": {
+        "effectAllele": "C",
+        "nonEffectAllele": "G",
+        "effectOr": 1.26,
+        "ci95": "1.17–1.35",
+        "pValue": "2.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 24292274"
+      },
+      "multiple_myeloma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "C",
+        "effectOr": 1.26,
+        "ci95": "1.18–1.33",
+        "pValue": "9.00 × 10⁻¹⁴",
+        "ancestry": "European",
+        "citation": "PMID: 23955597"
+      }
+    }
+  },
+  "rs10936600": {
+    "chromosome": "3",
+    "cytoband": "3q26.2",
+    "centromerePos": 0.458,
+    "armPosition": 0.856,
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 1.2,
+        "ci95": "1.15–1.26",
+        "pValue": "6.00 × 10⁻¹⁵",
+        "ancestry": "European",
+        "citation": "PMID: 27363682"
+      }
+    }
+  },
+  "rs10941679": {
+    "chromosome": "5",
+    "cytoband": "5p12",
+    "centromerePos": 0.269,
+    "armPosition": 0.246,
+    "perCancer": {
+      "breast_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.12,
+        "ci95": "—",
+        "pValue": "6.00 × 10⁻⁸",
+        "ancestry": "East Asian (Meta-analysis)",
+        "citation": "PMID: 37340002"
+      }
+    }
+  },
+  "rs10993994": {
+    "chromosome": "10",
+    "cytoband": "10q11.22",
+    "centromerePos": 0.297,
+    "armPosition": 0.344,
+    "perCancer": {
+      "prostate_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.18,
+        "ci95": "1.14–1.21",
+        "pValue": "2.00 × 10⁻²⁵",
+        "ancestry": "East Asian (Meta-analysis)",
+        "citation": "PMID: 37945903"
+      }
+    }
+  },
+  "rs11071896": {
+    "chromosome": "15",
+    "cytoband": "15q22.31",
+    "centromerePos": 0.186,
+    "armPosition": 0.652,
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.19,
+        "ci95": "1.14–1.25",
+        "pValue": "8.00 × 10⁻¹³",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs11086029": {
+    "chromosome": "19",
+    "cytoband": "19p13.11",
+    "centromerePos": 0.446,
+    "armPosition": 0.279,
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "A",
+        "effectOr": 1.14,
+        "ci95": "—",
+        "pValue": "7.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 30213928"
+      }
+    }
+  },
+  "rs11155671": {
+    "chromosome": "6",
+    "cytoband": "6q25.1",
+    "centromerePos": 0.354,
+    "armPosition": 0.876,
+    "mafLabel": "43.9%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.15,
+        "ci95": "1.10–1.20",
+        "pValue": "2.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs11170164": {
+    "chromosome": "12",
+    "cytoband": "12q13.13",
+    "centromerePos": 0.266,
+    "armPosition": 0.394,
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.2,
+        "ci95": "1.17–1.22",
+        "pValue": "2.00 × 10⁻³⁴",
+        "ancestry": "European",
+        "citation": "PMID: 31174203"
+      }
+    }
+  },
+  "rs11175834": {
+    "chromosome": "12",
+    "cytoband": "12q14.3",
+    "centromerePos": 0.266,
+    "armPosition": 0.492,
+    "mafLabel": "20.2%",
+    "perCancer": {
+      "thyroid_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.36,
+        "ci95": "—",
+        "pValue": "5.00 × 10⁻⁷",
+        "ancestry": "East Asian (Meta-analysis)",
+        "citation": "PMID: 28703219"
+      }
+    }
+  },
+  "rs11187842": {
+    "chromosome": "10",
+    "cytoband": "10q23.33",
+    "centromerePos": 0.297,
+    "armPosition": 0.705,
+    "mafLabel": "8.9%"
+  },
+  "rs11196067": {
+    "chromosome": "10",
+    "cytoband": "10q25.2",
+    "centromerePos": 0.297,
+    "armPosition": 0.842,
+    "mafLabel": "28.7%"
+  },
+  "rs11249433": {
+    "chromosome": "1",
+    "cytoband": "1p11.2",
+    "centromerePos": 0.496,
+    "armPosition": 0.488,
+    "mafLabel": "17.7%",
+    "perCancer": {
+      "breast_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 0.91,
+        "ci95": "0.89–0.92",
+        "pValue": "8.00 × 10⁻⁵⁴",
+        "ancestry": "Multi-ethnic (East Asian & European)",
+        "citation": "PMID: 32139696"
+      }
+    }
+  },
+  "rs1126809": {
+    "chromosome": "11",
+    "cytoband": "11q14.3",
+    "centromerePos": 0.395,
+    "armPosition": 0.661,
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.2,
+        "ci95": "—",
+        "pValue": "4.00 × 10⁻⁷⁰",
+        "ancestry": "European",
+        "citation": "PMID: 32341527"
+      }
+    }
+  },
+  "rs112998813": {
+    "chromosome": "13",
+    "cytoband": "13q34",
+    "centromerePos": 0.155,
+    "armPosition": 0.98,
+    "mafLabel": "7.0%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.39,
+        "ci95": "1.23–1.56",
+        "pValue": "5.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 29196614"
+      }
+    }
+  },
+  "rs1130409": {
+    "chromosome": "14",
+    "cytoband": "14q11.2",
+    "centromerePos": 0.16,
+    "armPosition": 0.191
+  },
+  "rs11598018": {
+    "chromosome": "10",
+    "cytoband": "10q24.33",
+    "centromerePos": 0.297,
+    "armPosition": 0.777,
+    "mafLabel": "39.6%",
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "A",
+        "effectOr": 1.14,
+        "ci95": "1.09–1.20",
+        "pValue": "3.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 28346443"
+      }
+    }
+  },
+  "rs11599775": {
+    "chromosome": "10",
+    "cytoband": "10q25.2",
+    "centromerePos": 0.297,
+    "armPosition": 0.842,
+    "mafLabel": "19.3%",
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.16,
+        "ci95": "1.10–1.22",
+        "pValue": "3.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 28346443"
+      }
+    }
+  },
+  "rs11636802": {
+    "chromosome": "15",
+    "cytoband": "15q21.3",
+    "centromerePos": 0.186,
+    "armPosition": 0.554,
+    "mafLabel": "5.4%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.41,
+        "ci95": "—",
+        "pValue": "2.00 × 10⁻¹³",
+        "ancestry": "European",
+        "citation": "PMID: 23770605"
+      }
+    }
+  },
+  "rs11651052": {
+    "chromosome": "17",
+    "cytoband": "17q12",
+    "centromerePos": 0.301,
+    "armPosition": 0.453,
+    "mafLabel": "42.3%",
+    "perCancer": {
+      "prostate_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.22,
+        "ci95": "1.19–1.27",
+        "pValue": "2.00 × 10⁻⁴⁰",
+        "ancestry": "European",
+        "citation": "PMID: 30410027"
+      }
+    }
+  },
+  "rs11705932": {
+    "chromosome": "3",
+    "cytoband": "3q23",
+    "centromerePos": 0.458,
+    "armPosition": 0.717,
+    "mafLabel": "20.2%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.18,
+        "ci95": "1.09–1.28",
+        "pValue": "2.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 26503584"
+      }
+    }
+  },
+  "rs11706832": {
+    "chromosome": "3",
+    "cytoband": "3p14.1",
+    "centromerePos": 0.458,
+    "armPosition": 0.335,
+    "mafLabel": "27.0%",
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "A",
+        "effectOr": 1.15,
+        "ci95": "1.09–1.20",
+        "pValue": "8.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 28346443"
+      }
+    }
+  },
+  "rs11769858": {
+    "chromosome": "7",
+    "cytoband": "7q36.3",
+    "centromerePos": 0.377,
+    "armPosition": 0.98,
+    "mafLabel": "46.5%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "A",
+        "effectOr": 1.19,
+        "ci95": "1.12–1.27",
+        "pValue": "2.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 28604732"
+      }
+    }
+  },
+  "rs11892031": {
+    "chromosome": "2",
+    "cytoband": "2q37.1",
+    "centromerePos": 0.388,
+    "armPosition": 0.965,
+    "mafLabel": "9.7%",
+    "perCancer": {
+      "bladder_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 1.23,
+        "ci95": "1.16–1.31",
+        "pValue": "1.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 37210288"
+      }
+    }
+  },
+  "rs1192691": {
+    "chromosome": "10",
+    "cytoband": "10p11.21",
+    "centromerePos": 0.297,
+    "armPosition": 0.276,
+    "mafLabel": "24.1%",
+    "perCancer": {
+      "ovarian_cancer": {
+        "effectAllele": "C",
+        "nonEffectAllele": "G",
+        "effectOr": 1.23,
+        "ci95": "1.05–1.43",
+        "pValue": "3.00 × 10⁻⁸",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 25134534"
+      }
+    }
+  },
+  "rs11979158": {
+    "chromosome": "7",
+    "cytoband": "7p11.2",
+    "centromerePos": 0.377,
+    "armPosition": 0.346,
+    "mafLabel": "15.1%",
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.4,
+        "ci95": "1.28–1.54",
+        "pValue": "1.00 × 10⁻¹²",
+        "ancestry": "European",
+        "citation": "PMID: 29743610"
+      }
+    }
+  },
+  "rs11993814": {
+    "chromosome": "8",
+    "cytoband": "8q21.13",
+    "centromerePos": 0.311,
+    "armPosition": 0.554,
+    "mafLabel": "41.7%",
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 0.9,
+        "ci95": "—",
+        "pValue": "4.00 × 10⁻³⁷",
+        "ancestry": "Multi-ethnic (Meta-analysis)",
+        "citation": "PMID: 38182794"
+      }
+    }
+  },
+  "rs12210050": {
+    "chromosome": "6",
+    "cytoband": "6p25.3",
+    "centromerePos": 0.354,
+    "armPosition": 0.02,
+    "mafLabel": "3.7%",
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.24,
+        "ci95": "1.17–1.31",
+        "pValue": "1.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 21700618"
+      }
+    }
+  },
+  "rs12241008": {
+    "chromosome": "10",
+    "cytoband": "10q25.2",
+    "centromerePos": 0.297,
+    "armPosition": 0.841,
+    "mafLabel": "18.7%",
+    "perCancer": {
+      "colorectal_cancer": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.11,
+        "ci95": "1.07–1.14",
+        "pValue": "2.00 × 10⁻¹¹",
+        "ancestry": "East Asian (Meta-analysis)",
+        "citation": "PMID: 30529582"
+      }
+    }
+  },
+  "rs12374648": {
+    "chromosome": "6",
+    "cytoband": "6q25.1",
+    "centromerePos": 0.354,
+    "armPosition": 0.885,
+    "mafLabel": "26.4%"
+  },
+  "rs12542743": {
+    "chromosome": "8",
+    "cytoband": "8p12",
+    "centromerePos": 0.311,
+    "armPosition": 0.224
+  },
+  "rs1268974": {
+    "chromosome": "10",
+    "cytoband": "10q22.3",
+    "centromerePos": 0.297,
+    "armPosition": 0.591,
+    "mafLabel": "32.9%"
+  },
+  "rs12912292": {
+    "chromosome": "15",
+    "cytoband": "15q21.3",
+    "centromerePos": 0.186,
+    "armPosition": 0.547,
+    "mafLabel": "20.7%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.22,
+        "ci95": "1.15–1.29",
+        "pValue": "1.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 28604732"
+      }
+    }
+  },
+  "rs12913832": {
+    "chromosome": "15",
+    "cytoband": "15q13.1",
+    "centromerePos": 0.186,
+    "armPosition": 0.276,
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.13,
+        "ci95": "—",
+        "pValue": "2.00 × 10⁻²³",
+        "ancestry": "European",
+        "citation": "PMID: 32341527"
+      }
+    }
+  },
+  "rs1292011": {
+    "chromosome": "12",
+    "cytoband": "12q24.21",
+    "centromerePos": 0.266,
+    "armPosition": 0.866,
+    "mafLabel": "42.0%",
+    "perCancer": {
+      "breast_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.09,
+        "ci95": "1.08–1.10",
+        "pValue": "1.00 × 10⁻⁴⁷",
+        "ancestry": "Multi-ethnic (East Asian & European)",
+        "citation": "PMID: 32139696"
+      }
+    }
+  },
+  "rs12990503": {
+    "chromosome": "2",
+    "cytoband": "2q35",
+    "centromerePos": 0.388,
+    "armPosition": 0.898,
+    "mafLabel": "49.7%",
+    "perCancer": {
+      "thyroid_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "C",
+        "effectOr": 1.38,
+        "ci95": "—",
+        "pValue": "3.00 × 10⁻¹⁰",
+        "ancestry": "East Asian (Meta-analysis)",
+        "citation": "PMID: 28703219"
+      }
+    }
+  },
+  "rs13014235": {
+    "chromosome": "2",
+    "cytoband": "2q33.1",
+    "centromerePos": 0.388,
+    "armPosition": 0.831,
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "G",
+        "effectOr": 1.15,
+        "ci95": "1.10–1.20",
+        "pValue": "2.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 25855136"
+      }
+    }
+  },
+  "rs13016963": {
+    "chromosome": "2",
+    "cytoband": "2q33.1",
+    "centromerePos": 0.388,
+    "armPosition": 0.831,
+    "mafLabel": "36.2%",
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 1.14,
+        "ci95": "1.09–1.19",
+        "pValue": "9.00 × 10⁻¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 21983787"
+      }
+    }
+  },
+  "rs1314913": {
+    "chromosome": "14",
+    "cytoband": "14q24.1",
+    "centromerePos": 0.16,
+    "armPosition": 0.637
+  },
+  "rs13255292": {
+    "chromosome": "8",
+    "cytoband": "8q24.21",
+    "centromerePos": 0.311,
+    "armPosition": 0.882,
+    "mafLabel": "20.3%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.22,
+        "ci95": "1.15–1.29",
+        "pValue": "1.00 × 10⁻¹²",
+        "ancestry": "European",
+        "citation": "PMID: 25261932"
+      }
+    }
+  },
+  "rs13338946": {
+    "chromosome": "16",
+    "cytoband": "16p11.2",
+    "centromerePos": 0.408,
+    "armPosition": 0.34,
+    "mafLabel": "37.0%",
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.15,
+        "ci95": "—",
+        "pValue": "1.00 × 10⁻¹³",
+        "ancestry": "European",
+        "citation": "PMID: 30213928"
+      }
+    }
+  },
+  "rs13395354": {
+    "chromosome": "2",
+    "cytoband": "2q13",
+    "centromerePos": 0.388,
+    "armPosition": 0.458,
+    "mafLabel": "18.2%"
+  },
+  "rs13401811": {
+    "chromosome": "2",
+    "cytoband": "2q13",
+    "centromerePos": 0.388,
+    "armPosition": 0.458,
+    "mafLabel": "18.4%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.41,
+        "ci95": "1.30–1.52",
+        "pValue": "2.00 × 10⁻¹⁸",
+        "ancestry": "European",
+        "citation": "PMID: 23770605"
+      }
+    }
+  },
+  "rs138213197": {
+    "chromosome": "17",
+    "cytoband": "17q21.32",
+    "centromerePos": 0.301,
+    "armPosition": 0.585,
+    "perCancer": {
+      "prostate_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 4.32,
+        "ci95": "3.89–4.80",
+        "pValue": "2.00 × 10⁻¹⁶⁵",
+        "ancestry": "Multi-ethnic (East Asian & European)",
+        "citation": "PMID: 37945903"
+      }
+    }
+  },
+  "rs1393350": {
+    "chromosome": "11",
+    "cytoband": "11q14.3",
+    "centromerePos": 0.395,
+    "armPosition": 0.661,
+    "mafLabel": "8.0%",
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.29,
+        "ci95": "1.21–1.38",
+        "pValue": "2.00 × 10⁻¹⁴",
+        "ancestry": "European",
+        "citation": "PMID: 19578364"
+      }
+    }
+  },
+  "rs139402": {
+    "chromosome": "22",
+    "cytoband": "22q13.1",
+    "centromerePos": 0.306,
+    "armPosition": 0.77,
+    "mafLabel": "36.8%",
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.23,
+        "ci95": "1.19–1.28",
+        "pValue": "5.00 × 10⁻²⁶",
+        "ancestry": "European",
+        "citation": "PMID: 27363682"
+      }
+    }
+  },
+  "rs140522": {
+    "chromosome": "22",
+    "cytoband": "22q13.33",
+    "centromerePos": 0.306,
+    "armPosition": 0.98,
+    "mafLabel": "38.1%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "T",
+        "nonEffectAllele": "A",
+        "effectOr": 1.15,
+        "ci95": "1.10–1.20",
+        "pValue": "3.00 × 10⁻⁹",
+        "ancestry": "Multi-ethnic (Meta-analysis)",
+        "citation": "PMID: 28165464"
+      }
+    }
+  },
+  "rs1423269": {
+    "chromosome": "5",
+    "cytoband": "5q15",
+    "centromerePos": 0.269,
+    "armPosition": 0.528,
+    "mafLabel": "35.9%",
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.17,
+        "ci95": "1.12–1.22",
+        "pValue": "2.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 27363682"
+      }
+    }
+  },
+  "rs1432295": {
+    "chromosome": "2",
+    "cytoband": "2p16.1",
+    "centromerePos": 0.388,
+    "armPosition": 0.251,
+    "mafLabel": "18.0%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.22,
+        "ci95": "1.14–1.30",
+        "pValue": "2.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 21037568"
+      }
+    }
+  },
+  "rs1439287": {
+    "chromosome": "2",
+    "cytoband": "2q13",
+    "centromerePos": 0.388,
+    "armPosition": 0.459,
+    "mafLabel": "35.9%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.37,
+        "ci95": "—",
+        "pValue": "5.00 × 10⁻¹⁵",
+        "ancestry": "European",
+        "citation": "PMID: 24292274"
+      }
+    }
+  },
+  "rs1495741": {
+    "chromosome": "8",
+    "cytoband": "8p22",
+    "centromerePos": 0.311,
+    "armPosition": 0.127,
+    "mafLabel": "35.3%",
+    "perCancer": {
+      "bladder_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.15,
+        "ci95": "1.12–1.17",
+        "pValue": "2.00 × 10⁻³⁸",
+        "ancestry": "Multi-ethnic (East Asian & European)",
+        "citation": "PMID: 42706231"
+      }
+    }
+  },
+  "rs149617956": {
+    "chromosome": "3",
+    "cytoband": "3p13",
+    "centromerePos": 0.458,
+    "armPosition": 0.353,
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 2.63,
+        "ci95": "—",
+        "pValue": "5.00 × 10⁻²⁵",
+        "ancestry": "European",
+        "citation": "PMID: 32341527"
+      }
+    }
+  },
+  "rs1506869": {
+    "chromosome": "8",
+    "cytoband": "8p21.2",
+    "centromerePos": 0.311,
+    "armPosition": 0.175,
+    "mafLabel": "22.0%"
+  },
+  "rs1510272": {
+    "chromosome": "3",
+    "cytoband": "3q25.31",
+    "centromerePos": 0.458,
+    "armPosition": 0.79,
+    "mafLabel": "27.6%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "C",
+        "nonEffectAllele": "G",
+        "effectOr": 1.23,
+        "ci95": "1.17–1.28",
+        "pValue": "2.00 × 10⁻¹²",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs153109": {
+    "chromosome": "16",
+    "cytoband": "16p11.2",
+    "centromerePos": 0.408,
+    "armPosition": 0.316
+  },
+  "rs1547374": {
+    "chromosome": "21",
+    "cytoband": "21q22.3",
+    "centromerePos": 0.256,
+    "armPosition": 0.907,
+    "mafLabel": "35.6%",
+    "perCancer": {
+      "pancreatic_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.27,
+        "ci95": "1.19–1.35",
+        "pValue": "4.00 × 10⁻¹³",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 22158540"
+      }
+    }
+  },
+  "rs1562430": {
+    "chromosome": "8",
+    "cytoband": "8q24.21",
+    "centromerePos": 0.311,
+    "armPosition": 0.878,
+    "mafLabel": "32.2%",
+    "perCancer": {
+      "male_breast_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.17,
+        "ci95": "1.10–1.25",
+        "pValue": "6.00 × 10⁻⁷",
+        "ancestry": "European",
+        "citation": "PMID: 20453838"
+      }
+    }
+  },
+  "rs1609682": {
+    "chromosome": "2",
+    "cytoband": "2q14.1",
+    "centromerePos": 0.388,
+    "armPosition": 0.466
+  },
+  "rs1614972": {
+    "chromosome": "4",
+    "cytoband": "4q23",
+    "centromerePos": 0.263,
+    "armPosition": 0.522,
+    "mafLabel": "48.0%"
+  },
+  "rs1679013": {
+    "chromosome": "9",
+    "cytoband": "9p21.3",
+    "centromerePos": 0.317,
+    "armPosition": 0.16,
+    "mafLabel": "49.0%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "C",
+        "nonEffectAllele": "A",
+        "effectOr": 1.19,
+        "ci95": "1.12–1.27",
+        "pValue": "1.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 23770605"
+      }
+    }
+  },
+  "rs16953002": {
+    "chromosome": "16",
+    "cytoband": "16q12.2",
+    "centromerePos": 0.408,
+    "armPosition": 0.599,
+    "mafLabel": "20.3%",
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.16,
+        "ci95": "1.11–1.20",
+        "pValue": "4.00 × 10⁻¹²",
+        "ancestry": "European",
+        "citation": "PMID: 23455637"
+      }
+    }
+  },
+  "rs16991615": {
+    "chromosome": "20",
+    "cytoband": "20p12.3",
+    "centromerePos": 0.435,
+    "armPosition": 0.093,
+    "perCancer": {
+      "uterine_fibroids": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.14,
+        "ci95": "1.09–1.18",
+        "pValue": "1.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 36726022"
+      }
+    }
+  },
+  "rs17021463": {
+    "chromosome": "4",
+    "cytoband": "4q22.3",
+    "centromerePos": 0.263,
+    "armPosition": 0.496,
+    "mafLabel": "39.9%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "G",
+        "effectOr": 1.19,
+        "ci95": "1.12–1.26",
+        "pValue": "1.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 23666239"
+      }
+    }
+  },
+  "rs17033": {
+    "chromosome": "4",
+    "cytoband": "4q23",
+    "centromerePos": 0.263,
+    "armPosition": 0.522,
+    "mafLabel": "10.9%"
+  },
+  "rs17033114": {
+    "chromosome": "12",
+    "cytoband": "12q23.2",
+    "centromerePos": 0.266,
+    "armPosition": 0.771,
+    "mafLabel": "6.0%"
+  },
+  "rs17130230": {
+    "chromosome": "1",
+    "cytoband": "1p22.2",
+    "centromerePos": 0.496,
+    "armPosition": 0.353,
+    "mafLabel": "12.5%"
+  },
+  "rs17246404": {
+    "chromosome": "7",
+    "cytoband": "7q31.33",
+    "centromerePos": 0.377,
+    "armPosition": 0.783,
+    "perCancer": {
+      "cll": {
+        "effectAllele": "C",
+        "nonEffectAllele": "A",
+        "effectOr": 1.22,
+        "ci95": "1.14–1.31",
+        "pValue": "3.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 24292274"
+      }
+    }
+  },
+  "rs17336718": {
+    "chromosome": "X",
+    "cytoband": "Xq28",
+    "centromerePos": 0.391,
+    "armPosition": 0.98,
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.41,
+        "ci95": "1.25–1.59",
+        "pValue": "4.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 28604732"
+      }
+    }
+  },
+  "rs17401966": {
+    "chromosome": "1",
+    "cytoband": "1p36.22",
+    "centromerePos": 0.496,
+    "armPosition": 0.041,
+    "mafLabel": "23.3%",
+    "perCancer": {
+      "liver_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.64,
+        "ci95": "1.49–1.82",
+        "pValue": "2.00 × 10⁻¹⁸",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 20676096"
+      }
+    }
+  },
+  "rs17507636": {
+    "chromosome": "7",
+    "cytoband": "7q22.3",
+    "centromerePos": 0.377,
+    "armPosition": 0.669,
+    "mafLabel": "22.4%",
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.12,
+        "ci95": "—",
+        "pValue": "9.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 30213928"
+      }
+    }
+  },
+  "rs17674580": {
+    "chromosome": "18",
+    "cytoband": "18q12.3",
+    "centromerePos": 0.23,
+    "armPosition": 0.569,
+    "mafLabel": "17.6%",
+    "perCancer": {
+      "bladder_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.17,
+        "ci95": "1.11–1.22",
+        "pValue": "8.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 21750109"
+      }
+    }
+  },
+  "rs17728461": {
+    "chromosome": "22",
+    "cytoband": "22q12.2",
+    "centromerePos": 0.306,
+    "armPosition": 0.594,
+    "mafLabel": "21.8%"
+  },
+  "rs17749561": {
+    "chromosome": "18",
+    "cytoband": "18q21.33",
+    "centromerePos": 0.23,
+    "armPosition": 0.785,
+    "mafLabel": "3.5%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.34,
+        "ci95": "1.22–1.47",
+        "pValue": "8.00 × 10⁻¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 25279986"
+      }
+    }
+  },
+  "rs17855750": {
+    "chromosome": "16",
+    "cytoband": "16p11.2",
+    "centromerePos": 0.408,
+    "armPosition": 0.316
+  },
+  "rs17879961": {
+    "chromosome": "22",
+    "cytoband": "22q12.1",
+    "centromerePos": 0.306,
+    "armPosition": 0.565
+  },
+  "rs1800440": {
+    "chromosome": "2",
+    "cytoband": "2p22.2",
+    "centromerePos": 0.388,
+    "armPosition": 0.157,
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.1,
+        "ci95": "—",
+        "pValue": "7.00 × 10⁻¹⁵",
+        "ancestry": "European",
+        "citation": "PMID: 32341527"
+      }
+    }
+  },
+  "rs1800682": {
+    "chromosome": "10",
+    "cytoband": "10q23.31",
+    "centromerePos": 0.297,
+    "armPosition": 0.665,
+    "perCancer": {
+      "cll": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 1.25,
+        "ci95": "—",
+        "pValue": "2.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 24292274"
+      }
+    }
+  },
+  "rs1801516": {
+    "chromosome": "11",
+    "cytoband": "11q22.3",
+    "centromerePos": 0.395,
+    "armPosition": 0.802,
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.14,
+        "ci95": "—",
+        "pValue": "2.00 × 10⁻²¹",
+        "ancestry": "European",
+        "citation": "PMID: 32341527"
+      }
+    }
+  },
+  "rs1801591": {
+    "chromosome": "15",
+    "cytoband": "15q24.2",
+    "centromerePos": 0.186,
+    "armPosition": 0.748,
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.36,
+        "ci95": "1.23–1.51",
+        "pValue": "6.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 26424050"
+      }
+    }
+  },
+  "rs1805007": {
+    "chromosome": "16",
+    "cytoband": "16q24.3",
+    "centromerePos": 0.408,
+    "armPosition": 0.98,
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.34,
+        "ci95": "1.31–1.36",
+        "pValue": "6.00 × 10⁻¹¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 31174203"
+      },
+      "melanoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.5,
+        "ci95": "1.41–1.59",
+        "pValue": "4.00 × 10⁻³⁷",
+        "ancestry": "European",
+        "citation": "PMID: 28212542"
+      }
+    }
+  },
+  "rs1860661": {
+    "chromosome": "19",
+    "cytoband": "19p13.3",
+    "centromerePos": 0.446,
+    "armPosition": 0.028,
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 1.16,
+        "ci95": "1.09–1.24",
+        "pValue": "9.00 × 10⁻⁶",
+        "ancestry": "European",
+        "citation": "PMID: 29196614"
+      }
+    }
+  },
+  "rs1948915": {
+    "chromosome": "8",
+    "cytoband": "8q24.21",
+    "centromerePos": 0.311,
+    "armPosition": 0.876,
+    "mafLabel": "48.5%",
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.15,
+        "ci95": "1.10–1.20",
+        "pValue": "2.00 × 10⁻¹⁵",
+        "ancestry": "European",
+        "citation": "PMID: 39103364"
+      }
+    }
+  },
+  "rs2019960": {
+    "chromosome": "8",
+    "cytoband": "8q24.21",
+    "centromerePos": 0.311,
+    "armPosition": 0.883,
+    "mafLabel": "24.4%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.33,
+        "ci95": "1.23–1.44",
+        "pValue": "1.00 × 10⁻¹³",
+        "ancestry": "European",
+        "citation": "PMID: 21037568"
+      }
+    }
+  },
+  "rs2042329": {
+    "chromosome": "5",
+    "cytoband": "5q12.3",
+    "centromerePos": 0.269,
+    "armPosition": 0.357,
+    "mafLabel": "34.0%",
+    "perCancer": {
+      "bladder_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "A",
+        "effectOr": 1.4,
+        "ci95": "1.27–1.55",
+        "pValue": "5.00 × 10⁻¹¹",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 27206850"
+      }
+    }
+  },
+  "rs2050462": {
+    "chromosome": "1",
+    "cytoband": "1p13.3",
+    "centromerePos": 0.496,
+    "armPosition": 0.442,
+    "mafLabel": "47.1%"
+  },
+  "rs2072499": {
+    "chromosome": "1",
+    "cytoband": "1q22",
+    "centromerePos": 0.496,
+    "armPosition": 0.627,
+    "mafLabel": "38.1%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.18,
+        "ci95": "1.13–1.23",
+        "pValue": "2.00 × 10⁻¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs210138": {
+    "chromosome": "6",
+    "cytoband": "6p21.31",
+    "centromerePos": 0.354,
+    "armPosition": 0.197,
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.48,
+        "ci95": "1.42–1.54",
+        "pValue": "4.00 × 10⁻³⁷",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs2116709": {
+    "chromosome": "3",
+    "cytoband": "3p13",
+    "centromerePos": 0.458,
+    "armPosition": 0.361,
+    "mafLabel": "42.2%",
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "T",
+        "effectOr": 1.11,
+        "ci95": "—",
+        "pValue": "2.00 × 10⁻¹⁷",
+        "ancestry": "European",
+        "citation": "PMID: 27539887"
+      }
+    }
+  },
+  "rs214782": {
+    "chromosome": "20",
+    "cytoband": "20p13",
+    "centromerePos": 0.435,
+    "armPosition": 0.036,
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.29,
+        "ci95": "1.22–1.37",
+        "pValue": "6.00 × 10⁻¹⁷",
+        "ancestry": "European",
+        "citation": "PMID: 24403052"
+      }
+    }
+  },
+  "rs2195987": {
+    "chromosome": "19",
+    "cytoband": "19p12",
+    "centromerePos": 0.446,
+    "armPosition": 0.409,
+    "mafLabel": "13.3%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "C",
+        "nonEffectAllele": "A",
+        "effectOr": 1.23,
+        "ci95": "1.15–1.32",
+        "pValue": "1.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 28604732"
+      }
+    }
+  },
+  "rs2235573": {
+    "chromosome": "22",
+    "cytoband": "22q13.1",
+    "centromerePos": 0.306,
+    "armPosition": 0.749,
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.15,
+        "ci95": "1.10–1.20",
+        "pValue": "2.00 × 10⁻¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 28346443"
+      }
+    }
+  },
+  "rs2236256": {
+    "chromosome": "6",
+    "cytoband": "6q25.2",
+    "centromerePos": 0.354,
+    "armPosition": 0.903,
+    "mafLabel": "48.2%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "C",
+        "nonEffectAllele": "A",
+        "effectOr": 1.23,
+        "ci95": "1.15–1.30",
+        "pValue": "2.00 × 10⁻¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 24292274"
+      }
+    }
+  },
+  "rs2239612": {
+    "chromosome": "3",
+    "cytoband": "3q27.3",
+    "centromerePos": 0.458,
+    "armPosition": 0.943,
+    "perCancer": {
+      "esophageal_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.21,
+        "ci95": "1.15–1.27",
+        "pValue": "6.00 × 10⁻¹⁴",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 22960999"
+      }
+    }
+  },
+  "rs2239815": {
+    "chromosome": "22",
+    "cytoband": "22q12.1",
+    "centromerePos": 0.306,
+    "armPosition": 0.567,
+    "mafLabel": "45.7%",
+    "perCancer": {
+      "esophageal_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "A",
+        "effectOr": 1.18,
+        "ci95": "1.13–1.23",
+        "pValue": "4.00 × 10⁻¹⁵",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 22960999"
+      }
+    }
+  },
+  "rs2241024": {
+    "chromosome": "19",
+    "cytoband": "19q11",
+    "centromerePos": 0.446,
+    "armPosition": 0.474,
+    "mafLabel": "10.2%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.23,
+        "ci95": "1.16–1.29",
+        "pValue": "1.00 × 10⁻¹⁶",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs2243250": {
+    "chromosome": "5",
+    "cytoband": "5q31.1",
+    "centromerePos": 0.269,
+    "armPosition": 0.731
+  },
+  "rs2252586": {
+    "chromosome": "7",
+    "cytoband": "7p11.2",
+    "centromerePos": 0.377,
+    "armPosition": 0.345,
+    "mafLabel": "18.7%",
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.18,
+        "ci95": "1.11–1.25",
+        "pValue": "8.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 21531791"
+      }
+    }
+  },
+  "rs2255280": {
+    "chromosome": "5",
+    "cytoband": "5p13.1",
+    "centromerePos": 0.269,
+    "armPosition": 0.217,
+    "mafLabel": "10.4%",
+    "perCancer": {
+      "pancreatic_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.23,
+        "ci95": "1.15–1.32",
+        "pValue": "4.00 × 10⁻¹⁰",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 22158540"
+      }
+    }
+  },
+  "rs2274223": {
+    "chromosome": "10",
+    "cytoband": "10q23.33",
+    "centromerePos": 0.297,
+    "armPosition": 0.705
+  },
+  "rs2277339": {
+    "chromosome": "12",
+    "cytoband": "12q13.3",
+    "centromerePos": 0.266,
+    "armPosition": 0.426
+  },
+  "rs2281135": {
+    "chromosome": "22",
+    "cytoband": "22q13.31",
+    "centromerePos": 0.306,
+    "armPosition": 0.865,
+    "mafLabel": "25.6%"
+  },
+  "rs2284063": {
+    "chromosome": "22",
+    "cytoband": "22q13.1",
+    "centromerePos": 0.306,
+    "armPosition": 0.751,
+    "mafLabel": "41.8%"
+  },
+  "rs2285803": {
+    "chromosome": "6",
+    "cytoband": "6p21.33",
+    "centromerePos": 0.354,
+    "armPosition": 0.182,
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.19,
+        "ci95": "1.13–1.26",
+        "pValue": "1.00 × 10⁻¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 23955597"
+      }
+    }
+  },
+  "rs2294008": {
+    "chromosome": "8",
+    "cytoband": "8q24.3",
+    "centromerePos": 0.311,
+    "armPosition": 0.98,
+    "perCancer": {
+      "bladder_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.18,
+        "ci95": "1.16–1.20",
+        "pValue": "1.00 × 10⁻⁸⁰",
+        "ancestry": "Multi-ethnic (East Asian & European)",
+        "citation": "PMID: 42706231"
+      }
+    }
+  },
+  "rs2294214": {
+    "chromosome": "6",
+    "cytoband": "6p22.3",
+    "centromerePos": 0.354,
+    "armPosition": 0.129,
+    "mafLabel": "18.2%",
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "A",
+        "effectOr": 1.07,
+        "ci95": "—",
+        "pValue": "3.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 27539887"
+      }
+    }
+  },
+  "rs2297440": {
+    "chromosome": "20",
+    "cytoband": "20q13.33",
+    "centromerePos": 0.435,
+    "armPosition": 0.98,
+    "mafLabel": "28.4%",
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.48,
+        "ci95": "1.40–1.56",
+        "pValue": "4.00 × 10⁻⁴⁶",
+        "ancestry": "European",
+        "citation": "PMID: 28346443"
+      }
+    }
+  },
+  "rs2306022": {
+    "chromosome": "15",
+    "cytoband": "15q23",
+    "centromerePos": 0.186,
+    "armPosition": 0.67,
+    "perCancer": {
+      "uterine_fibroids": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.09,
+        "ci95": "1.06–1.12",
+        "pValue": "2.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 36726022"
+      }
+    }
+  },
+  "rs2425752": {
+    "chromosome": "20",
+    "cytoband": "20q13.12",
+    "centromerePos": 0.435,
+    "armPosition": 0.715,
+    "mafLabel": "21.1%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.15,
+        "ci95": "1.10–1.21",
+        "pValue": "2.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 30194254"
+      }
+    }
+  },
+  "rs2439302": {
+    "chromosome": "8",
+    "cytoband": "8p12",
+    "centromerePos": 0.311,
+    "armPosition": 0.224,
+    "perCancer": {
+      "thyroid_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "C",
+        "effectOr": 1.36,
+        "ci95": "1.23–1.50",
+        "pValue": "2.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 22267200"
+      }
+    }
+  },
+  "rs2456449": {
+    "chromosome": "8",
+    "cytoband": "8q24.21",
+    "centromerePos": 0.311,
+    "armPosition": 0.876,
+    "mafLabel": "30.8%"
+  },
+  "rs2466024": {
+    "chromosome": "8",
+    "cytoband": "8q24.21",
+    "centromerePos": 0.311,
+    "armPosition": 0.876,
+    "mafLabel": "48.6%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.21,
+        "ci95": "—",
+        "pValue": "3.00 × 10⁻⁶",
+        "ancestry": "European",
+        "citation": "PMID: 24292274"
+      }
+    }
+  },
+  "rs2511714": {
+    "chromosome": "8",
+    "cytoband": "8q22.3",
+    "centromerePos": 0.311,
+    "armPosition": 0.707,
+    "mafLabel": "31.3%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "G",
+        "nonEffectAllele": "T",
+        "effectOr": 1.19,
+        "ci95": "1.12–1.27",
+        "pValue": "5.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 23770605"
+      }
+    }
+  },
+  "rs2523961": {
+    "chromosome": "6",
+    "cytoband": "6p22.1",
+    "centromerePos": 0.354,
+    "armPosition": 0.175,
+    "mafLabel": "17.5%"
+  },
+  "rs2524107": {
+    "chromosome": "6",
+    "cytoband": "6p21.33",
+    "centromerePos": 0.354,
+    "armPosition": 0.183,
+    "mafLabel": "32.0%"
+  },
+  "rs2524112": {
+    "chromosome": "6",
+    "cytoband": "6p21.33",
+    "centromerePos": 0.354,
+    "armPosition": 0.183,
+    "mafLabel": "32.0%"
+  },
+  "rs2524113": {
+    "chromosome": "6",
+    "cytoband": "6p21.33",
+    "centromerePos": 0.354,
+    "armPosition": 0.183,
+    "mafLabel": "32.0%"
+  },
+  "rs258322": {
+    "chromosome": "16",
+    "cytoband": "16q24.3",
+    "centromerePos": 0.408,
+    "armPosition": 0.98,
+    "mafLabel": "23.6%",
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.7,
+        "ci95": "1.54–1.87",
+        "pValue": "3.00 × 10⁻²⁷",
+        "ancestry": "European",
+        "citation": "PMID: 21983787"
+      }
+    }
+  },
+  "rs2596542": {
+    "chromosome": "6",
+    "cytoband": "6p21.33",
+    "centromerePos": 0.354,
+    "armPosition": 0.184,
+    "mafLabel": "42.3%",
+    "perCancer": {
+      "liver_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 1.39,
+        "ci95": "1.27–1.52",
+        "pValue": "4.00 × 10⁻¹³",
+        "ancestry": "East Asian (Japanese)",
+        "citation": "PMID: 21499248"
+      }
+    }
+  },
+  "rs2647012": {
+    "chromosome": "6",
+    "cytoband": "6p21.32",
+    "centromerePos": 0.354,
+    "armPosition": 0.191,
+    "mafLabel": "27.5%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.56,
+        "ci95": "1.43–1.72",
+        "pValue": "2.00 × 10⁻²¹",
+        "ancestry": "European",
+        "citation": "PMID: 21533074"
+      }
+    }
+  },
+  "rs2713206": {
+    "chromosome": "2",
+    "cytoband": "2q14.2",
+    "centromerePos": 0.388,
+    "armPosition": 0.501,
+    "mafLabel": "20.6%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.26,
+        "ci95": "1.16–1.36",
+        "pValue": "2.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 28604732"
+      }
+    }
+  },
+  "rs2720460": {
+    "chromosome": "4",
+    "cytoband": "4q24",
+    "centromerePos": 0.263,
+    "armPosition": 0.542,
+    "mafLabel": "34.6%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.26,
+        "ci95": "1.21–1.31",
+        "pValue": "7.00 × 10⁻²⁰",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs2776353": {
+    "chromosome": "21",
+    "cytoband": "21q22.3",
+    "centromerePos": 0.256,
+    "armPosition": 0.892,
+    "mafLabel": "42.1%",
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.1,
+        "ci95": "1.08–1.12",
+        "pValue": "2.00 × 10⁻²⁶",
+        "ancestry": "European",
+        "citation": "PMID: 31174203"
+      }
+    }
+  },
+  "rs2790457": {
+    "chromosome": "10",
+    "cytoband": "10p12.1",
+    "centromerePos": 0.297,
+    "armPosition": 0.214,
+    "mafLabel": "45.2%",
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.12,
+        "ci95": "—",
+        "pValue": "2.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 27363682"
+      }
+    }
+  },
+  "rs2811710": {
+    "chromosome": "9",
+    "cytoband": "9p21.3",
+    "centromerePos": 0.317,
+    "armPosition": 0.159,
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.15,
+        "ci95": "—",
+        "pValue": "2.00 × 10⁻¹³",
+        "ancestry": "European",
+        "citation": "PMID: 27363682"
+      }
+    }
+  },
+  "rs2839186": {
+    "chromosome": "21",
+    "cytoband": "21q22.3",
+    "centromerePos": 0.256,
+    "armPosition": 0.98,
+    "mafLabel": "36.9%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.18,
+        "ci95": "1.14–1.23",
+        "pValue": "7.00 × 10⁻¹²",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs28421666": {
+    "chromosome": "6",
+    "cytoband": "6p21.32",
+    "centromerePos": 0.354,
+    "armPosition": 0.191,
+    "mafLabel": "9.4%"
+  },
+  "rs2844624": {
+    "chromosome": "6",
+    "cytoband": "6p21.33",
+    "centromerePos": 0.354,
+    "armPosition": 0.183,
+    "mafLabel": "32.0%"
+  },
+  "rs2847281": {
+    "chromosome": "18",
+    "cytoband": "18p11.21",
+    "centromerePos": 0.23,
+    "armPosition": 0.16,
+    "mafLabel": "23.2%",
+    "perCancer": {
+      "esophageal_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.2,
+        "ci95": "1.14–1.26",
+        "pValue": "2.00 × 10⁻¹¹",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 22960999"
+      }
+    }
+  },
+  "rs2860580": {
+    "chromosome": "6",
+    "cytoband": "6p22.1",
+    "centromerePos": 0.354,
+    "armPosition": 0.175
+  },
+  "rs2896019": {
+    "chromosome": "22",
+    "cytoband": "22q13.31",
+    "centromerePos": 0.306,
+    "armPosition": 0.865,
+    "mafLabel": "26.1%",
+    "perCancer": {
+      "liver_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "T",
+        "effectOr": 3.37,
+        "ci95": "2.21–5.14",
+        "pValue": "2.00 × 10⁻⁸",
+        "ancestry": "East Asian (Japanese)",
+        "citation": "PMID: 29385134"
+      }
+    }
+  },
+  "rs305061": {
+    "chromosome": "16",
+    "cytoband": "16q24.1",
+    "centromerePos": 0.408,
+    "armPosition": 0.951,
+    "mafLabel": "21.0%"
+  },
+  "rs34562254": {
+    "chromosome": "17",
+    "cytoband": "17p11.2",
+    "centromerePos": 0.301,
+    "armPosition": 0.203,
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.3,
+        "ci95": "1.20–1.40",
+        "pValue": "3.00 × 10⁻²³",
+        "ancestry": "European",
+        "citation": "PMID: 39103364"
+      }
+    }
+  },
+  "rs34676223": {
+    "chromosome": "1",
+    "cytoband": "1p36.11",
+    "centromerePos": 0.496,
+    "armPosition": 0.095,
+    "mafLabel": "36.2%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "C",
+        "nonEffectAllele": "A",
+        "effectOr": 1.19,
+        "ci95": "1.14–1.25",
+        "pValue": "5.00 × 10⁻¹³",
+        "ancestry": "Multi-ethnic (Meta-analysis)",
+        "citation": "PMID: 28165464"
+      }
+    }
+  },
+  "rs34972832": {
+    "chromosome": "16",
+    "cytoband": "16p13.13",
+    "centromerePos": 0.408,
+    "armPosition": 0.123,
+    "mafLabel": "11.8%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.24,
+        "ci95": "1.15–1.34",
+        "pValue": "2.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 29196614"
+      }
+    }
+  },
+  "rs35407": {
+    "chromosome": "5",
+    "cytoband": "5p13.2",
+    "centromerePos": 0.269,
+    "armPosition": 0.187,
+    "mafLabel": "41.1%",
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 2.08,
+        "ci95": "1.79–2.44",
+        "pValue": "3.00 × 10⁻¹⁹",
+        "ancestry": "European",
+        "citation": "PMID: 28212542"
+      }
+    }
+  },
+  "rs35996865": {
+    "chromosome": "18",
+    "cytoband": "18q11.1",
+    "centromerePos": 0.23,
+    "armPosition": 0.263,
+    "mafLabel": "24.9%"
+  },
+  "rs36600": {
+    "chromosome": "22",
+    "cytoband": "22q12.2",
+    "centromerePos": 0.306,
+    "armPosition": 0.589,
+    "mafLabel": "18.5%",
+    "perCancer": {
+      "lung_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "T",
+        "effectOr": 1.29,
+        "ci95": "1.20–1.38",
+        "pValue": "6.00 × 10⁻¹³",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 21725308"
+      }
+    }
+  },
+  "rs372883": {
+    "chromosome": "21",
+    "cytoband": "21q21.3",
+    "centromerePos": 0.256,
+    "armPosition": 0.628,
+    "mafLabel": "43.0%",
+    "perCancer": {
+      "pancreatic_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.27,
+        "ci95": "1.19–1.33",
+        "pValue": "2.00 × 10⁻¹³",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 22158540"
+      }
+    }
+  },
+  "rs3751667": {
+    "chromosome": "16",
+    "cytoband": "16p13.3",
+    "centromerePos": 0.408,
+    "armPosition": 0.02,
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.14,
+        "ci95": "1.09–1.19",
+        "pValue": "9.00 × 10⁻¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 28346443"
+      }
+    }
+  },
+  "rs3765524": {
+    "chromosome": "10",
+    "cytoband": "10q23.33",
+    "centromerePos": 0.297,
+    "armPosition": 0.705,
+    "perCancer": {
+      "gastric_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.35,
+        "ci95": "1.22–1.49",
+        "pValue": "2.00 × 10⁻⁹",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 20729852"
+      }
+    }
+  },
+  "rs3769825": {
+    "chromosome": "2",
+    "cytoband": "2q33.1",
+    "centromerePos": 0.388,
+    "armPosition": 0.831,
+    "mafLabel": "34.8%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.19,
+        "ci95": "1.12–1.25",
+        "pValue": "3.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 23770605"
+      }
+    }
+  },
+  "rs3770745": {
+    "chromosome": "2",
+    "cytoband": "2p22.2",
+    "centromerePos": 0.388,
+    "armPosition": 0.154,
+    "mafLabel": "37.7%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.22,
+        "ci95": "1.14–1.32",
+        "pValue": "1.00 × 10⁻⁷",
+        "ancestry": "European",
+        "citation": "PMID: 26956414"
+      }
+    }
+  },
+  "rs3778969": {
+    "chromosome": "7",
+    "cytoband": "7p22.3",
+    "centromerePos": 0.377,
+    "armPosition": 0.02,
+    "mafLabel": "31.4%"
+  },
+  "rs3781093": {
+    "chromosome": "10",
+    "cytoband": "10p14",
+    "centromerePos": 0.297,
+    "armPosition": 0.06,
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.39,
+        "ci95": "1.28–1.53",
+        "pValue": "9.00 × 10⁻¹³",
+        "ancestry": "European",
+        "citation": "PMID: 29196614"
+      }
+    }
+  },
+  "rs3781264": {
+    "chromosome": "10",
+    "cytoband": "10q23.33",
+    "centromerePos": 0.297,
+    "armPosition": 0.705,
+    "perCancer": {
+      "gastric_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.36,
+        "ci95": "1.23–1.50",
+        "pValue": "4.00 × 10⁻⁹",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 20729852"
+      }
+    }
+  },
+  "rs3783521": {
+    "chromosome": "2",
+    "cytoband": "2q14.1",
+    "centromerePos": 0.388,
+    "armPosition": 0.466,
+    "mafLabel": "33.9%"
+  },
+  "rs3783550": {
+    "chromosome": "2",
+    "cytoband": "2q14.1",
+    "centromerePos": 0.388,
+    "armPosition": 0.466
+  },
+  "rs3790665": {
+    "chromosome": "1",
+    "cytoband": "1q24.1",
+    "centromerePos": 0.496,
+    "armPosition": 0.666,
+    "mafLabel": "27.4%"
+  },
+  "rs3790672": {
+    "chromosome": "1",
+    "cytoband": "1q24.1",
+    "centromerePos": 0.496,
+    "armPosition": 0.666,
+    "mafLabel": "27.7%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.27,
+        "ci95": "1.20–1.35",
+        "pValue": "2.00 × 10⁻¹⁴",
+        "ancestry": "European",
+        "citation": "PMID: 28604732"
+      }
+    }
+  },
+  "rs3800461": {
+    "chromosome": "6",
+    "cytoband": "6p21.31",
+    "centromerePos": 0.354,
+    "armPosition": 0.203,
+    "mafLabel": "4.6%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "C",
+        "nonEffectAllele": "G",
+        "effectOr": 1.2,
+        "ci95": "1.13–1.28",
+        "pValue": "2.00 × 10⁻⁸",
+        "ancestry": "Multi-ethnic (Meta-analysis)",
+        "citation": "PMID: 28165464"
+      }
+    }
+  },
+  "rs3805322": {
+    "chromosome": "4",
+    "cytoband": "4q23",
+    "centromerePos": 0.263,
+    "armPosition": 0.521,
+    "mafLabel": "8.4%"
+  },
+  "rs3805663": {
+    "chromosome": "5",
+    "cytoband": "5q31.1",
+    "centromerePos": 0.269,
+    "armPosition": 0.744,
+    "mafLabel": "44.1%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.25,
+        "ci95": "1.13–1.38",
+        "pValue": "2.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 23666240"
+      }
+    }
+  },
+  "rs3806624": {
+    "chromosome": "3",
+    "cytoband": "3p24.1",
+    "centromerePos": 0.458,
+    "armPosition": 0.14,
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.14,
+        "ci95": "1.10–1.18",
+        "pValue": "5.00 × 10⁻¹³",
+        "ancestry": "European",
+        "citation": "PMID: 36273105"
+      }
+    }
+  },
+  "rs3820282": {
+    "chromosome": "1",
+    "cytoband": "1p36.12",
+    "centromerePos": 0.496,
+    "armPosition": 0.089,
+    "mafLabel": "20.6%",
+    "perCancer": {
+      "uterine_fibroids": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.18,
+        "ci95": "1.13–1.23",
+        "pValue": "2.00 × 10⁻¹⁵",
+        "ancestry": "East Asian (Japanese)",
+        "citation": "PMID: 32514122"
+      }
+    }
+  },
+  "rs391525": {
+    "chromosome": "16",
+    "cytoband": "16q24.1",
+    "centromerePos": 0.408,
+    "armPosition": 0.951,
+    "mafLabel": "31.8%"
+  },
+  "rs401681": {
+    "chromosome": "5",
+    "cytoband": "5p15.33",
+    "centromerePos": 0.269,
+    "armPosition": 0.02,
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.23,
+        "ci95": "1.16–1.30",
+        "pValue": "2.00 × 10⁻¹²",
+        "ancestry": "European",
+        "citation": "PMID: 24403052"
+      }
+    }
+  },
+  "rs401775": {
+    "chromosome": "6",
+    "cytoband": "6p21.33",
+    "centromerePos": 0.354,
+    "armPosition": 0.187
+  },
+  "rs41271473": {
+    "chromosome": "1",
+    "cytoband": "1q42.13",
+    "centromerePos": 0.496,
+    "armPosition": 0.919,
+    "perCancer": {
+      "cll": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.19,
+        "ci95": "1.13–1.26",
+        "pValue": "1.00 × 10⁻¹⁰",
+        "ancestry": "Multi-ethnic (Meta-analysis)",
+        "citation": "PMID: 28165464"
+      }
+    }
+  },
+  "rs4151658": {
+    "chromosome": "6",
+    "cytoband": "6p21.33",
+    "centromerePos": 0.354,
+    "armPosition": 0.187,
+    "mafLabel": "12.7%"
+  },
+  "rs4240895": {
+    "chromosome": "1",
+    "cytoband": "1p36.22",
+    "centromerePos": 0.496,
+    "armPosition": 0.039,
+    "mafLabel": "33.0%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.14,
+        "ci95": "1.09–1.19",
+        "pValue": "6.00 × 10⁻¹³",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs4252707": {
+    "chromosome": "1",
+    "cytoband": "1q32.1",
+    "centromerePos": 0.496,
+    "armPosition": 0.822,
+    "mafLabel": "22.0%",
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.19,
+        "ci95": "1.12–1.26",
+        "pValue": "3.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 28346443"
+      }
+    }
+  },
+  "rs4282438": {
+    "chromosome": "6",
+    "cytoband": "6p21.32",
+    "centromerePos": 0.354,
+    "armPosition": 0.194,
+    "mafLabel": "9.3%"
+  },
+  "rs4325816": {
+    "chromosome": "2",
+    "cytoband": "2q31.1",
+    "centromerePos": 0.388,
+    "armPosition": 0.718,
+    "mafLabel": "14.9%",
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.12,
+        "ci95": "—",
+        "pValue": "7.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 30213928"
+      }
+    }
+  },
+  "rs4368253": {
+    "chromosome": "18",
+    "cytoband": "18q21.32",
+    "centromerePos": 0.23,
+    "armPosition": 0.746,
+    "mafLabel": "33.6%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.19,
+        "ci95": "1.12–1.27",
+        "pValue": "3.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 23770605"
+      }
+    }
+  },
+  "rs4406737": {
+    "chromosome": "10",
+    "cytoband": "10q23.31",
+    "centromerePos": 0.297,
+    "armPosition": 0.665,
+    "mafLabel": "47.1%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.27,
+        "ci95": "1.19–1.33",
+        "pValue": "1.00 × 10⁻¹⁴",
+        "ancestry": "European",
+        "citation": "PMID: 23770605"
+      }
+    }
+  },
+  "rs4442975": {
+    "chromosome": "2",
+    "cytoband": "2q35",
+    "centromerePos": 0.388,
+    "armPosition": 0.896,
+    "mafLabel": "44.9%",
+    "perCancer": {
+      "breast_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "G",
+        "effectOr": 0.88,
+        "ci95": "0.87–0.89",
+        "pValue": "2.00 × 10⁻⁹⁷",
+        "ancestry": "Multi-ethnic (East Asian & European)",
+        "citation": "PMID: 32139696"
+      }
+    }
+  },
+  "rs445114": {
+    "chromosome": "8",
+    "cytoband": "8q24.21",
+    "centromerePos": 0.311,
+    "armPosition": 0.877,
+    "mafLabel": "49.1%"
+  },
+  "rs4459895": {
+    "chromosome": "3",
+    "cytoband": "3q28",
+    "centromerePos": 0.458,
+    "armPosition": 0.949,
+    "mafLabel": "5.8%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 1.3,
+        "ci95": "1.23–1.38",
+        "pValue": "4.00 × 10⁻¹⁸",
+        "ancestry": "European",
+        "citation": "PMID: 29196614"
+      }
+    }
+  },
+  "rs4487645": {
+    "chromosome": "7",
+    "cytoband": "7p15.3",
+    "centromerePos": 0.377,
+    "armPosition": 0.137,
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "A",
+        "effectOr": 1.38,
+        "ci95": "1.28–1.50",
+        "pValue": "3.00 × 10⁻¹⁴",
+        "ancestry": "European",
+        "citation": "PMID: 22120009"
+      }
+    }
+  },
+  "rs4488809": {
+    "chromosome": "3",
+    "cytoband": "3q28",
+    "centromerePos": 0.458,
+    "armPosition": 0.956,
+    "perCancer": {
+      "lung_cancer": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.26,
+        "ci95": "1.21–1.32",
+        "pValue": "7.00 × 10⁻²⁶",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 21725308"
+      }
+    }
+  },
+  "rs45430": {
+    "chromosome": "21",
+    "cytoband": "21q22.3",
+    "centromerePos": 0.256,
+    "armPosition": 0.886,
+    "mafLabel": "48.2%",
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.12,
+        "ci95": "1.08–1.16",
+        "pValue": "3.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 28212542"
+      }
+    }
+  },
+  "rs4561483": {
+    "chromosome": "16",
+    "cytoband": "16p13.13",
+    "centromerePos": 0.408,
+    "armPosition": 0.131,
+    "mafLabel": "36.7%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 1.09,
+        "ci95": "1.02–1.16",
+        "pValue": "2.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 26503584"
+      }
+    }
+  },
+  "rs465498": {
+    "chromosome": "5",
+    "cytoband": "5p15.33",
+    "centromerePos": 0.269,
+    "armPosition": 0.02,
+    "perCancer": {
+      "lung_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.21,
+        "ci95": "1.16–1.26",
+        "pValue": "6.00 × 10⁻¹⁸",
+        "ancestry": "Multi-ethnic (East Asian & European)",
+        "citation": "PMID: 32889700"
+      }
+    }
+  },
+  "rs4657482": {
+    "chromosome": "1",
+    "cytoband": "1q24.1",
+    "centromerePos": 0.496,
+    "armPosition": 0.666,
+    "mafLabel": "31.9%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.14,
+        "ci95": "0.99–1.31",
+        "pValue": "2.00 × 10⁻⁶",
+        "ancestry": "Multi-ethnic (Meta-analysis)",
+        "citation": "PMID: 19483681"
+      }
+    }
+  },
+  "rs4710154": {
+    "chromosome": "6",
+    "cytoband": "6q27",
+    "centromerePos": 0.354,
+    "armPosition": 0.978,
+    "mafLabel": "48.3%",
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "A",
+        "effectOr": 1.08,
+        "ci95": "1.05–1.10",
+        "pValue": "3.00 × 10⁻¹⁷",
+        "ancestry": "European",
+        "citation": "PMID: 31174203"
+      }
+    }
+  },
+  "rs4733601": {
+    "chromosome": "8",
+    "cytoband": "8q24.21",
+    "centromerePos": 0.311,
+    "armPosition": 0.884,
+    "mafLabel": "26.9%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.19,
+        "ci95": "1.12–1.25",
+        "pValue": "4.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 25261932"
+      }
+    }
+  },
+  "rs4778138": {
+    "chromosome": "15",
+    "cytoband": "15q13.1",
+    "centromerePos": 0.186,
+    "armPosition": 0.275,
+    "mafLabel": "49.9%"
+  },
+  "rs4784227": {
+    "chromosome": "16",
+    "cytoband": "16q12.1",
+    "centromerePos": 0.408,
+    "armPosition": 0.582,
+    "perCancer": {
+      "breast_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.27,
+        "ci95": "1.21–1.33",
+        "pValue": "2.00 × 10⁻²⁴",
+        "ancestry": "East Asian (Japanese)",
+        "citation": "PMID: 31757997"
+      }
+    }
+  },
+  "rs4785204": {
+    "chromosome": "16",
+    "cytoband": "16q12.1",
+    "centromerePos": 0.408,
+    "armPosition": 0.554,
+    "mafLabel": "12.6%",
+    "perCancer": {
+      "esophageal_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.24,
+        "ci95": "1.18–1.29",
+        "pValue": "2.00 × 10⁻²⁰",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 22960999"
+      }
+    }
+  },
+  "rs4785763": {
+    "chromosome": "16",
+    "cytoband": "16q24.3",
+    "centromerePos": 0.408,
+    "armPosition": 0.98,
+    "mafLabel": "28.2%",
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 1.36,
+        "ci95": "1.28–1.45",
+        "pValue": "6.00 × 10⁻²²",
+        "ancestry": "European",
+        "citation": "PMID: 19578364"
+      }
+    }
+  },
+  "rs4822983": {
+    "chromosome": "22",
+    "cytoband": "22q12.1",
+    "centromerePos": 0.306,
+    "armPosition": 0.565,
+    "mafLabel": "28.5%",
+    "perCancer": {
+      "esophageal_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.27,
+        "ci95": "1.21–1.34",
+        "pValue": "2.00 × 10⁻²²",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 22960999"
+      }
+    }
+  },
+  "rs4862848": {
+    "chromosome": "4",
+    "cytoband": "4q35.2",
+    "centromerePos": 0.263,
+    "armPosition": 0.98,
+    "mafLabel": "17.8%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.21,
+        "ci95": "1.16–1.27",
+        "pValue": "2.00 × 10⁻¹²",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs4885093": {
+    "chromosome": "13",
+    "cytoband": "13q22.1",
+    "centromerePos": 0.155,
+    "armPosition": 0.641,
+    "mafLabel": "46.0%"
+  },
+  "rs4888262": {
+    "chromosome": "16",
+    "cytoband": "16q23.1",
+    "centromerePos": 0.408,
+    "armPosition": 0.826,
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.26,
+        "ci95": "1.18–1.34",
+        "pValue": "5.00 × 10⁻¹²",
+        "ancestry": "European",
+        "citation": "PMID: 23666239"
+      }
+    }
+  },
+  "rs4931000": {
+    "chromosome": "12",
+    "cytoband": "12p11.21",
+    "centromerePos": 0.266,
+    "armPosition": 0.24,
+    "mafLabel": "20.2%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.16,
+        "ci95": "1.11–1.22",
+        "pValue": "2.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs4937362": {
+    "chromosome": "11",
+    "cytoband": "11q24.3",
+    "centromerePos": 0.395,
+    "armPosition": 0.952,
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.19,
+        "ci95": "1.13–1.25",
+        "pValue": "7.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 25279986"
+      }
+    }
+  },
+  "rs4938573": {
+    "chromosome": "11",
+    "cytoband": "11q23.3",
+    "centromerePos": 0.395,
+    "armPosition": 0.88,
+    "mafLabel": "18.5%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "A",
+        "effectOr": 1.34,
+        "ci95": "1.26–1.43",
+        "pValue": "6.00 × 10⁻²⁰",
+        "ancestry": "European",
+        "citation": "PMID: 25279986"
+      }
+    }
+  },
+  "rs4958244": {
+    "chromosome": "5",
+    "cytoband": "5q31.1",
+    "centromerePos": 0.269,
+    "armPosition": 0.741,
+    "mafLabel": "24.8%"
+  },
+  "rs4977756": {
+    "chromosome": "9",
+    "cytoband": "9p21.3",
+    "centromerePos": 0.317,
+    "armPosition": 0.159,
+    "mafLabel": "28.9%",
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.24,
+        "ci95": "1.19–1.30",
+        "pValue": "7.00 × 10⁻¹⁵",
+        "ancestry": "European",
+        "citation": "PMID: 19578367"
+      }
+    }
+  },
+  "rs4987852": {
+    "chromosome": "18",
+    "cytoband": "18q21.33",
+    "centromerePos": 0.23,
+    "armPosition": 0.785,
+    "mafLabel": "2.0%"
+  },
+  "rs498872": {
+    "chromosome": "11",
+    "cytoband": "11q23.3",
+    "centromerePos": 0.395,
+    "armPosition": 0.878,
+    "mafLabel": "24.4%",
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 1.25,
+        "ci95": "1.16–1.34",
+        "pValue": "3.00 × 10⁻⁹",
+        "ancestry": "Multi-ethnic (Meta-analysis)",
+        "citation": "PMID: 30714141"
+      }
+    }
+  },
+  "rs501764": {
+    "chromosome": "10",
+    "cytoband": "10p14",
+    "centromerePos": 0.297,
+    "armPosition": 0.06,
+    "mafLabel": "7.8%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "G",
+        "effectOr": 1.25,
+        "ci95": "1.15–1.36",
+        "pValue": "7.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 21037568"
+      }
+    }
+  },
+  "rs55873183": {
+    "chromosome": "9",
+    "cytoband": "9p24.3",
+    "centromerePos": 0.317,
+    "armPosition": 0.02,
+    "mafLabel": "2.3%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.89,
+        "ci95": "1.67–2.14",
+        "pValue": "2.00 × 10⁻²³",
+        "ancestry": "European",
+        "citation": "PMID: 28604732"
+      }
+    }
+  },
+  "rs56046484": {
+    "chromosome": "15",
+    "cytoband": "15q25.3",
+    "centromerePos": 0.186,
+    "armPosition": 0.834,
+    "mafLabel": "18.3%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.17,
+        "ci95": "1.11–1.23",
+        "pValue": "5.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs56219066": {
+    "chromosome": "5",
+    "cytoband": "5q15",
+    "centromerePos": 0.269,
+    "armPosition": 0.528,
+    "mafLabel": "35.5%",
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "A",
+        "effectOr": 1.24,
+        "ci95": "1.16–1.33",
+        "pValue": "2.00 × 10⁻¹⁰",
+        "ancestry": "Multi-ethnic (Meta-analysis)",
+        "citation": "PMID: 26007630"
+      }
+    }
+  },
+  "rs57214277": {
+    "chromosome": "4",
+    "cytoband": "4q35.1",
+    "centromerePos": 0.263,
+    "armPosition": 0.969,
+    "mafLabel": "36.6%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.13,
+        "ci95": "1.08–1.18",
+        "pValue": "4.00 × 10⁻⁸",
+        "ancestry": "Multi-ethnic (Meta-analysis)",
+        "citation": "PMID: 28165464"
+      }
+    }
+  },
+  "rs57244888": {
+    "chromosome": "2",
+    "cytoband": "2p24.3",
+    "centromerePos": 0.388,
+    "armPosition": 0.067,
+    "mafLabel": "13.4%",
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.32,
+        "ci95": "1.22–1.43",
+        "pValue": "5.00 × 10⁻¹²",
+        "ancestry": "European",
+        "citation": "PMID: 25855136"
+      }
+    }
+  },
+  "rs5759167": {
+    "chromosome": "22",
+    "cytoband": "22q13.2",
+    "centromerePos": 0.306,
+    "armPosition": 0.848,
+    "mafLabel": "35.5%",
+    "perCancer": {
+      "prostate_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.08,
+        "ci95": "1.04–1.11",
+        "pValue": "7.00 × 10⁻⁶",
+        "ancestry": "East Asian (Meta-analysis)",
+        "citation": "PMID: 37945903"
+      }
+    }
+  },
+  "rs5768709": {
+    "chromosome": "22",
+    "cytoband": "22q13.32",
+    "centromerePos": 0.306,
+    "armPosition": 0.955,
+    "perCancer": {
+      "pancreatic_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.25,
+        "ci95": "1.17–1.34",
+        "pValue": "1.00 × 10⁻¹⁰",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 22158540"
+      }
+    }
+  },
+  "rs58521262": {
+    "chromosome": "19",
+    "cytoband": "19p12",
+    "centromerePos": 0.446,
+    "armPosition": 0.393,
+    "mafLabel": "12.2%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.35,
+        "ci95": "1.25–1.47",
+        "pValue": "5.00 × 10⁻¹⁴",
+        "ancestry": "European",
+        "citation": "PMID: 28604732"
+      }
+    }
+  },
+  "rs58618031": {
+    "chromosome": "7",
+    "cytoband": "7q31.33",
+    "centromerePos": 0.377,
+    "armPosition": 0.784,
+    "mafLabel": "24.4%",
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.12,
+        "ci95": "—",
+        "pValue": "3.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 30213928"
+      }
+    }
+  },
+  "rs5937025": {
+    "chromosome": "X",
+    "cytoband": "Xq13.1",
+    "centromerePos": 0.391,
+    "armPosition": 0.455
+  },
+  "rs6001027": {
+    "chromosome": "22",
+    "cytoband": "22q13.1",
+    "centromerePos": 0.306,
+    "armPosition": 0.751,
+    "mafLabel": "41.7%"
+  },
+  "rs6010620": {
+    "chromosome": "20",
+    "cytoband": "20q13.33",
+    "centromerePos": 0.435,
+    "armPosition": 0.98,
+    "mafLabel": "28.4%",
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.56,
+        "ci95": "1.42–1.72",
+        "pValue": "5.00 × 10⁻¹⁹",
+        "ancestry": "European",
+        "citation": "PMID: 24908248"
+      }
+    }
+  },
+  "rs6059655": {
+    "chromosome": "20",
+    "cytoband": "20q11.22",
+    "centromerePos": 0.435,
+    "armPosition": 0.529,
+    "mafLabel": "1.3%",
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.38,
+        "ci95": "1.29–1.47",
+        "pValue": "5.00 × 10⁻²³",
+        "ancestry": "European",
+        "citation": "PMID: 28212542"
+      }
+    }
+  },
+  "rs6066825": {
+    "chromosome": "20",
+    "cytoband": "20q13.13",
+    "centromerePos": 0.435,
+    "armPosition": 0.756,
+    "mafLabel": "48.7%",
+    "perCancer": {
+      "colorectal_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.1,
+        "ci95": "1.07–1.13",
+        "pValue": "4.00 × 10⁻¹¹",
+        "ancestry": "East Asian (Meta-analysis)",
+        "citation": "PMID: 30529582"
+      }
+    }
+  },
+  "rs6066835": {
+    "chromosome": "20",
+    "cytoband": "20q13.13",
+    "centromerePos": 0.435,
+    "armPosition": 0.756,
+    "mafLabel": "13.9%",
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.26,
+        "ci95": "—",
+        "pValue": "1.00 × 10⁻¹³",
+        "ancestry": "European",
+        "citation": "PMID: 27363682"
+      }
+    }
+  },
+  "rs61070260": {
+    "chromosome": "2",
+    "cytoband": "2q22.1",
+    "centromerePos": 0.388,
+    "armPosition": 0.582,
+    "mafLabel": "6.1%"
+  },
+  "rs614367": {
+    "chromosome": "11",
+    "cytoband": "11q13.3",
+    "centromerePos": 0.395,
+    "armPosition": 0.515,
+    "mafLabel": "11.1%",
+    "perCancer": {
+      "male_breast_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.21,
+        "ci95": "1.18–1.24",
+        "pValue": "2.00 × 10⁻⁶³",
+        "ancestry": "European",
+        "citation": "PMID: 23535729"
+      }
+    }
+  },
+  "rs61904987": {
+    "chromosome": "11",
+    "cytoband": "11q23.2",
+    "centromerePos": 0.395,
+    "armPosition": 0.841,
+    "mafLabel": "4.9%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.24,
+        "ci95": "1.16–1.32",
+        "pValue": "2.00 × 10⁻¹¹",
+        "ancestry": "Multi-ethnic (Meta-analysis)",
+        "citation": "PMID: 28165464"
+      }
+    }
+  },
+  "rs634537": {
+    "chromosome": "9",
+    "cytoband": "9p21.3",
+    "centromerePos": 0.317,
+    "armPosition": 0.159,
+    "mafLabel": "18.6%",
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "T",
+        "effectOr": 1.3,
+        "ci95": "1.25–1.34",
+        "pValue": "1.00 × 10⁻⁴⁵",
+        "ancestry": "European",
+        "citation": "PMID: 28346443"
+      }
+    }
+  },
+  "rs6444305": {
+    "chromosome": "3",
+    "cytoband": "3q28",
+    "centromerePos": 0.458,
+    "armPosition": 0.951,
+    "mafLabel": "32.2%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.21,
+        "ci95": "1.14–1.28",
+        "pValue": "1.00 × 10⁻¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 25279986"
+      }
+    }
+  },
+  "rs648044": {
+    "chromosome": "11",
+    "cytoband": "11q23.2",
+    "centromerePos": 0.395,
+    "armPosition": 0.845,
+    "mafLabel": "35.1%",
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.19,
+        "ci95": "1.13–1.25",
+        "pValue": "5.00 × 10⁻¹²",
+        "ancestry": "European",
+        "citation": "PMID: 28346443"
+      }
+    }
+  },
+  "rs648090": {
+    "chromosome": "11",
+    "cytoband": "11q24.2",
+    "centromerePos": 0.395,
+    "armPosition": 0.927,
+    "mafLabel": "28.0%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 1.15,
+        "ci95": "1.10–1.20",
+        "pValue": "2.00 × 10⁻¹²",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs6503659": {
+    "chromosome": "17",
+    "cytoband": "17q21.2",
+    "centromerePos": 0.301,
+    "armPosition": 0.501,
+    "mafLabel": "10.4%",
+    "perCancer": {
+      "esophageal_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 1.27,
+        "ci95": "1.20–1.34",
+        "pValue": "3.00 × 10⁻¹⁶",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 22960999"
+      }
+    }
+  },
+  "rs6565176": {
+    "chromosome": "16",
+    "cytoband": "16p11.2",
+    "centromerePos": 0.408,
+    "armPosition": 0.334,
+    "mafLabel": "24.8%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "A",
+        "effectOr": 1.16,
+        "ci95": "1.10–1.22",
+        "pValue": "4.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 30194254"
+      }
+    }
+  },
+  "rs6595443": {
+    "chromosome": "5",
+    "cytoband": "5q23.2",
+    "centromerePos": 0.269,
+    "armPosition": 0.68,
+    "mafLabel": "45.7%",
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "A",
+        "effectOr": 1.11,
+        "ci95": "—",
+        "pValue": "1.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 30213928"
+      }
+    }
+  },
+  "rs6599192": {
+    "chromosome": "3",
+    "cytoband": "3p22.1",
+    "centromerePos": 0.458,
+    "armPosition": 0.212,
+    "mafLabel": "31.4%",
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.26,
+        "ci95": "1.20–1.33",
+        "pValue": "9.00 × 10⁻¹⁸",
+        "ancestry": "European",
+        "citation": "PMID: 27363682"
+      }
+    }
+  },
+  "rs6703280": {
+    "chromosome": "1",
+    "cytoband": "1q24.1",
+    "centromerePos": 0.496,
+    "armPosition": 0.666,
+    "mafLabel": "32.0%"
+  },
+  "rs6750047": {
+    "chromosome": "2",
+    "cytoband": "2p22.2",
+    "centromerePos": 0.388,
+    "armPosition": 0.157,
+    "mafLabel": "22.7%",
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 1.1,
+        "ci95": "—",
+        "pValue": "7.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 28212542"
+      }
+    }
+  },
+  "rs6773854": {
+    "chromosome": "3",
+    "cytoband": "3q27.3",
+    "centromerePos": 0.458,
+    "armPosition": 0.948,
+    "mafLabel": "20.1%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.44,
+        "ci95": "1.31–1.59",
+        "pValue": "3.00 × 10⁻¹³",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 23749188"
+      }
+    }
+  },
+  "rs6774494": {
+    "chromosome": "3",
+    "cytoband": "3q26.2",
+    "centromerePos": 0.458,
+    "armPosition": 0.854
+  },
+  "rs6821144": {
+    "chromosome": "4",
+    "cytoband": "4q21.1",
+    "centromerePos": 0.263,
+    "armPosition": 0.397,
+    "mafLabel": "13.6%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.22,
+        "ci95": "1.14–1.30",
+        "pValue": "2.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs6837349": {
+    "chromosome": "4",
+    "cytoband": "4q35.2",
+    "centromerePos": 0.263,
+    "armPosition": 0.98,
+    "mafLabel": "25.0%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.19,
+        "ci95": "1.12–1.27",
+        "pValue": "3.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 28604732"
+      }
+    }
+  },
+  "rs6858698": {
+    "chromosome": "4",
+    "cytoband": "4q26",
+    "centromerePos": 0.263,
+    "armPosition": 0.598,
+    "mafLabel": "17.8%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "C",
+        "nonEffectAllele": "G",
+        "effectOr": 1.31,
+        "ci95": "1.20–1.44",
+        "pValue": "3.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 24292274"
+      }
+    }
+  },
+  "rs6903608": {
+    "chromosome": "6",
+    "cytoband": "6p21.32",
+    "centromerePos": 0.354,
+    "armPosition": 0.19,
+    "mafLabel": "34.3%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "C",
+        "effectOr": 1.7,
+        "ci95": "1.58–1.82",
+        "pValue": "3.00 × 10⁻⁵⁰",
+        "ancestry": "European",
+        "citation": "PMID: 21037568"
+      }
+    }
+  },
+  "rs6928977": {
+    "chromosome": "6",
+    "cytoband": "6q23.3",
+    "centromerePos": 0.354,
+    "armPosition": 0.792,
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "T",
+        "effectOr": 1.23,
+        "ci95": "1.16–1.31",
+        "pValue": "5.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 29196614"
+      }
+    }
+  },
+  "rs6983267": {
+    "chromosome": "8",
+    "cytoband": "8q24.21",
+    "centromerePos": 0.311,
+    "armPosition": 0.878,
+    "perCancer": {
+      "colorectal_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "T",
+        "effectOr": 1.17,
+        "ci95": "1.14–1.20",
+        "pValue": "1.00 × 10⁻³¹",
+        "ancestry": "East Asian (Meta-analysis)",
+        "citation": "PMID: 30529582"
+      }
+    }
+  },
+  "rs6996585": {
+    "chromosome": "8",
+    "cytoband": "8p12",
+    "centromerePos": 0.311,
+    "armPosition": 0.224,
+    "mafLabel": "35.1%",
+    "perCancer": {
+      "thyroid_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.43,
+        "ci95": "—",
+        "pValue": "9.00 × 10⁻¹²",
+        "ancestry": "East Asian (Meta-analysis)",
+        "citation": "PMID: 28703219"
+      }
+    }
+  },
+  "rs699664": {
+    "chromosome": "2",
+    "cytoband": "2p11.2",
+    "centromerePos": 0.388,
+    "armPosition": 0.353
+  },
+  "rs700635": {
+    "chromosome": "2",
+    "cytoband": "2q33.1",
+    "centromerePos": 0.388,
+    "armPosition": 0.831,
+    "mafLabel": "25.5%"
+  },
+  "rs7006527": {
+    "chromosome": "8",
+    "cytoband": "8q22.2",
+    "centromerePos": 0.311,
+    "armPosition": 0.689,
+    "mafLabel": "18.8%",
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 1.32,
+        "ci95": "—",
+        "pValue": "2.00 × 10⁻¹²",
+        "ancestry": "European",
+        "citation": "PMID: 25855136"
+      }
+    }
+  },
+  "rs7010162": {
+    "chromosome": "8",
+    "cytoband": "8q13.3",
+    "centromerePos": 0.311,
+    "armPosition": 0.483,
+    "mafLabel": "33.3%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "C",
+        "nonEffectAllele": "A",
+        "effectOr": 1.15,
+        "ci95": "1.10–1.20",
+        "pValue": "5.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs7023329": {
+    "chromosome": "9",
+    "cytoband": "9p21.3",
+    "centromerePos": 0.317,
+    "armPosition": 0.158,
+    "mafLabel": "45.1%",
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.18,
+        "ci95": "1.10–1.25",
+        "pValue": "4.00 × 10⁻⁷",
+        "ancestry": "European",
+        "citation": "PMID: 19578364"
+      }
+    }
+  },
+  "rs704017": {
+    "chromosome": "10",
+    "cytoband": "10q22.3",
+    "centromerePos": 0.297,
+    "armPosition": 0.591,
+    "mafLabel": "45.3%",
+    "perCancer": {
+      "colorectal_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.12,
+        "ci95": "1.08–1.16",
+        "pValue": "1.00 × 10⁻⁹",
+        "ancestry": "East Asian (Japanese)",
+        "citation": "PMID: 32514122"
+      }
+    }
+  },
+  "rs710521": {
+    "chromosome": "3",
+    "cytoband": "3q28",
+    "centromerePos": 0.458,
+    "armPosition": 0.958,
+    "mafLabel": "20.4%",
+    "perCancer": {
+      "bladder_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.13,
+        "ci95": "1.11–1.15",
+        "pValue": "1.00 × 10⁻³³",
+        "ancestry": "Multi-ethnic (East Asian & European)",
+        "citation": "PMID: 42706231"
+      }
+    }
+  },
+  "rs7105934": {
+    "chromosome": "11",
+    "cytoband": "11q13.3",
+    "centromerePos": 0.395,
+    "armPosition": 0.514
+  },
+  "rs7107174": {
+    "chromosome": "11",
+    "cytoband": "11q14.1",
+    "centromerePos": 0.395,
+    "armPosition": 0.58,
+    "mafLabel": "23.2%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.26,
+        "ci95": "1.16–1.37",
+        "pValue": "1.00 × 10⁻¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 26503584"
+      }
+    }
+  },
+  "rs7107785": {
+    "chromosome": "11",
+    "cytoband": "11q21",
+    "centromerePos": 0.395,
+    "armPosition": 0.711,
+    "mafLabel": "34.6%",
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "A",
+        "effectOr": 1.16,
+        "ci95": "1.11–1.21",
+        "pValue": "4.00 × 10⁻¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 28346443"
+      }
+    }
+  },
+  "rs7111520": {
+    "chromosome": "11",
+    "cytoband": "11q23.1",
+    "centromerePos": 0.395,
+    "armPosition": 0.824,
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.19,
+        "ci95": "1.13–1.25",
+        "pValue": "1.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 30194254"
+      }
+    }
+  },
+  "rs71597109": {
+    "chromosome": "4",
+    "cytoband": "4q24",
+    "centromerePos": 0.263,
+    "armPosition": 0.535,
+    "mafLabel": "22.0%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "C",
+        "nonEffectAllele": "G",
+        "effectOr": 1.17,
+        "ci95": "1.11–1.22",
+        "pValue": "1.00 × 10⁻¹⁰",
+        "ancestry": "Multi-ethnic (Meta-analysis)",
+        "citation": "PMID: 28165464"
+      }
+    }
+  },
+  "rs7169431": {
+    "chromosome": "15",
+    "cytoband": "15q21.3",
+    "centromerePos": 0.186,
+    "armPosition": 0.55,
+    "mafLabel": "13.2%"
+  },
+  "rs7193144": {
+    "chromosome": "16",
+    "cytoband": "16q12.2",
+    "centromerePos": 0.408,
+    "armPosition": 0.595,
+    "mafLabel": "31.9%"
+  },
+  "rs7193541": {
+    "chromosome": "16",
+    "cytoband": "16q23.1",
+    "centromerePos": 0.408,
+    "armPosition": 0.826,
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.13,
+        "ci95": "—",
+        "pValue": "5.00 × 10⁻¹²",
+        "ancestry": "European",
+        "citation": "PMID: 27363682"
+      }
+    }
+  },
+  "rs7206735": {
+    "chromosome": "16",
+    "cytoband": "16q12.1",
+    "centromerePos": 0.408,
+    "armPosition": 0.555,
+    "mafLabel": "40.5%"
+  },
+  "rs7221274": {
+    "chromosome": "17",
+    "cytoband": "17q22",
+    "centromerePos": 0.301,
+    "armPosition": 0.708,
+    "mafLabel": "36.6%"
+  },
+  "rs7231647": {
+    "chromosome": "18",
+    "cytoband": "18q21.32",
+    "centromerePos": 0.23,
+    "armPosition": 0.746,
+    "mafLabel": "44.8%"
+  },
+  "rs723527": {
+    "chromosome": "7",
+    "cytoband": "7p11.2",
+    "centromerePos": 0.377,
+    "armPosition": 0.346,
+    "mafLabel": "31.3%",
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 1.25,
+        "ci95": "1.20–1.31",
+        "pValue": "5.00 × 10⁻²³",
+        "ancestry": "European",
+        "citation": "PMID: 28346443"
+      }
+    }
+  },
+  "rs7254272": {
+    "chromosome": "19",
+    "cytoband": "19p13.3",
+    "centromerePos": 0.446,
+    "armPosition": 0.069,
+    "mafLabel": "26.1%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.17,
+        "ci95": "1.10–1.23",
+        "pValue": "5.00 × 10⁻⁸",
+        "ancestry": "Multi-ethnic (Meta-analysis)",
+        "citation": "PMID: 28165464"
+      }
+    }
+  },
+  "rs7297051": {
+    "chromosome": "12",
+    "cytoband": "12p11.22",
+    "centromerePos": 0.266,
+    "armPosition": 0.21,
+    "mafLabel": "20.8%",
+    "perCancer": {
+      "breast_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 0.88,
+        "ci95": "—",
+        "pValue": "9.00 × 10⁻⁷",
+        "ancestry": "East Asian (Meta-analysis)",
+        "citation": "PMID: 37340002"
+      }
+    }
+  },
+  "rs73019876": {
+    "chromosome": "19",
+    "cytoband": "19p12",
+    "centromerePos": 0.446,
+    "armPosition": 0.377,
+    "mafLabel": "46.5%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "G",
+        "effectOr": 1.18,
+        "ci95": "1.11–1.25",
+        "pValue": "2.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 28604732"
+      }
+    }
+  },
+  "rs7315956": {
+    "chromosome": "12",
+    "cytoband": "12q15",
+    "centromerePos": 0.266,
+    "armPosition": 0.527,
+    "mafLabel": "42.3%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.13,
+        "ci95": "1.08–1.18",
+        "pValue": "9.00 × 10⁻¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs73183643": {
+    "chromosome": "7",
+    "cytoband": "7q22.1",
+    "centromerePos": 0.377,
+    "armPosition": 0.639,
+    "mafLabel": "11.2%",
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.11,
+        "ci95": "1.09–1.14",
+        "pValue": "1.00 × 10⁻²⁴",
+        "ancestry": "European",
+        "citation": "PMID: 31174203"
+      }
+    }
+  },
+  "rs7335046": {
+    "chromosome": "13",
+    "cytoband": "13q32.3",
+    "centromerePos": 0.155,
+    "armPosition": 0.869,
+    "mafLabel": "27.1%",
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "C",
+        "effectOr": 1.26,
+        "ci95": "1.18–1.34",
+        "pValue": "3.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 21700618"
+      }
+    }
+  },
+  "rs73635312": {
+    "chromosome": "10",
+    "cytoband": "10p14",
+    "centromerePos": 0.297,
+    "armPosition": 0.066,
+    "mafLabel": "30.0%",
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.35,
+        "ci95": "1.25–1.45",
+        "pValue": "2.00 × 10⁻¹⁶",
+        "ancestry": "European",
+        "citation": "PMID: 25855136"
+      }
+    }
+  },
+  "rs73718779": {
+    "chromosome": "6",
+    "cytoband": "6p25.2",
+    "centromerePos": 0.354,
+    "armPosition": 0.02,
+    "mafLabel": "14.1%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.26,
+        "ci95": "1.16–1.36",
+        "pValue": "2.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 26956414"
+      }
+    }
+  },
+  "rs739525": {
+    "chromosome": "22",
+    "cytoband": "22q11.21",
+    "centromerePos": 0.306,
+    "armPosition": 0.413,
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.14,
+        "ci95": "1.09–1.19",
+        "pValue": "2.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs7404843": {
+    "chromosome": "16",
+    "cytoband": "16p13.11",
+    "centromerePos": 0.408,
+    "armPosition": 0.171,
+    "mafLabel": "18.3%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "T",
+        "effectOr": 1.28,
+        "ci95": "1.21–1.35",
+        "pValue": "8.00 × 10⁻¹³",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs7412746": {
+    "chromosome": "1",
+    "cytoband": "1q21.3",
+    "centromerePos": 0.496,
+    "armPosition": 0.606,
+    "mafLabel": "31.6%",
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.15,
+        "ci95": "—",
+        "pValue": "9.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 28212542"
+      }
+    }
+  },
+  "rs7501939": {
+    "chromosome": "17",
+    "cytoband": "17q12",
+    "centromerePos": 0.301,
+    "armPosition": 0.453,
+    "mafLabel": "36.6%"
+  },
+  "rs75061358": {
+    "chromosome": "7",
+    "cytoband": "7p11.2",
+    "centromerePos": 0.377,
+    "armPosition": 0.344,
+    "mafLabel": "3.0%",
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "T",
+        "effectOr": 1.63,
+        "ci95": "1.50–1.76",
+        "pValue": "5.00 × 10⁻³⁴",
+        "ancestry": "European",
+        "citation": "PMID: 28346443"
+      }
+    }
+  },
+  "rs753955": {
+    "chromosome": "13",
+    "cytoband": "13q12.12",
+    "centromerePos": 0.155,
+    "armPosition": 0.207,
+    "mafLabel": "44.6%",
+    "perCancer": {
+      "lung_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.18,
+        "ci95": "1.13–1.24",
+        "pValue": "2.00 × 10⁻¹²",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 21725308"
+      }
+    }
+  },
+  "rs75456009": {
+    "chromosome": "6",
+    "cytoband": "6p21.33",
+    "centromerePos": 0.354,
+    "armPosition": 0.184,
+    "mafLabel": "27.3%"
+  },
+  "rs755383": {
+    "chromosome": "9",
+    "cytoband": "9p24.3",
+    "centromerePos": 0.317,
+    "armPosition": 0.02,
+    "mafLabel": "45.9%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.49,
+        "ci95": "1.41–1.58",
+        "pValue": "7.00 × 10⁻⁴¹",
+        "ancestry": "European",
+        "citation": "PMID: 28604732"
+      }
+    }
+  },
+  "rs7572263": {
+    "chromosome": "2",
+    "cytoband": "2q33.3",
+    "centromerePos": 0.388,
+    "armPosition": 0.86,
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.2,
+        "ci95": "1.13–1.26",
+        "pValue": "2.00 × 10⁻¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 28346443"
+      }
+    }
+  },
+  "rs757978": {
+    "chromosome": "2",
+    "cytoband": "2q37.3",
+    "centromerePos": 0.388,
+    "armPosition": 0.98,
+    "perCancer": {
+      "cll": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.46,
+        "ci95": "1.25–1.72",
+        "pValue": "3.00 × 10⁻⁶",
+        "ancestry": "European",
+        "citation": "PMID: 22700719"
+      }
+    }
+  },
+  "rs7581030": {
+    "chromosome": "2",
+    "cytoband": "2p13.2",
+    "centromerePos": 0.388,
+    "armPosition": 0.295,
+    "mafLabel": "34.3%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.17,
+        "ci95": "1.12–1.23",
+        "pValue": "2.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs7697216": {
+    "chromosome": "4",
+    "cytoband": "4q34.1",
+    "centromerePos": 0.263,
+    "armPosition": 0.92,
+    "mafLabel": "26.1%"
+  },
+  "rs7745098": {
+    "chromosome": "6",
+    "cytoband": "6q23.3",
+    "centromerePos": 0.354,
+    "armPosition": 0.791,
+    "mafLabel": "34.0%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "C",
+        "effectOr": 1.21,
+        "ci95": "1.14–1.29",
+        "pValue": "3.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 24149102"
+      }
+    }
+  },
+  "rs7758080": {
+    "chromosome": "6",
+    "cytoband": "6q25.1",
+    "centromerePos": 0.354,
+    "armPosition": 0.874,
+    "mafLabel": "34.2%"
+  },
+  "rs7776701": {
+    "chromosome": "7",
+    "cytoband": "7p12.3",
+    "centromerePos": 0.377,
+    "armPosition": 0.297,
+    "mafLabel": "37.7%",
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.06,
+        "ci95": "—",
+        "pValue": "4.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 27539887"
+      }
+    }
+  },
+  "rs7781265": {
+    "chromosome": "7",
+    "cytoband": "7q36.1",
+    "centromerePos": 0.377,
+    "armPosition": 0.949,
+    "mafLabel": "13.5%",
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.22,
+        "ci95": "—",
+        "pValue": "3.00 × 10⁻¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 33875642"
+      }
+    }
+  },
+  "rs78378222": {
+    "chromosome": "17",
+    "cytoband": "17p13.1",
+    "centromerePos": 0.301,
+    "armPosition": 0.092,
+    "perCancer": {
+      "glioma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "T",
+        "effectOr": 2.53,
+        "ci95": "2.19–2.91",
+        "pValue": "9.00 × 10⁻³⁸",
+        "ancestry": "European",
+        "citation": "PMID: 28346443"
+      },
+      "melanoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "G",
+        "effectOr": 1.45,
+        "ci95": "1.25–1.67",
+        "pValue": "7.00 × 10⁻⁷",
+        "ancestry": "European",
+        "citation": "PMID: 29739929"
+      },
+      "uterine_fibroids": {
+        "effectAllele": "T",
+        "nonEffectAllele": "G",
+        "effectOr": 0.55,
+        "ci95": "0.52–0.57",
+        "pValue": "2.00 × 10⁻¹²¹",
+        "ancestry": "European",
+        "citation": "PMID: 40069456"
+      }
+    }
+  },
+  "rs7907606": {
+    "chromosome": "10",
+    "cytoband": "10q24.33",
+    "centromerePos": 0.297,
+    "armPosition": 0.777,
+    "mafLabel": "27.4%",
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "T",
+        "effectOr": 1.1,
+        "ci95": "—",
+        "pValue": "5.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 27539887"
+      }
+    }
+  },
+  "rs7944004": {
+    "chromosome": "11",
+    "cytoband": "11p15.5",
+    "centromerePos": 0.395,
+    "armPosition": 0.02,
+    "mafLabel": "40.8%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.2,
+        "ci95": "1.13–1.27",
+        "pValue": "2.00 × 10⁻¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 23770605"
+      }
+    }
+  },
+  "rs79480871": {
+    "chromosome": "2",
+    "cytoband": "2p23.3",
+    "centromerePos": 0.388,
+    "armPosition": 0.101,
+    "mafLabel": "11.9%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.34,
+        "ci95": "1.21–1.49",
+        "pValue": "4.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 25261932"
+      }
+    }
+  },
+  "rs7975232": {
+    "chromosome": "12",
+    "cytoband": "12q13.11",
+    "centromerePos": 0.266,
+    "armPosition": 0.359
+  },
+  "rs798766": {
+    "chromosome": "4",
+    "cytoband": "4p16.3",
+    "centromerePos": 0.263,
+    "armPosition": 0.02,
+    "mafLabel": "23.8%",
+    "perCancer": {
+      "bladder_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "C",
+        "effectOr": 1.22,
+        "ci95": "1.18–1.27",
+        "pValue": "7.00 × 10⁻²⁵",
+        "ancestry": "European",
+        "citation": "PMID: 24163127"
+      }
+    }
+  },
+  "rs79966207": {
+    "chromosome": "22",
+    "cytoband": "22q13.33",
+    "centromerePos": 0.306,
+    "armPosition": 0.98,
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.08,
+        "ci95": "—",
+        "pValue": "9.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 32341527"
+      }
+    }
+  },
+  "rs8022952": {
+    "chromosome": "14",
+    "cytoband": "14q22.1",
+    "centromerePos": 0.16,
+    "armPosition": 0.476,
+    "mafLabel": "38.1%"
+  },
+  "rs8046148": {
+    "chromosome": "16",
+    "cytoband": "16q12.1",
+    "centromerePos": 0.408,
+    "armPosition": 0.555,
+    "mafLabel": "24.1%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.24,
+        "ci95": "1.15–1.33",
+        "pValue": "3.00 × 10⁻⁹",
+        "ancestry": "European",
+        "citation": "PMID: 28604732"
+      }
+    }
+  },
+  "rs8067378": {
+    "chromosome": "17",
+    "cytoband": "17q21.1",
+    "centromerePos": 0.301,
+    "armPosition": 0.479,
+    "perCancer": {
+      "cervical_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.19,
+        "ci95": "1.13–1.26",
+        "pValue": "9.00 × 10⁻¹⁰",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 23817570"
+      }
+    }
+  },
+  "rs8102137": {
+    "chromosome": "19",
+    "cytoband": "19q12",
+    "centromerePos": 0.446,
+    "armPosition": 0.508,
+    "mafLabel": "15.7%",
+    "perCancer": {
+      "bladder_cancer": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.12,
+        "ci95": "1.10–1.14",
+        "pValue": "3.00 × 10⁻³¹",
+        "ancestry": "Multi-ethnic (East Asian & European)",
+        "citation": "PMID: 42706231"
+      }
+    }
+  },
+  "rs8105767": {
+    "chromosome": "19",
+    "cytoband": "19p12",
+    "centromerePos": 0.446,
+    "armPosition": 0.376,
+    "mafLabel": "38.5%",
+    "perCancer": {
+      "uterine_fibroids": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 0.95,
+        "ci95": "0.94–0.97",
+        "pValue": "1.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 36726022"
+      }
+    }
+  },
+  "rs872071": {
+    "chromosome": "6",
+    "cytoband": "6p25.3",
+    "centromerePos": 0.354,
+    "armPosition": 0.02,
+    "mafLabel": "31.0%"
+  },
+  "rs877529": {
+    "chromosome": "22",
+    "cytoband": "22q13.1",
+    "centromerePos": 0.306,
+    "armPosition": 0.77,
+    "mafLabel": "36.5%",
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.23,
+        "ci95": "1.17–1.29",
+        "pValue": "8.00 × 10⁻¹⁶",
+        "ancestry": "European",
+        "citation": "PMID: 23955597"
+      }
+    }
+  },
+  "rs898518": {
+    "chromosome": "4",
+    "cytoband": "4q25",
+    "centromerePos": 0.263,
+    "armPosition": 0.568,
+    "mafLabel": "48.3%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "A",
+        "nonEffectAllele": "C",
+        "effectOr": 1.2,
+        "ci95": "1.14–1.27",
+        "pValue": "4.00 × 10⁻¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 23770605"
+      }
+    }
+  },
+  "rs910873": {
+    "chromosome": "20",
+    "cytoband": "20q11.22",
+    "centromerePos": 0.435,
+    "armPosition": 0.537,
+    "mafLabel": "1.4%",
+    "perCancer": {
+      "melanoma": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.75,
+        "ci95": "—",
+        "pValue": "1.00 × 10⁻¹⁵",
+        "ancestry": "European",
+        "citation": "PMID: 28212542"
+      }
+    }
+  },
+  "rs926070": {
+    "chromosome": "6",
+    "cytoband": "6p21.32",
+    "centromerePos": 0.354,
+    "armPosition": 0.189,
+    "mafLabel": "27.2%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.27,
+        "ci95": "—",
+        "pValue": "4.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 24292274"
+      }
+    }
+  },
+  "rs9267650": {
+    "chromosome": "6",
+    "cytoband": "6p21.33",
+    "centromerePos": 0.354,
+    "armPosition": 0.187,
+    "mafLabel": "7.3%",
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "T",
+        "nonEffectAllele": "A",
+        "effectOr": 1.17,
+        "ci95": "—",
+        "pValue": "1.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 27539887"
+      }
+    }
+  },
+  "rs9272105": {
+    "chromosome": "6",
+    "cytoband": "6p21.32",
+    "centromerePos": 0.354,
+    "armPosition": 0.191,
+    "perCancer": {
+      "liver_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.28,
+        "ci95": "1.22–1.35",
+        "pValue": "5.00 × 10⁻²²",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 22807686"
+      }
+    }
+  },
+  "rs9273012": {
+    "chromosome": "6",
+    "cytoband": "6p21.32",
+    "centromerePos": 0.354,
+    "armPosition": 0.191,
+    "mafLabel": "27.0%"
+  },
+  "rs9275572": {
+    "chromosome": "6",
+    "cytoband": "6p21.32",
+    "centromerePos": 0.354,
+    "armPosition": 0.192,
+    "mafLabel": "33.6%",
+    "perCancer": {
+      "liver_cancer": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.3,
+        "ci95": "1.19–1.42",
+        "pValue": "6.00 × 10⁻⁹",
+        "ancestry": "East Asian (Japanese)",
+        "citation": "PMID: 21499248"
+      }
+    }
+  },
+  "rs9275642": {
+    "chromosome": "6",
+    "cytoband": "6p21.32",
+    "centromerePos": 0.354,
+    "armPosition": 0.192,
+    "mafLabel": "31.7%",
+    "perCancer": {
+      "basal_cell_carcinoma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "G",
+        "effectOr": 1.12,
+        "ci95": "—",
+        "pValue": "2.00 × 10⁻¹²",
+        "ancestry": "European",
+        "citation": "PMID: 27539887"
+      }
+    }
+  },
+  "rs9277952": {
+    "chromosome": "6",
+    "cytoband": "6p21.32",
+    "centromerePos": 0.354,
+    "armPosition": 0.195,
+    "mafLabel": "15.9%"
+  },
+  "rs9308731": {
+    "chromosome": "2",
+    "cytoband": "2q13",
+    "centromerePos": 0.388,
+    "armPosition": 0.459,
+    "mafLabel": "45.0%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.19,
+        "ci95": "1.13–1.26",
+        "pValue": "1.00 × 10⁻¹¹",
+        "ancestry": "European",
+        "citation": "PMID: 26956414"
+      }
+    }
+  },
+  "rs9372120": {
+    "chromosome": "6",
+    "cytoband": "6q21",
+    "centromerePos": 0.354,
+    "armPosition": 0.622,
+    "mafLabel": "11.2%",
+    "perCancer": {
+      "multiple_myeloma": {
+        "effectAllele": "G",
+        "nonEffectAllele": "T",
+        "effectOr": 1.18,
+        "ci95": "—",
+        "pValue": "9.00 × 10⁻¹⁵",
+        "ancestry": "European",
+        "citation": "PMID: 27363682"
+      }
+    }
+  },
+  "rs9378805": {
+    "chromosome": "6",
+    "cytoband": "6p25.3",
+    "centromerePos": 0.354,
+    "armPosition": 0.02,
+    "mafLabel": "31.4%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "C",
+        "nonEffectAllele": "A",
+        "effectOr": 1.38,
+        "ci95": "1.20–1.58",
+        "pValue": "2.00 × 10⁻⁶",
+        "ancestry": "European",
+        "citation": "PMID: 21131588"
+      }
+    }
+  },
+  "rs9482849": {
+    "chromosome": "6",
+    "cytoband": "6q22.33",
+    "centromerePos": 0.354,
+    "armPosition": 0.749,
+    "mafLabel": "11.0%",
+    "perCancer": {
+      "lymphoma": {
+        "effectAllele": "C",
+        "nonEffectAllele": "T",
+        "effectOr": 1.2,
+        "ci95": "1.13–1.28",
+        "pValue": "2.00 × 10⁻⁸",
+        "ancestry": "European",
+        "citation": "PMID: 29196614"
+      }
+    }
+  },
+  "rs9510787": {
+    "chromosome": "13",
+    "cytoband": "13q12.12",
+    "centromerePos": 0.155,
+    "armPosition": 0.207,
+    "mafLabel": "18.2%",
+    "perCancer": {
+      "nasopharyngeal_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.2,
+        "ci95": "1.10–1.30",
+        "pValue": "2.00 × 10⁻⁹",
+        "ancestry": "East Asian (Chinese)",
+        "citation": "PMID: 20512145"
+      }
+    }
+  },
+  "rs9642880": {
+    "chromosome": "8",
+    "cytoband": "8q24.21",
+    "centromerePos": 0.311,
+    "armPosition": 0.88,
+    "mafLabel": "46.0%",
+    "perCancer": {
+      "bladder_cancer": {
+        "effectAllele": "T",
+        "nonEffectAllele": "G",
+        "effectOr": 1.24,
+        "ci95": "1.20–1.28",
+        "pValue": "4.00 × 10⁻³⁸",
+        "ancestry": "European",
+        "citation": "PMID: 24163127"
+      }
+    }
+  },
+  "rs9848754": {
+    "chromosome": "3",
+    "cytoband": "3p22.1",
+    "centromerePos": 0.458,
+    "armPosition": 0.21,
+    "mafLabel": "16.9%"
+  },
+  "rs9880772": {
+    "chromosome": "3",
+    "cytoband": "3p24.1",
+    "centromerePos": 0.458,
+    "armPosition": 0.14,
+    "mafLabel": "29.8%",
+    "perCancer": {
+      "cll": {
+        "effectAllele": "A",
+        "nonEffectAllele": "G",
+        "effectOr": 1.16,
+        "ci95": "1.11–1.22",
+        "pValue": "2.00 × 10⁻⁹",
+        "ancestry": "Multi-ethnic (Meta-analysis)",
+        "citation": "PMID: 28165464"
+      }
+    }
+  },
+  "rs9905704": {
+    "chromosome": "17",
+    "cytoband": "17q22",
+    "centromerePos": 0.301,
+    "armPosition": 0.703,
+    "mafLabel": "13.3%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.27,
+        "ci95": "1.22–1.32",
+        "pValue": "3.00 × 10⁻²⁰",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  },
+  "rs9966612": {
+    "chromosome": "18",
+    "cytoband": "18p11.32",
+    "centromerePos": 0.23,
+    "armPosition": 0.02,
+    "mafLabel": "31.5%",
+    "perCancer": {
+      "testicular_cancer": {
+        "effectAllele": "G",
+        "nonEffectAllele": "A",
+        "effectOr": 1.17,
+        "ci95": "1.12–1.23",
+        "pValue": "4.00 × 10⁻¹⁰",
+        "ancestry": "European",
+        "citation": "PMID: 28604728"
+      }
+    }
+  }
+}

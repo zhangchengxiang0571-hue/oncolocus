@@ -393,7 +393,7 @@ export function A4ProofingStudio({
         {/* Editorial Swiss Masthead — aligned with CatalogView & ReportDocument */}
         <header className="flex flex-col justify-between gap-4 border-b border-black/[0.08] pb-6 sm:flex-row sm:items-end">
           <div>
-            <h1 className="font-serif-display text-[30px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#0F1115] sm:text-[36px]">
+            <h1 className="font-serif-display text-[30px] font-bold leading-[1.12] tracking-[-0.03em] text-[#0F1115] sm:text-[38px]">
               {ui.batchTitle}
             </h1>
             <p className="mt-2 text-[14.5px] leading-[1.65] text-[#6B7280]">

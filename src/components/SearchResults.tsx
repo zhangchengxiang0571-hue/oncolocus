@@ -126,9 +126,9 @@ function LociTable({
         </span>
       </div>
       <div className="overflow-x-auto border-y border-black/[0.08]">
-        <table className="w-full border-collapse text-left text-[13.5px]">
+        <table className="w-full border-collapse text-left text-[14px]">
           <thead>
-            <tr className="border-b border-black/[0.08] text-[12px] font-medium tracking-[0.02em] text-[#6B7280]">
+            <tr className="border-b border-black/[0.08] text-[12.5px] font-medium tracking-[0.01em] text-[#52525B]">
               <th className="py-2.5 pl-2 pr-3">{ui.reportColRsid}</th>
               <th className="px-3 py-2.5">{ui.reportColGene}</th>
               {showCancerCol && <th className="px-3 py-2.5">{ui.reportColCancer}</th>}
@@ -155,29 +155,29 @@ function LociTable({
                   aria-label={`${rsid} ${assoc.gene} ${assoc.cancerName}`}
                   className="cursor-pointer transition-colors hover:bg-[#F7F7F8]"
                 >
-                  <td className="py-3 pl-2 pr-3">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[13px] font-semibold text-[#0F1115]">
+                  <td className="py-3.5 pl-2 pr-3">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[14px] font-semibold text-[#0F1115]">
                       {rsid}
                       {totalCancers > 1 && (
-                        <span className="font-mono text-[12px] font-normal text-[#9CA3AF]">
+                        <span className="font-mono text-[12.5px] font-normal text-[#71717A]">
                           ×{totalCancers}
                         </span>
                       )}
                     </span>
                   </td>
-                  <td className="px-3 py-3 font-mono text-[13px] font-medium text-[#0F1115]">
+                  <td className="px-3 py-3.5 font-mono text-[13.5px] font-medium text-[#0F1115]">
                     {assoc.gene}
                   </td>
                   {showCancerCol && (
-                    <td className="px-3 py-3 text-[#6B7280]">{assoc.cancerName}</td>
+                    <td className="px-3 py-3.5 text-[14px] text-[#52525B]">{assoc.cancerName}</td>
                   )}
-                  <td className="px-3 py-3 font-mono text-xs text-[#0F1115] tabular-nums">
+                  <td className="px-3 py-3.5 font-mono text-[13px] text-[#0F1115] tabular-nums">
                     {assoc.referenceGenotype}
                   </td>
-                  <td className="px-3 py-3 text-xs text-[#6B7280]">
+                  <td className="px-3 py-3.5 text-[13px] text-[#52525B]">
                     {formatSexLabel(assoc.applicableSex, ui)}
                   </td>
-                  <td className="px-3 py-3 text-xs text-[#9CA3AF]">
+                  <td className="px-3 py-3.5 text-[13px] text-[#71717A]">
                     {formatSourceLocation(assoc.sourceLocation, ui)}
                   </td>
                   <td className="py-3 pl-3 pr-2 text-right">

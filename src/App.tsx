@@ -92,6 +92,12 @@ function AppShell() {
     return executeSearch(kb, submittedQuery, ui, lang);
   }, [kb, submittedQuery, ui, lang]);
 
+  useEffect(() => {
+    if (searchResult?.kind === 'cancer') {
+      setSelectedCancerId(searchResult.cancer.id);
+    }
+  }, [searchResult]);
+
   const reportRsidsSet = useMemo(
     () => new Set(manualReportRsids.map((r) => r.toLowerCase())),
     [manualReportRsids]
@@ -189,6 +195,28 @@ function AppShell() {
         setSheets(buildSheetsFromRsids(next, sheetName));
         setSelectedSheets([sheetName]);
       }
+    }
+  };
+
+  const handleBatchAddReportRsids = (rsids: string[]) => {
+    if (rsids.length === 0) return;
+    const existingSet = new Set(manualReportRsids.map((r) => r.toLowerCase()));
+    const toAdd = rsids
+      .map((r) => r.trim().toLowerCase())
+      .filter((r) => r && !existingSet.has(r));
+    if (toAdd.length === 0) return;
+
+    const next = [...manualReportRsids, ...toAdd];
+    setManualReportRsids(next);
+    setDockPulseKey((k) => k + 1);
+    showToast(ui.consoleStatusDone(toAdd.length));
+
+    if (!hasExternalWorkbook) {
+      const sheetName = ui.multiRsidSheetName;
+      setBatchError(null);
+      setFileName(ui.multiRsidFileName(next.length));
+      setSheets(buildSheetsFromRsids(next, sheetName));
+      setSelectedSheets([sheetName]);
     }
   };
 
@@ -340,6 +368,7 @@ function AppShell() {
                 onUploadExcel={handleUploadExcel}
                 onOpenCommandPalette={() => setPaletteOpen(true)}
                 onToggleReportRsid={handleToggleReportRsid}
+                onBatchAddReportRsids={handleBatchAddReportRsids}
                 onOpenProofingStudio={() => {
                   setMode('batch');
                   window.scrollTo({ top: 0 });

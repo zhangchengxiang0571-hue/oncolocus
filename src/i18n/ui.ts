@@ -428,6 +428,23 @@ export interface UIStrings {
   consoleStatusCopied: string;
   consoleStatusLines: string;
   consoleStatusQuery: string;
+  /** v1.0.6 Researcher Workbench controls */
+  consoleTabEditor: string;
+  consoleTabFile: string;
+  consoleFilterTitle: string;
+  consoleFilterSigAll: string;
+  consoleFilterSigGw: string;
+  consoleFilterDirAll: string;
+  consoleFilterDirRisk: string;
+  consoleFilterDirProt: string;
+  consoleQuickFilterPlaceholder: string;
+  consoleBatchAddVisible: (count: number) => string;
+  consoleToggleManhattan: string;
+  consoleColRsidGene: string;
+  consoleColTraitAllele: string;
+  consoleDetailPosition: string;
+  consoleFilteredEmpty: string;
+  consoleResetFilters: string;
 }
 
 export type BaseLanguage = 'zh' | 'en';
@@ -854,6 +871,22 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     consoleStatusCopied: '已复制',
     consoleStatusLines: '行',
     consoleStatusQuery: '检索',
+    consoleTabEditor: '粘贴 / 检索',
+    consoleTabFile: '导入文件',
+    consoleFilterTitle: '信号筛选',
+    consoleFilterSigAll: '全部 P 值',
+    consoleFilterSigGw: 'P < 5×10⁻⁸',
+    consoleFilterDirAll: '全部效应',
+    consoleFilterDirRisk: '风险 OR>1',
+    consoleFilterDirProt: '保护 OR<1',
+    consoleQuickFilterPlaceholder: '筛选 rsID / 基因…',
+    consoleBatchAddVisible: (count) => `全部加入报告 (${count})`,
+    consoleToggleManhattan: '基因组分布图',
+    consoleColRsidGene: 'rsID · 基因 / 区带',
+    consoleColTraitAllele: '癌种表型 · 等位基因',
+    consoleDetailPosition: '染色体定位 (GRCh38)',
+    consoleFilteredEmpty: '当前筛选条件下无匹配位点',
+    consoleResetFilters: '重置筛选',
   },
   en: {
     brandName: APP_BRAND.en,
@@ -1276,6 +1309,22 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     consoleStatusCopied: 'Copied',
     consoleStatusLines: 'Ln',
     consoleStatusQuery: 'Query',
+    consoleTabEditor: 'Paste / Query',
+    consoleTabFile: 'Import file',
+    consoleFilterTitle: 'Signal filters',
+    consoleFilterSigAll: 'All P-values',
+    consoleFilterSigGw: 'P < 5×10⁻⁸',
+    consoleFilterDirAll: 'All effects',
+    consoleFilterDirRisk: 'Risk OR>1',
+    consoleFilterDirProt: 'Prot. OR<1',
+    consoleQuickFilterPlaceholder: 'Filter rsID / gene…',
+    consoleBatchAddVisible: (count) => `Add all to report (${count})`,
+    consoleToggleManhattan: 'Genome strip',
+    consoleColRsidGene: 'rsID · Gene / Band',
+    consoleColTraitAllele: 'Trait · Alleles',
+    consoleDetailPosition: 'Position (GRCh38)',
+    consoleFilteredEmpty: 'No loci match the current filters',
+    consoleResetFilters: 'Reset filters',
   },
 };
 
