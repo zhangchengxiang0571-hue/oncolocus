@@ -1,0 +1,19 @@
+{
+  "productName": "OncoLocus 大众版",
+  "identifier": "com.oncolocus.public",
+  "build": {
+    "beforeBuildCommand": "npm run build:public",
+    "frontendDist": "../dist-public"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "OncoLocus 大众版",
+        "width": 1320,
+        "height": 860,
+        "minWidth": 1024,
+        "minHeight": 700
+      }
+    ]
+  }
+}

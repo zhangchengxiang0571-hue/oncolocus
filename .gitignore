@@ -31,3 +31,4 @@ siri-ai-*.conf
 .env
 .env.local
 .env.*.local
+src-tauri/target/

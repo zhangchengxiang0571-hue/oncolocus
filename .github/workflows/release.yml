@@ -1,101 +1,81 @@
-name: Build & Release Cross-Platform
+name: Release Multi-Platform Apps
 
 on:
   push:
     tags:
       - 'v*'
-  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build:
+  publish-tauri:
     strategy:
       fail-fast: false
       matrix:
         include:
-          - os: macos-latest
-            platform: mac
-            cmd: npm run dist:mac:universal
-            artifact: mac-universal
-          - os: windows-latest
-            platform: win
-            cmd: npm run dist:win
-            artifact: windows-x64
-          - os: ubuntu-latest
-            platform: linux
-            cmd: npm run dist:linux
-            artifact: linux-x64
+          - platform: 'macos-latest'
+            target: 'aarch64-apple-darwin'
+            label: 'macOS-AppleSilicon'
+          - platform: 'macos-latest'
+            target: 'x86_64-apple-darwin'
+            label: 'macOS-Intel'
+          - platform: 'windows-latest'
+            target: 'x86_64-pc-windows-msvc'
+            label: 'Windows-x64'
+          - platform: 'ubuntu-22.04'
+            target: 'x86_64-unknown-linux-gnu'
+            label: 'Linux-x64'
 
-    runs-on: ${{ matrix.os }}
-
+    runs-on: ${{ matrix.platform }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
+          node-version: 20
+          cache: 'npm'
 
-      - name: Install dependencies
+      - name: Install Rust stable and target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - name: Install frontend dependencies
         run: npm ci
 
-      # 只做打包，不做发布。发布统一由下面的 softprops/action-gh-release 负责，
-      # 避免 electron-builder 因 tag 触发隐式发布而在缺少 GH_TOKEN 时失败。
-      - name: Build & Package (${{ matrix.platform }})
-        run: ${{ matrix.cmd }}
-        env:
-          CSC_IDENTITY_AUTO_DISCOVERY: false
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      # 冒烟测试单独成步并允许失败：即便界面回归导致断言不通过，
-      # 也要先留下截图与产物，避免整条发布链被一个 UI 断言拖垮。
-      - name: Smoke Test & Capture Windows Screenshots
-        id: win_smoke
-        if: matrix.platform == 'win'
-        continue-on-error: true
-        run: |
-          npm install --no-save --no-audit --no-fund playwright-core@1.55.0
-          node scripts/verify-electron-win.mjs
-
-      - name: Upload Windows Verification Screenshots
-        if: matrix.platform == 'win' && always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: windows-verification-screenshots
-          path: win-screenshots/
-          if-no-files-found: ignore
-          retention-days: 30
-
-      - name: Upload Installers as Workflow Artifacts
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: installers-${{ matrix.artifact }}
-          path: |
-            release/*/*.dmg
-            release/*/*.zip
-            release/*/*.exe
-            release/*/*.AppImage
-            release/*/*.deb
-          if-no-files-found: ignore
-          retention-days: 14
-
-      - name: Upload Release Artifacts
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ github.ref_name }}
-          generate_release_notes: true
-          fail_on_unmatched_files: false
-          files: |
-            release/*/*.dmg
-            release/*/*.zip
-            release/*/*.exe
-            release/*/*.AppImage
-            release/*/*.deb
+      - name: Build & Upload Research Edition (专业版)
+        uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: 'OncoLocus ${{ github.ref_name }}'
+          releaseBody: |
+            ### 下载说明（请根据电脑系统选择对应安装包）
+            - **Mac（M1 / M2 / M3 / M4 芯片）**：下载带 `aarch64.dmg` 的文件
+            - **Mac（Intel 芯片）**：下载带 `x64.dmg` 的文件
+            - **Windows（64 位）**：下载带 `x64-setup.exe` 或 `x64_en-US.msi` 的文件
+            - **Linux（Ubuntu / Debian 等）**：下载 `.AppImage`（免安装双击运行）或 `.deb`
+            > **注意**：`OncoLocus` 为专业版，`OncoLocus 大众版` 为大众版。Mac 首次打开若提示无法验证开发者，右键图标选择「打开」即可。
+          releaseDraft: false
+          prerelease: false
+          args: --target ${{ matrix.target }}
+
+      - name: Build & Upload Public Edition (大众版)
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: 'OncoLocus ${{ github.ref_name }}'
+          releaseDraft: false
+          prerelease: false
+          args: --target ${{ matrix.target }} --config src-tauri/tauri.public.conf.json
