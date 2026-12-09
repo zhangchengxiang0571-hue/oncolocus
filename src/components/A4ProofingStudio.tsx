@@ -21,7 +21,7 @@ import type {
   RiskLevel,
   SubjectInfo,
 } from '../types/knowledge';
-import { SPRINGS, EASINGS } from '../lib/motion';
+import { SPRINGS } from '../lib/motion';
 import {
   buildSampleSheets,
   downloadExcelTemplate,
@@ -34,10 +34,10 @@ import {
 import { BatchTraceAccordion } from './BatchTraceAccordion';
 import { DelayedTooltip } from './DelayedTooltip';
 import { DnaHelix } from '../ui/DnaHelix';
+import { CropMarks, Eyebrow } from '../ui/Editorial';
 import {
   assessStrandAlignment,
   getLocusVisualMeta,
-  REFERENCE_GENOME_BUILD,
 } from '../utils/locusMetrics';
 import { ReportDocument, type ReportVisibleSections } from './ReportDocument';
 
@@ -65,7 +65,7 @@ type ZoomMode = 'fit' | '100' | 'spread';
 type ExportStage = 'idle' | 'validating' | 'generating' | 'done';
 
 const INPUT_MINIMAL =
-  'mt-1 h-8 w-full rounded-[8px] border border-black/[0.08] bg-[#F7F7F8] px-2.5 py-1.5 text-[13px] text-[#0F1115] placeholder:text-[#71717A] transition-[border-color,background-color,box-shadow] duration-150 focus:border-indigo-500/45 focus:bg-white focus:ring-2 focus:ring-indigo-500/15 focus:outline-none';
+  'mt-1 h-8 w-full rounded-[8px] border border-black/[0.08] bg-[#F7F7F8] px-2.5 py-1.5 text-[13px] text-[#0F1115] placeholder:text-[#71717A] transition-[border-color,background-color,box-shadow] duration-150 focus:border-[#111113]/50 focus:bg-white focus:ring-2 focus:ring-black/[0.06] focus:outline-none';
 
 /**
  * v2.0 Light-Gray Dot-Grid A4 Clinical Proofing Studio:
@@ -97,6 +97,7 @@ export function A4ProofingStudio({
   const [uncheckedIds, setUncheckedIds] = useState<Set<string>>(() => new Set());
 
   const [zoomMode, setZoomMode] = useState<ZoomMode>('fit');
+  const [fitScale, setFitScale] = useState(0.86);
   const [showMarginGuides, setShowMarginGuides] = useState(false);
   const [highlightedTarget, setHighlightedTarget] = useState<string | null>(null);
   const [exportStage, setExportStage] = useState<ExportStage>('idle');
@@ -371,6 +372,21 @@ export function A4ProofingStudio({
     return () => observer.disconnect();
   }, [reportResult, visibleSections, zoomMode]);
 
+  useEffect(() => {
+    const el = previewScrollRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const update = () => {
+      const available = el.clientWidth - 96;
+      if (available > 0) {
+        setFitScale(Math.min(0.92, Math.max(0.45, Number((available / 794).toFixed(3)))));
+      }
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [fileName]);
+
   const highRiskCount = useMemo(
     () =>
       matchResult?.matchedCancers.reduce((sum, g) => sum + g.increasedCount, 0) ?? 0,
@@ -391,18 +407,25 @@ export function A4ProofingStudio({
         {hiddenInput}
 
         {/* Editorial Swiss Masthead — aligned with CatalogView & ReportDocument */}
-        <header className="flex flex-col justify-between gap-4 border-b border-black/[0.08] pb-6 sm:flex-row sm:items-end">
-          <div>
-            <h1 className="font-serif-display text-[30px] font-bold leading-[1.12] tracking-[-0.03em] text-[#0F1115] sm:text-[38px]">
-              {ui.batchTitle}
-            </h1>
-            <p className="mt-2 text-[14.5px] leading-[1.65] text-[#6B7280]">
-              {ui.batchSubtitle}
-            </p>
+        <header className="rise-in pb-7 text-[#111113]">
+          <Eyebrow index="STUDIO" className="mb-3">
+            {ui.proofingPlateCaption}
+          </Eyebrow>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h1 className="display-serif text-[34px] text-[#0B0C0E] sm:text-[46px]">
+                {ui.batchTitle}
+              </h1>
+              <p className="mt-2.5 max-w-[56ch] text-[14.5px] leading-[1.65] text-[#52525B]">
+                {ui.batchSubtitle}
+              </p>
+            </div>
+            <div className="shrink-0 border-l border-black/[0.1] pl-4 font-jet text-[11.5px] text-[#71717A]">
+              ISO 216 · A4
+              <div className="mt-0.5 text-[#111113]">210 × 297 mm</div>
+            </div>
           </div>
-          <div className="shrink-0 font-data text-[12px] text-[#71717A]">
-            {REFERENCE_GENOME_BUILD} · A4 210×297 mm
-          </div>
+          <div className="folio-rule mt-6" />
         </header>
 
         {/* Dual Functional Intake Channels: File Import (Left) + Direct Paste (Right) */}
@@ -421,10 +444,10 @@ export function A4ProofingStudio({
               if (dropped) void handleFile(dropped);
             }}
             onClick={() => fileInputRef.current?.click()}
-            className={`group flex cursor-pointer flex-col justify-between rounded-[12px] border p-6 transition-[border-color,background-color,box-shadow] duration-150 ${
+            className={`instrument-panel rise-in group flex cursor-pointer flex-col justify-between rounded-[12px] p-6 transition-[border-color,background-color,box-shadow,transform] duration-200 ${
               dragging
-                ? 'border-[#6366F1] bg-[#6366F1]/[0.03] shadow-[0_0_0_3px_rgba(99,102,241,0.10)]'
-                : 'border-black/[0.10] bg-white hover:border-black/[0.22] hover:shadow-[0_8px_24px_-16px_rgba(0,0,0,0.10)]'
+                ? '!border-[#111113] !bg-[#F4F4F5] shadow-[0_0_0_3px_rgba(17,17,19,0.08)]'
+                : 'hover:border-black/[0.2] hover:shadow-[0_14px_32px_-20px_rgba(15,23,42,0.18)]'
             }`}
           >
             <div>
@@ -484,7 +507,7 @@ export function A4ProofingStudio({
           </div>
 
           {/* Right: Direct Paste rsID / Genotype Input */}
-          <div className="flex flex-col justify-between rounded-[12px] border border-black/[0.10] bg-white p-6">
+          <div className="instrument-panel rise-in flex flex-col justify-between rounded-[12px] p-6" style={{ ['--i' as string]: 1 }}>
             <div className="flex flex-1 flex-col">
               <div className="flex items-baseline justify-between gap-3">
                 <label
@@ -517,7 +540,7 @@ export function A4ProofingStudio({
                 rows={5}
                 spellCheck={false}
                 placeholder={ui.pastePanelPlaceholder}
-                className="mt-3 min-h-[124px] flex-1 resize-none rounded-[8px] border border-black/[0.08] bg-[#FAFAFA] px-3.5 py-2.5 font-data text-[13px] leading-[1.65] text-[#0F1115] placeholder:text-[#9CA3AF] transition-[border-color,background-color,box-shadow] duration-150 focus:border-[#6366F1]/50 focus:bg-white focus:ring-2 focus:ring-[#6366F1]/12 focus:outline-none"
+                className="mt-3 min-h-[124px] flex-1 resize-none rounded-[8px] border border-black/[0.08] bg-[#FAFAFA] px-3.5 py-2.5 font-data text-[13px] leading-[1.65] text-[#0F1115] placeholder:text-[#9CA3AF] transition-[border-color,background-color,box-shadow] duration-150 focus:border-[#111113]/50 focus:bg-white focus:ring-2 focus:ring-black/[0.06] focus:outline-none"
               />
               {pastedPreview.genotypeCount > 0 && (
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-data text-[11.5px]">
@@ -602,7 +625,7 @@ export function A4ProofingStudio({
     );
   }
 
-  const paperScale = zoomMode === 'fit' ? 0.92 : zoomMode === 'spread' ? 0.75 : 1;
+  const paperScale = zoomMode === 'fit' ? fitScale : zoomMode === 'spread' ? 0.75 : 1;
 
   return (
     <main className="min-h-screen lg:h-screen lg:overflow-hidden print:h-auto print:overflow-visible print:pt-0">
@@ -618,7 +641,7 @@ export function A4ProofingStudio({
                   type="button"
                   onClick={onResetHome}
                   aria-label={ui.backToHome}
-                  className="inline-flex items-center gap-2 rounded-full py-1 pr-2 text-[13.5px] font-semibold text-[#0F1115] transition-colors hover:text-[#6366F1]"
+                  className="inline-flex items-center gap-2 rounded-full py-1 pr-2 text-[13.5px] font-semibold text-[#0F1115] transition-opacity hover:opacity-75"
                 >
                   <DnaHelix variant="ink" className="h-[18px] w-[18px]" />
                   <span>{ui.brandName}</span>
@@ -976,7 +999,16 @@ export function A4ProofingStudio({
           <div className="pt-24 print:pt-0">
           {/* Top Floating Icy-White Frosted Ruler Bar (z-40 above blur z-20) */}
           <div className="no-print sticky top-20 z-40 mx-auto mb-5 flex max-w-[820px] flex-wrap items-center justify-between gap-3">
-            <div className="frosted-ice-glass inline-flex items-center rounded-full p-0.5">
+            <div className="frosted-ice-glass relative grid grid-cols-3 overflow-hidden rounded-full p-0.5">
+              <span
+                aria-hidden="true"
+                className="seg-thumb pointer-events-none absolute bottom-0.5 left-0.5 top-0.5 w-[calc((100%-4px)/3)] rounded-full bg-[#111113] shadow-[0_2px_8px_-2px_rgba(17,17,19,0.45)]"
+                style={{
+                  transform: `translate3d(${
+                    zoomMode === 'fit' ? '0%' : zoomMode === '100' ? '100%' : '200%'
+                  }, 0, 0)`,
+                }}
+              />
               {(
                 [
                   { id: 'fit', label: ui.proofingZoomFit },
@@ -990,18 +1022,11 @@ export function A4ProofingStudio({
                     key={id}
                     type="button"
                     onClick={() => setZoomMode(id)}
-                    className={`relative rounded-full px-3.5 py-1 text-[13px] font-medium transition-colors ${
-                      active ? 'text-white' : 'text-[#6B7280] hover:text-[#0F1115]'
+                    className={`relative z-10 min-w-[74px] whitespace-nowrap rounded-full px-3.5 py-1 text-center text-[13px] font-medium transition-colors duration-200 ${
+                      active ? 'text-white' : 'text-[#52525B] hover:text-[#111113]'
                     }`}
                   >
-                    {active && (
-                      <motion.span
-                        layoutId="a4-zoom-pill"
-                        transition={{ duration: 0.22, ease: EASINGS.smoothOut }}
-                        className="absolute inset-0 rounded-full bg-[#111113]"
-                      />
-                    )}
-                    <span className="relative z-10">{label}</span>
+                    {label}
                   </button>
                 );
               })}
@@ -1014,8 +1039,8 @@ export function A4ProofingStudio({
                   onClick={() => setShowMarginGuides((v) => !v)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[13px] font-medium transition-colors ${
                     showMarginGuides
-                      ? 'border border-[#6366F1]/40 bg-[#6366F1]/12 text-[#6366F1] backdrop-blur-md'
-                      : 'frosted-ice-glass text-[#6B7280] hover:text-[#0F1115]'
+                      ? 'border border-[#111113] bg-[#111113] text-white shadow-[0_2px_8px_-2px_rgba(17,17,19,0.4)]'
+                      : 'frosted-ice-glass text-[#52525B] hover:text-[#111113]'
                   }`}
                 >
                   <Ruler className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -1043,26 +1068,32 @@ export function A4ProofingStudio({
             </div>
           )}
 
-          {/* Physical A4 Paper with Spring Zoom */}
-          <div className="print-area overflow-x-auto pb-12 print:overflow-visible print:pb-0">
+          {/* Physical A4 Paper with Spring Zoom & Printer Crop Marks */}
+          <div className="print-area overflow-x-auto px-6 py-6 pb-14 print:overflow-visible print:p-0">
             {reportResult && reportResult.matchedCancers.length > 0 ? (
-              <motion.div
-                animate={{ scale: paperScale }}
-                transition={SPRINGS.gentle}
-                style={{ transformOrigin: 'top center' }}
-                className="mx-auto w-fit print:!transform-none"
+              <div
+                className="mx-auto print:!w-auto"
+                style={{ width: `${Math.round(794 * paperScale)}px` }}
               >
-                <ReportDocument
-                  kb={kb}
-                  ui={ui}
-                  lang={lang}
-                  matchResult={reportResult}
-                  subjectInfo={subjectInfo}
-                  visibleSections={visibleSections}
-                  highlightedTarget={highlightedTarget}
-                  showMarginGuides={showMarginGuides}
-                />
-              </motion.div>
+                <motion.div
+                  animate={{ scale: paperScale }}
+                  transition={SPRINGS.gentle}
+                  style={{ transformOrigin: 'top left' }}
+                  className="sheet-stage relative w-[794px] print:!w-full print:!transform-none"
+                >
+                  <CropMarks tone="cool" />
+                  <ReportDocument
+                    kb={kb}
+                    ui={ui}
+                    lang={lang}
+                    matchResult={reportResult}
+                    subjectInfo={subjectInfo}
+                    visibleSections={visibleSections}
+                    highlightedTarget={highlightedTarget}
+                    showMarginGuides={showMarginGuides}
+                  />
+                </motion.div>
+              </div>
             ) : (
               <div className="no-print mx-auto max-w-[794px] rounded-[12px] border border-black/[0.08] bg-white p-12 text-center">
                 <p className="text-sm text-[#6B7280]">{ui.tocNoneSelectedAlert}</p>

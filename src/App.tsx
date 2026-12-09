@@ -11,7 +11,7 @@ import type {
   ParsedSheet,
   SubjectInfo,
 } from './types/knowledge';
-import { EASINGS } from './lib/motion';
+import { PAGE_TRANSITION } from './lib/motion';
 import { executeSearch } from './utils/search';
 import {
   buildSampleSheets,
@@ -290,7 +290,7 @@ function AppShell() {
   const isHeroStage = mode === 'search' && (submittedQuery === null || !searchResult);
 
   return (
-    <div className="app-shell relative min-h-screen bg-white text-[#0F1115]">
+    <div className="app-shell edition-research relative min-h-screen text-[#0F1115] print:bg-white">
       <input
         ref={globalExcelInputRef}
         type="file"
@@ -349,10 +349,7 @@ function AppShell() {
           (isHeroStage ? (
             <motion.div
               key="mode-hero"
-              initial={{ opacity: 0, scale: 0.992 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.992 }}
-              transition={{ duration: 0.18, ease: EASINGS.smoothOut }}
+              {...PAGE_TRANSITION.research}
             >
               <HeroSearchStage
                 kb={kb}
@@ -378,10 +375,7 @@ function AppShell() {
           ) : (
             <motion.div
               key={`detail-${submittedQuery}`}
-              initial={{ opacity: 0, scale: 0.992 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.992 }}
-              transition={{ duration: 0.18, ease: EASINGS.smoothOut }}
+              {...PAGE_TRANSITION.research}
               className="pt-24 pb-16 sm:pt-24 print:pt-0 print:pb-0"
             >
               {/* Docked Top Bar: Brand + Back + Sticky Search Pod in one flex row (z-40 above blur z-20) */}
@@ -443,10 +437,7 @@ function AppShell() {
         {mode === 'batch' && (
           <motion.div
             key="batch-proofing"
-            initial={{ opacity: 0, scale: 0.992 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.992 }}
-            transition={{ duration: 0.18, ease: EASINGS.smoothOut }}
+            {...PAGE_TRANSITION.research}
           >
             <A4ProofingStudio
               kb={kb}
@@ -475,10 +466,7 @@ function AppShell() {
         {mode === 'catalog' && (
           <motion.div
             key="catalog-atlas"
-            initial={{ opacity: 0, scale: 0.992 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.992 }}
-            transition={{ duration: 0.18, ease: EASINGS.smoothOut }}
+            {...PAGE_TRANSITION.research}
           >
             <CatalogView kb={kb} ui={ui} lang={lang} onSelect={handleSelectFromCatalog} />
           </motion.div>

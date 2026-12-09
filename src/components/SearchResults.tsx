@@ -12,7 +12,7 @@ import { formatSexLabel, formatSourceLocation, type UIStrings } from '../i18n/ui
 import { getLocalizedCancerName, type LocaleCode } from '../i18n/locales';
 import { getLocalizedCancerSummary } from '../i18n/cancerSummaries';
 import type { ApplicableSex, KnowledgeBase, LocusEntry, SearchResult } from '../types/knowledge';
-import { EASINGS } from '../lib/motion';
+import { EASINGS, SPRINGS } from '../lib/motion';
 import { BilingualText } from '../ui/BilingualText';
 import { CopyButton } from '../ui/CopyButton';
 import { CancerPanelSummaryStrip, LocusSpecimenPlate } from '../ui/LocusSpecimenVisual';
@@ -75,8 +75,10 @@ function CancerUnderlineSwitcher({
               </span>
             )}
             {active && (
-              <span
-                className="absolute inset-x-0 bottom-[-1px] h-[2px] bg-[#111113]"
+              <motion.span
+                layoutId="search-cancer-underline"
+                transition={SPRINGS.layout}
+                className="absolute inset-x-0 bottom-[-1px] h-[2px] rounded-full bg-[#111113]"
                 aria-hidden="true"
               />
             )}
@@ -433,7 +435,7 @@ function MultiRsidResultView({
                 <button
                   type="button"
                   onClick={() => onClickCancer(group.cancer.name)}
-                  className="text-left text-[19px] font-semibold tracking-[-0.015em] text-[#0F1115] transition-colors hover:text-[#6366F1]"
+                  className="text-left text-[19px] font-semibold tracking-[-0.015em] text-[#0F1115] underline decoration-black/0 underline-offset-4 transition-colors hover:decoration-black/35"
                 >
                   {group.cancer.name}
                 </button>
@@ -546,7 +548,7 @@ function RsidResultView({
                 <button
                   type="button"
                   onClick={() => onClickRsid(activeCancer.name)}
-                  className="text-left transition-colors hover:text-[#6366F1]"
+                  className="text-left underline decoration-black/0 underline-offset-4 transition-colors hover:decoration-black/30"
                 >
                   <BilingualText
                     primary={getLocalizedCancerName(activeCancer, lang)}
@@ -558,7 +560,7 @@ function RsidResultView({
               </h1>
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[15px] font-semibold text-[#6366F1] tabular-nums">
+              <span className="font-mono text-[15px] font-semibold text-[#111113] tabular-nums">
                 {locus.rsid}
               </span>
               <CopyButton text={locus.rsid} ui={ui} />
@@ -589,7 +591,7 @@ function RsidResultView({
                           : 'text-[#0F1115]'
                     }`}
                   />
-                  <span className="font-data text-[12px] text-[#6366F1]">
+                  <span className="font-data text-[12px] text-[#52525B]">
                     {evidence.citation}
                   </span>
                 </>
@@ -640,7 +642,7 @@ function RsidResultView({
                       key={g}
                       type="button"
                       onClick={() => onClickGene(g)}
-                      className="font-mono text-[13.5px] font-semibold text-[#0F1115] underline decoration-black/20 underline-offset-4 hover:decoration-[#6366F1]"
+                      className="font-mono text-[13.5px] font-semibold text-[#0F1115] underline decoration-black/20 underline-offset-4 hover:decoration-[#111113]"
                     >
                       {g}
                     </button>

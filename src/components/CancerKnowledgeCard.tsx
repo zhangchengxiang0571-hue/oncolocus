@@ -138,7 +138,7 @@ function renderBody(body: Block[], compact = false): ReactNode {
         return (
           <p
             key={i}
-            className="border-l-2 border-[#6366F1] bg-[#F7F7F8] px-4 py-3 text-[14.5px] leading-[1.78] text-[#27272A] print-avoid-break"
+            className="border-l-2 border-[#111113] bg-[#F7F7F8] px-4 py-3 text-[14.5px] leading-[1.78] text-[#27272A] print-avoid-break"
           >
             {b.text}
           </p>
@@ -233,7 +233,7 @@ function StructuredSectionBody({
                   className="group print-avoid-break border-t border-black/[0.08] pt-4 transition-colors duration-200 hover:border-[#0F1115]"
                 >
                   <div className="mb-2.5 flex items-baseline gap-2.5">
-                    <span className="font-mono text-[12.5px] font-medium text-[#9CA3AF] tabular-nums transition-all duration-200 group-hover:-translate-y-0.5 group-hover:text-[#6366F1]">
+                    <span className="font-mono text-[12.5px] font-medium text-[#9CA3AF] tabular-nums transition-all duration-200 group-hover:-translate-y-0.5 group-hover:text-[#111113]">
                       {numLabel}
                     </span>
                     <h4 className="text-[16px] font-semibold leading-[1.4] text-[#0F1115] sm:text-[17px]">
@@ -453,7 +453,7 @@ export function CancerKnowledgeCard({
                         )}
                         <span
                           className={`relative z-10 font-mono text-[12px] tabular-nums ${
-                            active ? 'font-semibold text-[#6366F1]' : 'text-[#71717A]'
+                            active ? 'font-semibold text-[#111113]' : 'text-[#71717A]'
                           }`}
                         >
                           {num}
@@ -529,7 +529,7 @@ export function CancerKnowledgeCard({
 
         <div className="min-w-0">
           {ui.englishFallbackNotice && !hasLocalizedBody && (
-            <p className="no-print mb-6 border-l-2 border-[#6366F1]/50 bg-[#F7F7F8] px-3.5 py-2 text-[12.5px] leading-[1.6] text-[#6B7280]">
+            <p className="no-print mb-6 border-l-2 border-[#111113]/45 bg-[#F7F7F8] px-3.5 py-2 text-[12.5px] leading-[1.6] text-[#6B7280]">
               {ui.englishFallbackNotice}
             </p>
           )}

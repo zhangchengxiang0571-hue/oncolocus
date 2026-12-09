@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
 import type { KnowledgeBase } from '../types/knowledge';
+import type { LocaleCode } from '../i18n/locales';
+import { getGenomicHelixLabels } from './genomicHelixLabels';
 
 interface GenomicHelixArtProps {
   onSelectRsid: (rsid: string) => void;
-  lang: 'zh' | 'en';
+  lang: LocaleCode;
   kb?: KnowledgeBase;
 }
 
@@ -34,7 +36,7 @@ const CALLOUTS: VariantCallout[] = [
  */
 export function GenomicHelixArt({ onSelectRsid, lang, kb }: GenomicHelixArtProps) {
   const [hoveredRsid, setHoveredRsid] = useState<string>(CALLOUTS[0].rsid);
-  const isZh = lang === 'zh';
+  const labels = getGenomicHelixLabels(lang);
 
   const { strandA, strandB, rungs, pointCloud } = useMemo(() => {
     const count = 28;
@@ -104,16 +106,16 @@ export function GenomicHelixArt({ onSelectRsid, lang, kb }: GenomicHelixArtProps
   return (
     <figure
       className="relative overflow-hidden rounded-[6px] border border-[#DCD6CA] bg-white/85 shadow-[0_14px_34px_-18px_rgba(16,35,51,0.16)] select-none"
-      aria-label={isZh ? '基因组双螺旋交互图谱' : 'Interactive genomic helix atlas'}
+      aria-label={labels.ariaLabel}
     >
       {/* Top Print Plate Caption Bar with registration marks */}
       <div className="flex items-center justify-between border-b border-[#EAE5DC] bg-[#FAF8F4]/90 px-4 py-2.5 font-mono text-[10px] tracking-[0.08em] text-[#5E6873]">
         <span className="flex items-center gap-2">
           <span className="font-semibold text-[#A84B2F]">FIG. 01</span>
           <span className="text-[#CFC8BA]">/</span>
-          <span>{isZh ? '双螺旋位点拓扑图版' : 'HELIX VARIANT TOPOLOGY'}</span>
+          <span>{labels.plateTitle}</span>
         </span>
-        <span className="text-[#8A929B]">{isZh ? '悬停预览 · 点击直达' : 'HOVER · CLICK'}</span>
+        <span className="text-[#8A929B]">{labels.hoverHint}</span>
       </div>
 
       {/* Corner registration crosshairs */}

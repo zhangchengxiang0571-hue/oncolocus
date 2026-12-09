@@ -291,7 +291,7 @@ export function CommandPalette({
       case 'excel':
         return <FileSpreadsheet className="h-3.5 w-3.5 text-[#6B7280]" strokeWidth={1.65} />;
       case 'sample':
-        return <FlaskConical className="h-3.5 w-3.5 text-[#6366F1]" strokeWidth={1.65} />;
+        return <FlaskConical className="h-3.5 w-3.5 text-[#111113]" strokeWidth={1.65} />;
       case 'home':
         return <Home className="h-3.5 w-3.5 text-[#6B7280]" strokeWidth={1.65} />;
       case 'catalog':
@@ -374,7 +374,7 @@ export function CommandPalette({
                     <button
                       type="button"
                       onClick={() => setLangPickerOpen(false)}
-                      className="rounded-[5px] px-1.5 py-0.5 font-sans text-[12px] font-medium text-[#6366F1] transition-colors hover:bg-[#6366F1]/10"
+                      className="rounded-[5px] px-1.5 py-0.5 font-sans text-[12px] font-medium text-[#111113] transition-colors hover:bg-black/[0.06]"
                     >
                       Esc
                     </button>
@@ -406,7 +406,7 @@ export function CommandPalette({
                             {item.code}
                           </span>
                           {current && (
-                            <Check className="h-3.5 w-3.5 text-[#6366F1]" strokeWidth={2.2} />
+                            <Check className="h-3.5 w-3.5 text-[#111113]" strokeWidth={2.2} />
                           )}
                         </span>
                       </button>
@@ -451,7 +451,7 @@ export function CommandPalette({
                                   className={`shrink-0 rounded-[4px] border px-1.5 py-0.5 font-mono text-[12px] tabular-nums ${
                                     item.group === 'cancers'
                                       ? 'border-black/[0.08] bg-[#F7F7F8] text-[#6B7280]'
-                                      : 'border-[#6366F1]/25 bg-[#6366F1]/10 text-[#6366F1]'
+                                      : 'border-black/[0.14] bg-[#111113] text-white'
                                   }`}
                                 >
                                   {item.badge}

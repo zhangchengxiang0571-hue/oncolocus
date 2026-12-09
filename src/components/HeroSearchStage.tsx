@@ -2,10 +2,12 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'rea
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   Activity,
+  Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
+  Copy,
   FileSpreadsheet,
   Plus,
   Search,
@@ -15,7 +17,9 @@ import {
 import type { UIStrings } from '../i18n/ui';
 import { getLocalizedCancerName, type LocaleCode } from '../i18n/locales';
 import type { CancerEntry, KnowledgeBase, LocusEntry } from '../types/knowledge';
-import { EASINGS } from '../lib/motion';
+import { EASINGS, SPRINGS } from '../lib/motion';
+import { RollingNumber } from './RollingNumber';
+import { Eyebrow, GenomeRuler } from '../ui/Editorial';
 import {
   formatAncestryLabel,
   getCitationUrl,
@@ -126,6 +130,7 @@ export function HeroSearchStage({
   const [hoveredRsid, setHoveredRsid] = useState<string | null>(null);
   const [drawnKey, setDrawnKey] = useState(1);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [searchMs, setSearchMs] = useState<string>('0.8');
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -136,6 +141,7 @@ export function HeroSearchStage({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const filterScrollRef = useRef<HTMLDivElement>(null);
   const statusTimerRef = useRef<number | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
 
   const updateFilterScroll = useCallback(() => {
     const el = filterScrollRef.current;
@@ -449,9 +455,15 @@ export function HeroSearchStage({
     reader.readAsText(file.slice(0, 50 * 1048576));
   };
 
-  const handleCopyText = (text: string, label?: string) => {
+  const handleCopyText = (text: string, label?: string, feedbackKey?: string) => {
     void navigator.clipboard?.writeText(text);
     say(`${ui.consoleStatusCopied} ${label ?? text}`);
+    const key = feedbackKey ?? text;
+    setCopiedKey(key);
+    if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedKey((cur) => (cur === key ? null : cur));
+    }, 1500);
   };
 
   const handleCopyTsv = () => {
@@ -471,7 +483,7 @@ export function HeroSearchStage({
         r.meta.evidence?.ci95 ?? '—',
       ].join('\t')
     );
-    handleCopyText([header, ...body].join('\n'), `${sortedRows.length} TSV`);
+    handleCopyText([header, ...body].join('\n'), `${sortedRows.length} TSV`, 'tsv');
   };
 
   const handleToggleSort = (key: SortKey) => {
@@ -524,6 +536,7 @@ export function HeroSearchStage({
   useEffect(() => {
     return () => {
       if (statusTimerRef.current) window.clearTimeout(statusTimerRef.current);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
     };
   }, []);
 
@@ -531,70 +544,106 @@ export function HeroSearchStage({
 
   return (
     <main className="locus-console-scope relative mx-auto flex min-h-screen w-full max-w-[1380px] flex-col px-5 pb-14 pt-20 sm:px-7 sm:pt-24 lg:h-screen lg:overflow-hidden lg:pb-0 print:h-auto print:overflow-visible print:px-0 print:pb-0 print:pt-0">
-      {/* 1. Compact Header Bar — Single cohesive row instead of a tall split hero */}
-      <header className="shrink-0 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-black/[0.09] pb-5 pt-2">
-        <div className="min-w-0">
-          <h1 className="font-serif-display text-balance text-[30px] font-bold leading-[1.12] tracking-[-0.03em] text-[#0F1115] sm:text-[38px]">
-            {ui.homeTitle}
-          </h1>
-          <p className="mt-1.5 max-w-[60ch] text-pretty text-[14px] leading-[1.55] text-[#52525B]">
-            {ui.homeSubtitle}
-          </p>
+      {/* 1. Instrument Masthead — editorial title, monumental readouts, live GRCh38 karyotype */}
+      <header className="rise-in shrink-0 pt-1 text-[#111113]">
+        <div className="flex items-center justify-between gap-4 text-[#71717A]">
+          <span className="mono-caps truncate">
+            {ui.brandName.toLowerCase() === 'oncolocus'
+              ? `OncoLocus — Vol. ${kb.meta.version}`
+              : `OncoLocus · ${ui.brandName} — Vol. ${kb.meta.version}`}
+          </span>
+          <span className="mono-caps hidden shrink-0 items-center gap-2 sm:flex">
+            <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+              <span className="offline-dot-breathe absolute inline-flex h-full w-full rounded-full bg-[#10B981]" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+            </span>
+            GRCh38 / hg38 · Offline
+          </span>
         </div>
 
-        <dl className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[13px] tabular-nums text-[#52525B]">
-          <div className="flex items-baseline gap-1.5">
-            <dt className="text-[#71717A]">{ui.consoleMetaLoci}</dt>
-            <dd className="font-mono font-semibold text-[#111113]">
-              {kb.meta.totalUniqueRsids.toLocaleString()}
-            </dd>
+        <div className="mt-3 grid items-end gap-x-10 gap-y-5 lg:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="min-w-0">
+            <h1 className="display-serif text-[32px] text-[#0B0C0E] sm:text-[42px] xl:text-[50px]">
+              {ui.homeTitle}
+            </h1>
+            <p className="mt-3 max-w-[64ch] text-pretty text-[14px] leading-[1.6] text-[#52525B]">
+              {ui.homeSubtitle}
+            </p>
           </div>
-          <span aria-hidden="true" className="h-3.5 w-px bg-black/[0.1]" />
-          <div className="flex items-baseline gap-1.5">
-            <dt className="text-[#71717A]">{ui.consoleMetaAssocs}</dt>
-            <dd className="font-mono font-semibold text-[#111113]">
-              {kb.meta.totalAssociations.toLocaleString()}
-            </dd>
-          </div>
-          <span aria-hidden="true" className="h-3.5 w-px bg-black/[0.1]" />
-          <div className="flex items-baseline gap-1.5">
-            <dt className="text-[#71717A]">{ui.consoleMetaCancers}</dt>
-            <dd className="font-mono font-semibold text-[#111113]">{kb.meta.totalCancers}</dd>
-          </div>
-          <span aria-hidden="true" className="hidden h-3.5 w-px bg-black/[0.1] sm:inline-block" />
-          <div className="hidden items-baseline gap-1.5 sm:flex">
-            <dd className="font-mono text-[12.5px] font-medium text-[#111113]">
-              GRCh38 · {kb.meta.version}
-            </dd>
-          </div>
-        </dl>
+
+          <dl className="grid grid-cols-3 border-l border-black/[0.1]">
+            {(
+              [
+                [ui.consoleMetaLoci, kb.meta.totalUniqueRsids.toLocaleString()],
+                [ui.consoleMetaAssocs, kb.meta.totalAssociations.toLocaleString()],
+                [ui.consoleMetaCancers, String(kb.meta.totalCancers)],
+              ] as const
+            ).map(([label, value], i) => (
+              <div key={label} className={`px-4 sm:px-5 ${i > 0 ? 'border-l border-black/[0.1]' : ''}`}>
+                <dt className="mono-caps whitespace-nowrap text-[#8B8B93]">{label}</dt>
+                <dd className="font-jet mt-2 text-[24px] font-light leading-none tracking-[-0.04em] tabular-nums text-[#0B0C0E] sm:text-[30px]">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className="no-print mt-5 hidden md:block">
+          <GenomeRuler
+            pins={filteredRows
+              .filter((r) => Boolean(r.meta.chromosome))
+              .slice(0, 80)
+              .map((r) => ({
+                id: r.locus.rsid,
+                chromosome: r.meta.chromosome,
+                position: r.meta.armPosition,
+                risk: Boolean(r.meta.evidence) && r.meta.effectOr >= 1,
+              }))}
+            activeId={hoveredRsid ?? expandedRsid}
+            onPinHover={setHoveredRsid}
+          />
+        </div>
+        <div className="folio-rule mt-2 md:mt-1" />
       </header>
 
-      {/* 2. Unified Two-Column Researcher Workbench: Fixed Left Control Rail + Independently Scrollable Right Canvas */}
-      <div className="mt-6 grid grid-cols-1 items-start gap-7 lg:min-h-0 lg:flex-1 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-stretch xl:grid-cols-[360px_minmax(0,1fr)] print:mt-4 print:block">
-        {/* LEFT RAIL: Query Input, File Import, Scientific Filters & A4 Report Queue */}
+      {/* 2. Unified Two-Column Researcher Workbench: Architectural Left Rail + Independently Scrollable Right Canvas */}
+      <div className="mt-2 grid grid-cols-1 items-start gap-7 lg:min-h-0 lg:flex-1 lg:grid-cols-[348px_minmax(0,1fr)] lg:items-stretch xl:grid-cols-[368px_minmax(0,1fr)] print:mt-4 print:block">
+        {/* LEFT RAIL: Architectural hairline column */}
+        <div className="no-print relative min-w-0 lg:h-full lg:min-h-0">
         <aside
-          className="no-print space-y-4 lg:h-full lg:overflow-y-auto lg:overscroll-contain lg:pb-8 lg:pr-1 no-scrollbar"
+          className="space-y-6 lg:h-full lg:overflow-y-auto lg:overscroll-contain lg:border-r lg:border-black/[0.08] lg:pb-8 lg:pr-6 lg:pt-3 no-scrollbar"
           onDragEnter={(e) => {
             e.preventDefault();
             setInputTab('file');
             setIsDragOver(true);
           }}
         >
-          {/* Unified Input Card with Segmented Mode Switcher */}
-          <section className="overflow-hidden rounded-[10px] border border-black/[0.12] bg-white">
+          {/* § 01 Query Input Chassis */}
+          <div className="rise-in" style={{ ['--i' as string]: 1 }}>
+            <Eyebrow index="01" className="mb-2.5">
+              {ui.consoleTabEditor} / {ui.consoleTabFile}
+            </Eyebrow>
+            <section className="instrument-panel overflow-hidden rounded-[10px]">
             <div
               role="tablist"
-              className="grid grid-cols-2 gap-1 border-b border-black/[0.08] bg-[#F7F7F8] p-1"
+              className="relative grid grid-cols-2 overflow-hidden border-b border-black/[0.07] bg-[#F4F4F5] p-1"
             >
+              <span
+                aria-hidden="true"
+                className="seg-thumb pointer-events-none absolute bottom-1 left-1 top-1 w-[calc((100%-8px)/2)] rounded-[7px] bg-white shadow-[0_1px_3px_rgba(17,17,19,0.08),0_0_0_0.5px_rgba(17,17,19,0.06)]"
+                style={{
+                  transform: `translate3d(${inputTab === 'file' ? '100%' : '0%'}, 0, 0)`,
+                }}
+              />
               <button
                 type="button"
                 role="tab"
                 aria-selected={inputTab === 'editor'}
                 onClick={() => setInputTab('editor')}
-                className={`rounded-[7px] px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                className={`relative z-10 rounded-[7px] px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
                   inputTab === 'editor'
-                    ? 'bg-white text-[#111113] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                    ? 'text-[#111113]'
                     : 'text-[#6B7280] hover:text-[#111113]'
                 }`}
               >
@@ -605,9 +654,9 @@ export function HeroSearchStage({
                 role="tab"
                 aria-selected={inputTab === 'file'}
                 onClick={() => setInputTab('file')}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-[7px] px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-[7px] px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
                   inputTab === 'file'
-                    ? 'bg-white text-[#111113] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                    ? 'text-[#111113]'
                     : 'text-[#6B7280] hover:text-[#111113]'
                 }`}
               >
@@ -616,8 +665,15 @@ export function HeroSearchStage({
               </button>
             </div>
 
+            <AnimatePresence mode="wait" initial={false}>
             {inputTab === 'editor' ? (
-              <div>
+              <motion.div
+                key="research-tab-editor"
+                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduced ? { opacity: 0 } : { opacity: 0, y: -3 }}
+                transition={{ duration: 0.16, ease: EASINGS.smoothOut }}
+              >
                 {/* Compact Editor Toolbar */}
                 <div className="flex items-center justify-between border-b border-black/[0.08] px-3 py-2 text-[12px] text-[#52525B]">
                   <div className="flex items-center gap-2.5">
@@ -705,7 +761,7 @@ export function HeroSearchStage({
                     spellCheck={false}
                     autoComplete="off"
                     aria-label={ui.consoleEditorAria}
-                    placeholder="rs1805007&#10;rs78378222&#10;TP53 / 肺癌"
+                    placeholder={`rs1805007\nrs78378222\nTP53 / ${kb.cancers.lung_cancer ? getLocalizedCancerName(kb.cancers.lung_cancer, lang) : 'Lung Cancer'}`}
                     onChange={(e) => {
                       setEditorText(e.target.value);
                       syncCursor();
@@ -745,21 +801,30 @@ export function HeroSearchStage({
                       </span>
                     )}
                   </div>
-                  <button
+                  <motion.button
                     type="button"
+                    whileTap={editorText.trim() ? { scale: 0.985 } : undefined}
+                    transition={SPRINGS.tactile}
                     disabled={!editorText.trim()}
                     onClick={handleRunLookup}
-                    className="flex h-[38px] w-full items-center justify-center gap-2 rounded-[7px] bg-[#111113] px-4 text-[13.5px] font-medium text-white transition-colors hover:bg-[#27272A] disabled:cursor-not-allowed disabled:bg-black/15 disabled:text-[#71717A]"
+                    className="btn-black-sheen flex h-[38px] w-full items-center justify-center gap-2 rounded-[8px] px-4 text-[13.5px] font-medium disabled:cursor-not-allowed disabled:bg-black/15 disabled:text-[#71717A] disabled:shadow-none"
                   >
                     <span>{ui.consoleEditorLookupBtn}</span>
-                    <kbd className="rounded-[3px] border border-white/25 px-1.5 py-0.5 font-mono text-[11px] leading-none text-white/80">
+                    <kbd className="rounded-[4px] border border-white/25 bg-white/10 px-1.5 py-0.5 font-mono text-[11px] leading-none text-white/85">
                       ⌘ ↵
                     </kbd>
-                  </button>
+                  </motion.button>
                 </div>
-              </div>
+              </motion.div>
             ) : (
-              <div className="p-3.5">
+              <motion.div
+                key="research-tab-file"
+                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduced ? { opacity: 0 } : { opacity: 0, y: -3 }}
+                transition={{ duration: 0.16, ease: EASINGS.smoothOut }}
+                className="p-3.5"
+              >
                 <label
                   className={`lc-drop block w-full rounded-[6px] bg-[#FAFAFA] ${
                     isDragOver ? 'is-over' : ''
@@ -855,21 +920,23 @@ export function HeroSearchStage({
                     <span className="col-span-2 text-[#52525B]">{fileState.detail}</span>
                   </div>
                 )}
-              </div>
+              </motion.div>
             )}
+            </AnimatePresence>
           </section>
+          </div>
 
-          {/* Researcher Signal Filters */}
-          <section className="rounded-[10px] border border-black/[0.09] bg-[#FAFAFA]/70 p-4">
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-[13.5px] font-semibold text-[#111113]">
+          {/* § 02 Researcher Signal Filters — Open Architectural Section */}
+          <section className="rise-in border-t border-black/[0.08] pt-5" style={{ ['--i' as string]: 2 }}>
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <Eyebrow index="02" rule={false}>
                 {ui.consoleFilterTitle}
-              </h2>
+              </Eyebrow>
               {hasActiveSignalFilters && (
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="text-[12.5px] font-medium text-[#6366F1] hover:underline"
+                  className="font-mono text-[11px] font-medium text-[#111113] underline decoration-black/25 underline-offset-4 transition-colors hover:decoration-black"
                 >
                   {ui.consoleResetFilters}
                 </button>
@@ -877,67 +944,82 @@ export function HeroSearchStage({
             </div>
 
             <div className="space-y-2.5">
-              {/* Significance Filter */}
-              <div className="grid grid-cols-2 gap-1 rounded-[8px] border border-black/[0.08] bg-white p-1">
-                <button
-                  type="button"
-                  onClick={() => setSigFilter('all')}
-                  className={`rounded-[6px] px-2.5 py-1.5 text-[12.5px] font-medium transition-colors ${
-                    sigFilter === 'all'
-                      ? 'bg-[#111113] text-white'
-                      : 'text-[#52525B] hover:text-[#111113]'
-                  }`}
-                >
-                  {ui.consoleFilterSigAll}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSigFilter('gw')}
-                  className={`rounded-[6px] px-2.5 py-1.5 font-mono text-[12.5px] font-medium transition-colors ${
-                    sigFilter === 'gw'
-                      ? 'bg-[#111113] text-white'
-                      : 'text-[#52525B] hover:text-[#111113]'
-                  }`}
-                >
-                  {ui.consoleFilterSigGw}
-                </button>
+              {/* Significance Filter — GPU-composited sliding thumb */}
+              <div className="relative grid grid-cols-2 overflow-hidden rounded-[9px] border border-black/[0.08] bg-[#F4F4F5] p-1">
+                <span
+                  aria-hidden="true"
+                  className="seg-thumb pointer-events-none absolute bottom-1 left-1 top-1 w-[calc((100%-8px)/2)] rounded-[7px] bg-[#111113] shadow-[0_2px_6px_-2px_rgba(17,17,19,0.45)]"
+                  style={{
+                    transform: `translate3d(${sigFilter === 'gw' ? '100%' : '0%'}, 0, 0)`,
+                  }}
+                />
+                {(
+                  [
+                    { key: 'all', label: ui.consoleFilterSigAll, mono: false },
+                    { key: 'gw', label: ui.consoleFilterSigGw, mono: true },
+                  ] as const
+                ).map((opt) => {
+                  const active = sigFilter === opt.key;
+                  return (
+                    <button
+                      key={opt.key}
+                      type="button"
+                      onClick={() => setSigFilter(opt.key)}
+                      className={`relative z-10 rounded-[7px] px-2.5 py-1.5 text-[12.5px] font-medium transition-colors duration-200 ${
+                        opt.mono ? 'font-mono' : ''
+                      } ${active ? 'text-white' : 'text-[#52525B] hover:text-[#111113]'}`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
               </div>
 
-              {/* Effect Direction Filter */}
-              <div className="grid grid-cols-3 gap-1 rounded-[8px] border border-black/[0.08] bg-white p-1">
+              {/* Effect Direction Filter — GPU-composited sliding thumb */}
+              <div className="relative grid grid-cols-3 overflow-hidden rounded-[9px] border border-black/[0.08] bg-[#F4F4F5] p-1">
+                <span
+                  aria-hidden="true"
+                  className="seg-thumb pointer-events-none absolute bottom-1 left-1 top-1 w-[calc((100%-8px)/3)] rounded-[7px] bg-[#111113] shadow-[0_2px_6px_-2px_rgba(17,17,19,0.45)]"
+                  style={{
+                    transform: `translate3d(${
+                      dirFilter === 'all' ? '0%' : dirFilter === 'risk' ? '100%' : '200%'
+                    }, 0, 0)`,
+                  }}
+                />
                 {(
                   [
                     { key: 'all', label: ui.consoleFilterDirAll },
                     { key: 'risk', label: ui.consoleFilterDirRisk },
                     { key: 'protective', label: ui.consoleFilterDirProt },
                   ] as const
-                ).map((opt) => (
-                  <button
-                    key={opt.key}
-                    type="button"
-                    onClick={() => setDirFilter(opt.key)}
-                    className={`whitespace-nowrap rounded-[6px] px-1.5 py-1.5 text-[12px] font-medium transition-colors ${
-                      dirFilter === opt.key
-                        ? 'bg-[#111113] text-white'
-                        : 'text-[#52525B] hover:text-[#111113]'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
+                ).map((opt) => {
+                  const active = dirFilter === opt.key;
+                  return (
+                    <button
+                      key={opt.key}
+                      type="button"
+                      onClick={() => setDirFilter(opt.key)}
+                      className={`relative z-10 whitespace-nowrap rounded-[7px] px-1.5 py-1.5 text-[12px] font-medium transition-colors duration-200 ${
+                        active ? 'text-white' : 'text-[#52525B] hover:text-[#111113]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </section>
 
-          {/* A4 Report Queue Actions */}
-          <section className="rounded-[10px] border border-black/[0.09] bg-white p-4">
-            <div className="flex items-baseline justify-between">
-              <span className="text-[13.5px] font-semibold text-[#111113]">
+          {/* § 03 A4 Report Queue — Open Architectural Section */}
+          <section className="rise-in border-t border-black/[0.08] pt-5" style={{ ['--i' as string]: 3 }}>
+            <div className="flex items-baseline justify-between gap-2">
+              <Eyebrow index="03" rule={false}>
                 {ui.consoleKpiInReport}
-              </span>
-              <span className="font-mono text-[14px] font-semibold tabular-nums text-[#111113]">
-                {totalReportItems}
-                <span className="ml-1 text-[12.5px] font-normal text-[#71717A]">
+              </Eyebrow>
+              <span className="inline-flex items-baseline font-mono text-[18px] font-medium tabular-nums text-[#111113]">
+                <RollingNumber value={totalReportItems} minDigits={2} />
+                <span className="ml-1 text-[11.5px] font-normal text-[#71717A]">
                   {ui.consoleKpiLociUnit}
                 </span>
               </span>
@@ -945,34 +1027,39 @@ export function HeroSearchStage({
 
             <div className="mt-3 flex flex-col gap-2">
               {unaddedFilteredRsids.length > 0 && (
-                <button
+                <motion.button
                   type="button"
+                  whileTap={{ scale: 0.985 }}
+                  transition={SPRINGS.tactile}
                   onClick={handleBatchAdd}
-                  className="inline-flex h-[36px] w-full items-center justify-center gap-1.5 rounded-[7px] border border-black/[0.14] bg-white px-3 text-[13px] font-medium text-[#111113] transition-colors hover:border-[#111113] hover:bg-[#F7F7F8]"
+                  className="inline-flex h-[36px] w-full items-center justify-center gap-1.5 rounded-[8px] border border-black/[0.12] bg-white px-3 text-[13px] font-medium text-[#111113] transition-colors hover:border-[#111113]/40 hover:bg-[#F7F8FA]"
                 >
                   <Plus className="h-3.5 w-3.5" strokeWidth={2} />
                   <span>{ui.consoleBatchAddVisible(unaddedFilteredRsids.length)}</span>
-                </button>
+                </motion.button>
               )}
 
               {totalReportItems > 0 && (
-                <button
+                <motion.button
                   type="button"
+                  whileTap={{ scale: 0.985 }}
+                  transition={SPRINGS.tactile}
                   onClick={onOpenProofingStudio}
-                  className="inline-flex h-[36px] w-full items-center justify-center gap-1.5 rounded-[7px] bg-[#111113] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#27272A]"
+                  className="btn-black-sheen inline-flex h-[36px] w-full items-center justify-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium"
                 >
                   <FileSpreadsheet className="h-3.5 w-3.5" strokeWidth={1.8} />
                   <span>{ui.consoleOpenA4Studio(totalReportItems)}</span>
-                </button>
+                </motion.button>
               )}
             </div>
           </section>
         </aside>
+        </div>
 
-        {/* RIGHT CANVAS: Cancer Strip + Unified Signal Card + High-Legibility Table */}
-        <div className="no-scrollbar min-w-0 lg:h-full lg:overflow-y-auto lg:overscroll-contain lg:pb-10 lg:pr-1 print:h-auto print:overflow-visible">
-          {/* 2.1 Hairline Cancer Filter Strip */}
-          <div className="no-print relative mb-5">
+        {/* RIGHT CANVAS: Fixed Cancer Strip + Scrollable Signal Card & Sticky-Header Table */}
+        <div className="relative min-w-0 lg:flex lg:h-full lg:min-h-0 lg:flex-col lg:pt-3">
+          {/* 2.1 Hairline Cancer Filter Strip (Fixed above scroll pane) */}
+          <div className="no-print relative mb-4 shrink-0">
             {canScrollLeft && (
               <div className="pointer-events-none absolute inset-y-0 left-0 z-10 flex items-center bg-gradient-to-r from-white via-white/95 to-transparent pr-6">
                 <button
@@ -1006,7 +1093,7 @@ export function HeroSearchStage({
                 {selectedCancerId === 'all' && (
                   <motion.div
                     layoutId="cancer-tab-underline"
-                    transition={{ duration: 0.22, ease: EASINGS.smoothOut }}
+                    transition={SPRINGS.layout}
                     className="absolute inset-x-2.5 bottom-0 h-[2px] rounded-full bg-[#111113]"
                   />
                 )}
@@ -1027,7 +1114,7 @@ export function HeroSearchStage({
                     {active && (
                       <motion.div
                         layoutId="cancer-tab-underline"
-                        transition={{ duration: 0.22, ease: EASINGS.smoothOut }}
+                        transition={SPRINGS.layout}
                         className="absolute inset-x-2.5 bottom-0 h-[2px] rounded-full bg-[#111113]"
                       />
                     )}
@@ -1050,13 +1137,14 @@ export function HeroSearchStage({
             )}
           </div>
 
-          {/* 2.2 Unified Signal Overview & Collapsible Micro-Manhattan Card */}
-          <section className="overflow-hidden rounded-[10px] border border-black/[0.09] bg-white">
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-5 py-4">
+          <div className="no-scrollbar min-w-0 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:pb-10 lg:pr-1 print:h-auto print:overflow-visible">
+          {/* 2.2 Unified Signal Overview & Collapsible Micro-Manhattan Data Plate */}
+          <section className="instrument-panel rise-in overflow-hidden rounded-[10px] border-t-[2px] border-t-[#111113]" style={{ ['--i' as string]: 2 }}>
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-5 py-5">
               {/* Lead Signal */}
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-[#52525B]">
-                  <span className="font-medium text-[#71717A]">{ui.consoleLeadSignal}</span>
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px] text-[#52525B]">
+                  <span className="mono-caps text-[#71717A]">{ui.consoleLeadSignal}</span>
                   {leadRow && (
                     <>
                       <span aria-hidden="true" className="h-3.5 w-px bg-black/[0.12]" />
@@ -1128,27 +1216,27 @@ export function HeroSearchStage({
               {/* 3 Focused KPIs */}
               <dl className="grid grid-cols-3 gap-x-5 border-t border-black/[0.07] pt-3 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
                 <div>
-                  <dt className="text-[12.5px] text-[#71717A]">{ui.consoleKpiHitQuery}</dt>
-                  <dd className="mt-1 font-mono text-[22px] font-medium leading-none tabular-nums text-[#111113]">
-                    {filteredRows.length}
+                  <dt className="text-[12px] font-medium text-[#71717A]">{ui.consoleKpiHitQuery}</dt>
+                  <dd className="mt-1.5 inline-flex items-baseline font-mono text-[22px] font-medium leading-none tabular-nums text-[#111113]">
+                    <RollingNumber value={filteredRows.length} minDigits={1} />
                     <small className="ml-1 text-[13px] font-normal text-[#71717A]">
                       / {requestedCount}
                     </small>
                   </dd>
                 </div>
                 <div className="border-l border-black/[0.08] pl-4">
-                  <dt className="text-[12.5px] text-[#71717A]">{ui.consoleKpiGenomeWide}</dt>
-                  <dd className="mt-1 font-mono text-[22px] font-medium leading-none tabular-nums text-[#111113]">
-                    {genomeWideCount}
+                  <dt className="text-[12px] font-medium text-[#71717A]">{ui.consoleKpiGenomeWide}</dt>
+                  <dd className="mt-1.5 inline-flex items-baseline font-mono text-[22px] font-medium leading-none tabular-nums text-[#111113]">
+                    <RollingNumber value={genomeWideCount} minDigits={1} />
                     <small className="ml-1 text-[13px] font-normal text-[#71717A]">
                       {ui.consoleKpiLociUnit}
                     </small>
                   </dd>
                 </div>
                 <div className="border-l border-black/[0.08] pl-4">
-                  <dt className="text-[12.5px] text-[#71717A]">{ui.consoleKpiInReport}</dt>
-                  <dd className="mt-1 font-mono text-[22px] font-medium leading-none tabular-nums text-[#111113]">
-                    {inReportCount}
+                  <dt className="text-[12px] font-medium text-[#71717A]">{ui.consoleKpiInReport}</dt>
+                  <dd className="mt-1.5 inline-flex items-baseline font-mono text-[22px] font-medium leading-none tabular-nums text-[#111113]">
+                    <RollingNumber value={inReportCount} minDigits={1} />
                     <small className="ml-1 text-[13px] font-normal text-[#71717A]">
                       / {filteredRows.length}
                     </small>
@@ -1226,7 +1314,7 @@ export function HeroSearchStage({
                       if (!chrOffset) return null;
                       const cx = chrOffset.x + r.meta.armPosition * chrOffset.w;
                       const cy = manhattanLayout.yFor(r.parsedP?.negLog10 ?? 3.5);
-                      const isHot = hoveredRsid === r.locus.rsid;
+                      const isHot = hoveredRsid === r.locus.rsid || expandedRsid === r.locus.rsid;
                       const isRisk = r.meta.effectOr >= 1;
                       const strokeColor = isHot ? '#C2362B' : '#111113';
                       const fillColor = isHot
@@ -1248,6 +1336,27 @@ export function HeroSearchStage({
                             setExpandedRsid((cur) => (cur === r.locus.rsid ? null : r.locus.rsid))
                           }
                         >
+                          {isHot && (
+                            <>
+                              <line
+                                x1={cx}
+                                x2={cx}
+                                y1={0}
+                                y2={manhattanLayout.base}
+                                stroke="#C2362B"
+                                strokeOpacity={0.22}
+                                strokeDasharray="2 2"
+                                strokeWidth={1}
+                              />
+                              <circle
+                                cx={cx}
+                                cy={cy}
+                                r={9}
+                                fill="#C2362B"
+                                fillOpacity={0.12}
+                              />
+                            </>
+                          )}
                           <line
                             className="lc-rise"
                             x1={cx}
@@ -1267,8 +1376,9 @@ export function HeroSearchStage({
                             strokeWidth={1.1}
                           />
                           <text
-                            x={cx + 9}
+                            x={cx > manhattanLayout.W - 150 ? cx - 9 : cx + 9}
                             y={cy + 4}
+                            textAnchor={cx > manhattanLayout.W - 150 ? 'end' : 'start'}
                             className={`fill-[#111113] font-mono text-[11px] font-semibold transition-opacity duration-150 ${
                               isHot ? 'opacity-100' : 'opacity-0'
                             }`}
@@ -1307,6 +1417,12 @@ export function HeroSearchStage({
                   type="text"
                   value={tableFilter}
                   onChange={(e) => setTableFilter(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape' && tableFilter) {
+                      e.preventDefault();
+                      setTableFilter('');
+                    }
+                  }}
                   placeholder={ui.consoleQuickFilterPlaceholder}
                   className="h-8 w-48 rounded-[6px] border border-black/[0.12] bg-[#FAFAFA] pl-8 pr-7 text-[13px] text-[#111113] placeholder:text-[#71717A] transition-colors focus:border-[#111113] focus:bg-white focus:outline-none sm:w-56"
                 />
@@ -1338,9 +1454,14 @@ export function HeroSearchStage({
                 <button
                   type="button"
                   onClick={handleCopyTsv}
-                  className="h-8 rounded-[6px] px-2.5 text-[13px] text-[#52525B] transition-colors hover:bg-[#F7F7F8] hover:text-[#111113]"
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-[6px] px-2.5 text-[13px] transition-colors ${
+                    copiedKey === 'tsv'
+                      ? 'bg-[#111113] font-medium text-white'
+                      : 'text-[#52525B] hover:bg-[#F7F7F8] hover:text-[#111113]'
+                  }`}
                 >
-                  {ui.consoleCopyTsv}
+                  {copiedKey === 'tsv' && <Check className="h-3.5 w-3.5" strokeWidth={2.1} />}
+                  <span>{ui.consoleCopyTsv}</span>
                 </button>
                 <button
                   type="button"
@@ -1352,21 +1473,21 @@ export function HeroSearchStage({
               </div>
             </div>
 
-            {/* Streamlined 6-Column Table — Spacious 14px Typography, Zero Cramped Overflow */}
-            <div className="overflow-x-auto border-t border-black/[0.14] print:overflow-visible">
-              <table className="w-full min-w-[760px] table-fixed border-collapse text-[14px] print:min-w-0">
+            {/* Streamlined 6-Column Table — Spacious 14px Typography, Sticky Desktop Header */}
+            <div className="overflow-x-auto border-t border-black/[0.14] lg:overflow-x-visible print:overflow-visible">
+              <table className="w-full min-w-[660px] table-fixed border-collapse text-[14px] lg:min-w-0 print:min-w-0">
                 <colgroup>
-                  <col className="w-[5%]" />
+                  <col className="w-[38px]" />
                   <col className="w-[21%]" />
-                  <col className="w-[19%]" />
-                  <col className="w-[19%]" />
                   <col className="w-[22%]" />
-                  <col className="w-[14%] print:hidden" />
+                  <col className="w-[18%]" />
+                  <col className="w-[21%]" />
+                  <col className="w-[114px] print:hidden" />
                 </colgroup>
                 <thead>
-                  <tr className="border-b border-black/[0.1] text-left text-[12.5px] font-medium text-[#52525B]">
-                    <th className="py-2.5 pl-2.5 font-medium">#</th>
-                    <th className="py-2.5 pr-4 font-medium">
+                  <tr className="text-left text-[12.5px] font-medium text-[#52525B]">
+                    <th className="bg-white py-2.5 pl-2.5 font-medium shadow-[inset_0_-1px_0_rgba(0,0,0,0.1)] lg:sticky lg:top-0 lg:z-10 print:static print:shadow-none">#</th>
+                    <th className="bg-white py-2.5 pr-4 font-medium shadow-[inset_0_-1px_0_rgba(0,0,0,0.1)] lg:sticky lg:top-0 lg:z-10 print:static print:shadow-none">
                       <button
                         type="button"
                         onClick={() => handleToggleSort('pos')}
@@ -1381,8 +1502,8 @@ export function HeroSearchStage({
                           ))}
                       </button>
                     </th>
-                    <th className="py-2.5 pr-4 font-medium">{ui.consoleColTraitAllele}</th>
-                    <th className="py-2.5 pr-4 text-left font-medium">
+                    <th className="whitespace-nowrap bg-white py-2.5 pr-3 font-medium shadow-[inset_0_-1px_0_rgba(0,0,0,0.1)] lg:sticky lg:top-0 lg:z-10 print:static print:shadow-none">{ui.consoleColTraitAllele}</th>
+                    <th className="bg-white py-2.5 pr-4 text-left font-medium shadow-[inset_0_-1px_0_rgba(0,0,0,0.1)] lg:sticky lg:top-0 lg:z-10 print:static print:shadow-none">
                       <button
                         type="button"
                         onClick={() => handleToggleSort('p')}
@@ -1399,7 +1520,7 @@ export function HeroSearchStage({
                           ))}
                       </button>
                     </th>
-                    <th className="py-2.5 pr-4 text-left font-medium">
+                    <th className="bg-white py-2.5 pr-4 text-left font-medium shadow-[inset_0_-1px_0_rgba(0,0,0,0.1)] lg:sticky lg:top-0 lg:z-10 print:static print:shadow-none">
                       <button
                         type="button"
                         onClick={() => handleToggleSort('or')}
@@ -1414,8 +1535,13 @@ export function HeroSearchStage({
                           ))}
                       </button>
                     </th>
-                    <th className="py-2.5 pr-3 text-right font-medium print:hidden">
-                      {ui.consoleColReport}
+                    <th className="bg-white py-2.5 pr-2 text-right font-medium shadow-[inset_0_-1px_0_rgba(0,0,0,0.1)] lg:sticky lg:top-0 lg:z-10 print:hidden print:static print:shadow-none">
+                      <div className="inline-flex items-center gap-2">
+                        <span className="inline-block min-w-[70px] text-center">
+                          {ui.consoleColReport}
+                        </span>
+                        <span className="inline-block w-4 shrink-0" aria-hidden="true" />
+                      </div>
                     </th>
                   </tr>
                 </thead>
@@ -1489,12 +1615,22 @@ export function HeroSearchStage({
                                   setExpandedRsid(isOpen ? null : r.locus.rsid);
                                 }
                               }}
-                              className={`cursor-pointer border-b border-black/[0.07] transition-colors duration-150 ${
-                                isOpen || isHot ? 'bg-[#F7F7F8]' : 'hover:bg-[#F7F7F8]'
+                              className={`group cursor-pointer border-b border-black/[0.07] transition-colors duration-150 ${
+                                isOpen || isHot ? 'bg-[#F2F4F8]/80' : 'hover:bg-[#F5F7FA]/80'
                               }`}
                             >
                               {/* # */}
-                              <td className="py-3.5 pl-2.5 align-top font-mono text-[12px] text-[#71717A]">
+                              <td className="relative py-3.5 pl-2.5 align-top font-mono text-[12px] text-[#71717A]">
+                                <span
+                                  aria-hidden="true"
+                                  className={`absolute bottom-1.5 left-0 top-1.5 w-[2px] rounded-full transition-all duration-200 ${
+                                    isOpen
+                                      ? 'bg-[#111113] opacity-100'
+                                      : isHot
+                                        ? 'bg-[#111113]/55 opacity-100'
+                                        : 'bg-transparent opacity-0'
+                                  }`}
+                                />
                                 {String(idx + 1).padStart(2, '0')}
                               </td>
 
@@ -1507,9 +1643,14 @@ export function HeroSearchStage({
                                     handleCopyText(r.locus.rsid);
                                   }}
                                   title={ui.consoleCopyRsidTitle}
-                                  className="border-b border-dotted border-transparent font-mono text-[14.5px] font-semibold tracking-[-0.01em] text-[#111113] hover:border-black/35"
+                                  className="group/copy inline-flex items-center gap-1.5 border-b border-dotted border-transparent font-mono text-[14.5px] font-semibold tracking-[-0.01em] text-[#111113] transition-colors hover:border-black/35"
                                 >
-                                  {r.locus.rsid}
+                                  <span>{r.locus.rsid}</span>
+                                  {copiedKey === r.locus.rsid ? (
+                                    <Check className="h-3 w-3 text-[#111113]" strokeWidth={2.2} />
+                                  ) : (
+                                    <Copy className="h-3 w-3 text-[#A1A1AA] opacity-0 transition-opacity duration-150 group-hover/copy:opacity-100 group-hover:opacity-60" strokeWidth={1.8} />
+                                  )}
                                 </button>
                                 <div className="mt-0.5 flex items-center gap-2 text-[13px]">
                                   <span className="font-medium italic text-[#27272A]">{r.gene}</span>
@@ -1522,8 +1663,8 @@ export function HeroSearchStage({
                               </td>
 
                               {/* Cancer Trait · Alleles */}
-                              <td className="whitespace-nowrap py-3.5 pr-4 align-top">
-                                <div className="text-[14px] font-medium text-[#111113]">
+                              <td className="py-3.5 pr-4 align-top">
+                                <div className="truncate text-[14px] font-medium text-[#111113]" title={getLocalizedCancerName(r.primaryCancer, lang)}>
                                   {getLocalizedCancerName(r.primaryCancer, lang)}
                                 </div>
                                 <div className="mt-0.5 font-mono text-[12.5px] text-[#52525B]">
@@ -1649,22 +1790,24 @@ export function HeroSearchStage({
                               </td>
 
                               {/* Report Toggle + Expand Chevron */}
-                              <td className="whitespace-nowrap py-3.5 pr-3 text-right align-top print:hidden">
-                                <div className="inline-flex items-center gap-3">
-                                  <button
+                              <td className="whitespace-nowrap py-3.5 pr-2 text-right align-top print:hidden">
+                                <div className="inline-flex items-center gap-2">
+                                  <motion.button
                                     type="button"
+                                    whileTap={{ scale: 0.94 }}
+                                    transition={SPRINGS.tactile}
                                     onClick={(e) => {
                                       e.stopPropagation();
                                       onToggleReportRsid(r.locus.rsid);
                                     }}
-                                    className={`rounded-[6px] border px-2.5 py-1 text-[12.5px] font-medium transition-colors duration-150 ${
+                                    className={`inline-flex min-w-[70px] items-center justify-center rounded-[7px] border px-2 py-1 text-[12px] font-medium transition-colors duration-150 ${
                                       inReport
-                                        ? 'border-[#111113] bg-[#111113] text-white'
-                                        : 'border-black/[0.14] bg-white text-[#3F3F46] hover:border-[#111113] hover:text-[#111113]'
+                                        ? 'border-[#111113] bg-[#111113] text-white shadow-[0_2px_6px_-2px_rgba(17,17,19,0.4)]'
+                                        : 'border-black/[0.12] bg-white text-[#3F3F46] hover:border-[#111113] hover:text-[#111113]'
                                     }`}
                                   >
                                     {inReport ? ui.consoleReportAdded : ui.consoleReportAdd}
-                                  </button>
+                                  </motion.button>
                                   <ChevronRight
                                     className={`h-4 w-4 text-[#71717A] transition-transform duration-200 ${
                                       isOpen ? 'rotate-90 text-[#111113]' : ''
@@ -1812,9 +1955,16 @@ export function HeroSearchStage({
                                             <button
                                               type="button"
                                               onClick={() => handleCopyText(r.locus.rsid)}
-                                              className="rounded-[6px] border border-black/[0.16] bg-white px-3 py-1.5 text-[13px] font-medium text-[#111113] transition-colors hover:border-[#111113]"
+                                              className={`inline-flex items-center gap-1.5 rounded-[6px] border px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                                                copiedKey === r.locus.rsid
+                                                  ? 'border-[#111113] bg-[#111113] text-white'
+                                                  : 'border-black/[0.16] bg-white text-[#111113] hover:border-[#111113]'
+                                              }`}
                                             >
-                                              {ui.consoleDetailCopyRsid}
+                                              {copiedKey === r.locus.rsid && (
+                                                <Check className="h-3.5 w-3.5" strokeWidth={2.2} />
+                                              )}
+                                              <span>{ui.consoleDetailCopyRsid}</span>
                                             </button>
                                           </div>
                                         </div>
@@ -1897,6 +2047,7 @@ export function HeroSearchStage({
               </div>
             </footer>
           </section>
+        </div>
         </div>
       </div>
     </main>

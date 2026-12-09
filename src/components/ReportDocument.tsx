@@ -82,7 +82,7 @@ export function ReportDocument({
   const readingGuide = getLocalizedReadingGuide(kb, lang);
 
   return (
-    <article className="print-container a4-paper relative mx-auto w-[794px] max-w-full border border-black/[0.08] bg-white shadow-[0_16px_40px_-12px_rgba(0,0,0,0.12)]">
+    <article className="print-container a4-paper a4-paper-sheet relative mx-auto w-[794px] max-w-full rounded-[3px] bg-white">
       {showMarginGuides && (
         <div
           aria-hidden="true"
@@ -95,28 +95,29 @@ export function ReportDocument({
         <RegistrationBrackets active={highlightedTarget === 'cover'} />
         <div>
           {/* Top Masthead Bar */}
-          <div className="flex items-center justify-between border-b-[1.5px] border-[#14191F] pb-4 print-avoid-break">
+          <div className="flex items-center justify-between pb-4 print-avoid-break">
             <div className="flex items-center gap-2.5">
               <DnaHelix variant="ink" className="h-5 w-5" />
               <div>
-                <div className="font-serif-display text-[17px] font-normal tracking-[-0.02em] text-[#14191F]">
+                <div className="font-serif-display text-[17px] font-semibold tracking-[-0.02em] text-[#14191F]">
                   {ui.brandName}
                 </div>
-                <div className="font-sans text-[11px] font-medium tracking-[0.06em] text-[#5E6873]">
+                <div className="mono-caps mt-0.5 text-[#5E6873]">
                   {ui.reportCoverKicker}
                 </div>
               </div>
             </div>
-            <span className="font-mono text-xs text-[#5E6873] tabular-nums">{dateDisplay}</span>
+            <span className="font-jet text-xs text-[#5E6873] tabular-nums">{dateDisplay}</span>
           </div>
+          <div className="folio-rule text-[#14191F]" />
 
           {/* Editorial Title Block with GRAIL-inspired sequencing barcode accent */}
           <div className="mt-14 print-avoid-break">
-            <SequencingBarcodeRule className="mb-5" />
-            <h1 className="font-serif-display text-[32px] font-normal leading-[1.18] tracking-[-0.025em] text-[#14191F] sm:text-[38px]">
+            <SequencingBarcodeRule className="mb-6" />
+            <h1 className="display-serif text-[34px] text-[#14191F] sm:text-[42px]">
               {reportTitle}
             </h1>
-            <p className="mt-3 text-sm leading-[1.65] text-[#5E6873]">
+            <p className="mt-3.5 max-w-[54ch] text-[14.5px] leading-[1.7] text-[#5E6873]">
               {ui.reportCoverSubtitle}
             </p>
           </div>

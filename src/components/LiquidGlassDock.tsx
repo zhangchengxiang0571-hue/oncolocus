@@ -58,12 +58,19 @@ export function LiquidGlassDock({
         range.selectNodeContents(node);
         widest = Math.max(widest, range.getBoundingClientRect().width);
       }
-      bar.style.setProperty('--lg-tab-width', `${Math.max(84, Math.ceil(widest + 30))}px`);
+      const isNarrow = window.innerWidth < 640;
+      const desired = Math.max(isNarrow ? 64 : 84, Math.ceil(widest + (isNarrow ? 16 : 30)));
+      const maxPerTab = isNarrow ? Math.floor((window.innerWidth - 136) / 3) : desired;
+      bar.style.setProperty('--lg-tab-width', `${Math.min(desired, maxPerTab)}px`);
     };
     fit();
+    window.addEventListener('resize', fit);
     const observer = new ResizeObserver(fit);
     observer.observe(bar);
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener('resize', fit);
+      observer.disconnect();
+    };
   }, [lang, reportCount]);
 
   const segments = [
@@ -114,7 +121,7 @@ export function LiquidGlassDock({
   return (
     <div
       data-theme="light"
-      className="glisse-dock no-print fixed top-8 left-1/2 z-50 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-2.5"
+      className="glisse-dock no-print fixed top-8 left-1/2 z-50 flex max-w-[calc(100vw-16px)] -translate-x-1/2 items-center gap-1.5 sm:gap-2.5"
       style={
         {
           '--lg-foreground': 'rgba(15, 17, 21, 0.92)',
@@ -122,7 +129,7 @@ export function LiquidGlassDock({
         } as React.CSSProperties
       }
     >
-      <nav aria-label={ui.ariaPrimaryNav} className="flex items-center gap-2.5">
+      <nav aria-label={ui.ariaPrimaryNav} className="flex items-center gap-1.5 sm:gap-2.5">
       {/* Main Liquid Glass Capsule — three segments under one glass thumb */}
       <div className="relative">
         <SegmentedControl

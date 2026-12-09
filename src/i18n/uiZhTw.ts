@@ -196,6 +196,8 @@ export const UI_ZH_TW: UIStrings = {
     navLocusSearch: '位點檢索',
     navCancers25: '25 癌種',
     navA4Report: 'A4 報告',
+    atlasPlateCaption: 'GRCh38 · 25 癌種腫瘤面板目錄',
+    proofingPlateCaption: 'GRCh38 · A4 210×297 mm · 臨床校樣台',
     offlineReadyTooltip: '純本地離線引擎已就緒 · 零外網請求',
     openCommandPalette: '打開命令面板',
     heroMainTitle: '腫瘤易感基因位點檢索',

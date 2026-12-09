@@ -209,6 +209,8 @@ export interface UIStrings {
   navLocusSearch: string;
   navCancers25: string;
   navA4Report: string;
+  atlasPlateCaption: string;
+  proofingPlateCaption: string;
   offlineReadyTooltip: string;
   openCommandPalette: string;
   heroMainTitle: string;
@@ -646,6 +648,8 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     navLocusSearch: '位点检索',
     navCancers25: '25 癌种',
     navA4Report: 'A4 报告',
+    atlasPlateCaption: 'GRCh38 · 25 癌种肿瘤面板目录',
+    proofingPlateCaption: 'GRCh38 · A4 210×297 mm · 临床校样台',
     offlineReadyTooltip: '纯本地离线引擎已就绪 · 零外网请求',
     openCommandPalette: '打开命令面板',
     heroMainTitle: '肿瘤易感基因位点检索',
@@ -1084,6 +1088,8 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     navLocusSearch: 'Locus Search',
     navCancers25: '25 Cancers',
     navA4Report: 'A4 Report',
+    atlasPlateCaption: 'GRCh38 · Oncology Panel Directory',
+    proofingPlateCaption: 'GRCh38 · A4 210×297 mm · Clinical Proofing Desk',
     offlineReadyTooltip: '100% Local Offline Engine Ready · Zero Network Calls',
     openCommandPalette: 'Open Command Palette',
     heroMainTitle: 'Cancer Susceptibility Locus Search',
