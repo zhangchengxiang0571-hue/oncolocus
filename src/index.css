@@ -1107,3 +1107,8 @@
     filter: none !important;
   }
 }
+
+/* Tauri macOS Overlay Titlebar Safe Inset */
+html.tauri-desktop body {
+  padding-top: 28px;
+}
