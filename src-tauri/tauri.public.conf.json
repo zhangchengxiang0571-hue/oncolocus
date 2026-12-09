@@ -1,5 +1,5 @@
 {
-  "productName": "OncoLocus 大众版",
+  "productName": "OncoLocus Public",
   "identifier": "com.oncolocus.public",
   "build": {
     "beforeBuildCommand": "npm run build:public",
@@ -8,12 +8,21 @@
   "app": {
     "windows": [
       {
-        "title": "OncoLocus 大众版",
+        "title": "OncoLocus Public",
         "width": 1320,
         "height": 860,
         "minWidth": 1024,
         "minHeight": 700
       }
+    ]
+  },
+  "bundle": {
+    "icon": [
+      "icons-public/32x32.png",
+      "icons-public/128x128.png",
+      "icons-public/128x128@2x.png",
+      "icons-public/icon.icns",
+      "icons-public/icon.ico"
     ]
   }
 }

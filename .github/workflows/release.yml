@@ -64,7 +64,7 @@ jobs:
             - **Mac（Intel 芯片）**：下载带 `x64.dmg` 的文件
             - **Windows（64 位）**：下载带 `x64-setup.exe` 或 `x64_en-US.msi` 的文件
             - **Linux（Ubuntu / Debian 等）**：下载 `.AppImage`（免安装双击运行）或 `.deb`
-            > **注意**：`OncoLocus` 为专业版，`OncoLocus 大众版` 为大众版。Mac 首次打开若提示无法验证开发者，右键图标选择「打开」即可。
+            > **注意**：`OncoLocus Pro` 为专业版，`OncoLocus Public` 为大众版。Mac 首次打开若提示无法验证开发者，右键图标选择「打开」即可。
           releaseDraft: false
           prerelease: false
           args: --target ${{ matrix.target }}
