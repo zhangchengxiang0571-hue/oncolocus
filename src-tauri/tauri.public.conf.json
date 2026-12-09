@@ -18,12 +18,17 @@
     ]
   },
   "bundle": {
+    "active": true,
+    "targets": "all",
     "icon": [
       "icons-public/32x32.png",
       "icons-public/128x128.png",
       "icons-public/128x128@2x.png",
       "icons-public/icon.icns",
       "icons-public/icon.ico"
-    ]
+    ],
+    "android": {
+      "debugApplicationIdSuffix": ".debug"
+    }
   }
 }
