@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react';
 import knowledgeZh from '../data/knowledge_zh.json';
 import knowledgeEn from '../data/knowledge_en.json';
@@ -18,7 +18,9 @@ import { searchLayman } from './laymanSynonyms';
 import { buildConsumerSample, matchConsumerSheets, parseConsumerFile, parseConsumerPaste } from './consumerParser';
 import { getConsumerUI } from './consumerI18n';
 
-type ConsumerView = 'home' | 'atlas' | 'detail' | 'sheet' | 'notfound';
+const ReportGuidePanel = lazy(() => import('../components/public/ReportGuidePanel'));
+
+type ConsumerView = 'home' | 'atlas' | 'detail' | 'sheet' | 'guide' | 'notfound';
 
 const PUBLIC_LANG_STORAGE_KEY = 'oncolocus_public_lang';
 const VALID_LOCALES = new Set<LocaleCode>(['zh', 'zh-TW', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'pt']);
@@ -211,9 +213,11 @@ function ConsumerAppInner() {
   const activeTab: ConsumerTab =
     view === 'sheet'
       ? 'sheet'
-      : view === 'atlas' || (view === 'detail' && detailFrom === 'atlas')
-        ? 'atlas'
-        : 'home';
+      : view === 'guide'
+        ? 'guide'
+        : view === 'atlas' || (view === 'detail' && detailFrom === 'atlas')
+          ? 'atlas'
+          : 'home';
 
   const pageMotion = PAGE_TRANSITION.consumer;
 
@@ -253,6 +257,7 @@ function ConsumerAppInner() {
         onSelect={(tab) => {
           if (tab === 'home') setView('home');
           else if (tab === 'atlas') setView('atlas');
+          else if (tab === 'guide') setView('guide');
           else setView('sheet');
         }}
         onSelectLang={setLang}
@@ -268,6 +273,7 @@ function ConsumerAppInner() {
         onLoadSample={handleOpenSample}
         onUploadReport={() => fileInputRef.current?.click()}
         onOpenSheet={() => setView('sheet')}
+        onOpenGuide={() => setView('guide')}
         onPrintSheet={handlePrintSheet}
       />
 
@@ -362,6 +368,18 @@ function ConsumerAppInner() {
               onAdd={(cancerId) => addToSheet([cancerId])}
               onClear={() => setSheetIds([])}
             />
+          </motion.div>
+        )}
+
+        {view === 'guide' && (
+          <motion.div key="consumer-guide" {...pageMotion}>
+            <Suspense fallback={<div className="min-h-screen" />}>
+              <ReportGuidePanel
+                lang={lang}
+                onGoHome={() => setView('home')}
+                onTrySample={handleOpenSample}
+              />
+            </Suspense>
           </motion.div>
         )}
       </AnimatePresence>

@@ -9,6 +9,7 @@ import {
   LayoutGrid,
   Printer,
   Search,
+  SlidersHorizontal,
   FlaskConical,
 } from 'lucide-react';
 import type { UIStrings } from '../i18n/ui';
@@ -39,7 +40,7 @@ interface PaletteItem {
   meta?: string;
   badge?: string;
   mono?: boolean;
-  icon?: 'lang' | 'pdf' | 'excel' | 'sample' | 'home' | 'catalog' | 'report';
+  icon?: 'lang' | 'pdf' | 'excel' | 'sample' | 'home' | 'catalog' | 'report' | 'methods';
   run: () => void;
 }
 
@@ -205,6 +206,18 @@ export function CommandPalette({
           onClose();
         },
       },
+      {
+        id: 'act-methods',
+        group: 'actions',
+        label: ui.cmdActionGoMethods,
+        badge: 'QC',
+        icon: 'methods',
+        keywords: 'qc methods vcf dp gq vaf gatk grch38 hg38 chip hard filter 质控 方法学 校验',
+        run: () => {
+          onChangeMode('methods');
+          onClose();
+        },
+      },
     ];
 
     for (const act of actions) {
@@ -298,6 +311,8 @@ export function CommandPalette({
         return <LayoutGrid className="h-3.5 w-3.5 text-[#6B7280]" strokeWidth={1.65} />;
       case 'report':
         return <FileText className="h-3.5 w-3.5 text-[#6B7280]" strokeWidth={1.65} />;
+      case 'methods':
+        return <SlidersHorizontal className="h-3.5 w-3.5 text-[#6B7280]" strokeWidth={1.65} />;
       default:
         return null;
     }

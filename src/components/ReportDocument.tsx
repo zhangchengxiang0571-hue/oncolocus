@@ -20,6 +20,8 @@ import {
   getLocusVisualMeta,
   REFERENCE_GENOME_BUILD,
 } from '../utils/locusMetrics';
+import { GATK4_SNP_HARD_FILTERS, STANDARD_METHODS_TEXT } from './pro/methodsData';
+import { getMethodsPanelCopy } from './pro/methodsI18n';
 
 const REPORT_MEDICAL_SECTIONS = [
   { key: 'etiology', num: '01' },
@@ -37,6 +39,7 @@ export interface ReportVisibleSections {
   guide: boolean;
   summary: boolean;
   chapters: boolean;
+  methodsAppendix?: boolean;
 }
 
 interface ReportDocumentProps {
@@ -80,6 +83,7 @@ export function ReportDocument({
   const dateDisplay =
     subjectInfo.reportDate.trim() || new Date().toISOString().slice(0, 10);
   const readingGuide = getLocalizedReadingGuide(kb, lang);
+  const methodsCopy = getMethodsPanelCopy(lang);
 
   return (
     <article className="print-container a4-paper a4-paper-sheet relative mx-auto w-[794px] max-w-full rounded-[3px] bg-white">
@@ -579,6 +583,86 @@ export function ReportDocument({
           </section>
         ))}
       </div>
+      )}
+
+      {/* 5. OPTIONAL METHODS & GERMLINE QC PROVENANCE APPENDIX (Pro-only, localStorage persisted) */}
+      {visibleSections.methodsAppendix && (
+      <section
+        id="proofing-sec-methods"
+        className={`${SECTION_PAD} relative print-break-before border-t border-[#DCD7CD] print:border-t-0`}
+      >
+        <RegistrationBrackets active={highlightedTarget === 'methodsAppendix'} />
+        <div className="mb-6 border-b-[1.5px] border-[#14191F] pb-3 print-avoid-break print-keep-with-next">
+          <div className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#5E6873]">
+            {methodsCopy.pdfAppendixEyebrow}
+          </div>
+          <h2 className="font-serif-display mt-1.5 text-[22px] font-normal tracking-[-0.02em] text-[#14191F]">
+            {methodsCopy.pdfAppendixTitle}
+          </h2>
+          <p className="mt-1 font-mono text-[11px] text-[#5E6873]">
+            {methodsCopy.pdfAppendixSubtitle}
+          </p>
+        </div>
+
+        {/* Compact Bilingual Methods Provenance (Active Locale + EN/ZH) */}
+        <div className="space-y-4">
+          <div className="rounded-[6px] border border-[#DCD7CD] bg-[#FAF9F6] px-4 py-3.5 print-avoid-break">
+            <div className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#14191F]">
+              {methodsCopy.pdfAppendixPrimaryLabel}
+            </div>
+            <p className="mt-1.5 text-[12.5px] leading-[1.75] text-[#2E3742]">
+              {STANDARD_METHODS_TEXT[lang].compact}
+            </p>
+          </div>
+
+          <div className="rounded-[6px] border border-[#DCD7CD] bg-white px-4 py-3.5 print-avoid-break">
+            <div className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#14191F]">
+              {methodsCopy.pdfAppendixSecondaryLabel}
+            </div>
+            <p className="mt-1.5 text-[12px] leading-[1.7] text-[#2E3742]">
+              {STANDARD_METHODS_TEXT[lang === 'en' ? 'zh' : 'en'].compact}
+            </p>
+          </div>
+        </div>
+
+        {/* Compact Germline QC & GATK4 Hard-Filter Reference Strip */}
+        <div className="mt-5 border-t border-[#DCD7CD] pt-4 print-avoid-break">
+          <h3 className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5E6873]">
+            {methodsCopy.pdfAppendixQcStripTitle}
+          </h3>
+          <div className="grid grid-cols-2 gap-2 text-[11.5px] sm:grid-cols-3">
+            <div className="rounded-[5px] border border-[#E7E3DA] px-3 py-2">
+              <div className="font-mono text-[10px] text-[#5E6873]">
+                {methodsCopy.pdfAppendixRefBuildLabel}
+              </div>
+              <div className="mt-0.5 font-mono font-semibold text-[#14191F]">
+                {REFERENCE_GENOME_BUILD} (+)
+              </div>
+            </div>
+            <div className="rounded-[5px] border border-[#E7E3DA] px-3 py-2">
+              <div className="font-mono text-[10px] text-[#5E6873]">
+                {methodsCopy.pdfAppendixPassLabel}
+              </div>
+              <div className="mt-0.5 font-mono font-semibold text-[#14191F]">
+                DP ≥ 30 · GQ ≥ 30 · VAF 0.35–0.65 / ≥0.85
+              </div>
+            </div>
+            <div className="col-span-2 rounded-[5px] border border-[#E7E3DA] px-3 py-2 sm:col-span-1">
+              <div className="font-mono text-[10px] text-[#5E6873]">
+                {methodsCopy.pdfAppendixChipLabel}
+              </div>
+              <div className="mt-0.5 font-mono font-semibold text-[#B45309]">
+                VAF 0.10–0.25 · DP/GQ &lt; 20 FAIL
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-2.5 rounded-[5px] border border-[#E7E3DA] bg-[#FAF9F6] px-3 py-2 font-mono text-[11px] leading-[1.6] text-[#2E3742]">
+            <span className="font-semibold text-[#14191F]">GATK4 SNP Hard-Filter: </span>
+            {GATK4_SNP_HARD_FILTERS.map((rule) => `${rule.metric} ${rule.threshold}`).join(' · ')}
+          </div>
+        </div>
+      </section>
       )}
     </article>
   );

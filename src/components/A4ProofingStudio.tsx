@@ -40,6 +40,11 @@ import {
   getLocusVisualMeta,
 } from '../utils/locusMetrics';
 import { ReportDocument, type ReportVisibleSections } from './ReportDocument';
+import {
+  readAppendMethodsPref,
+  subscribeAppendMethodsPref,
+  writeAppendMethodsPref,
+} from './pro/methodsData';
 
 interface A4ProofingStudioProps {
   kb: KnowledgeBase;
@@ -102,12 +107,23 @@ export function A4ProofingStudio({
   const [highlightedTarget, setHighlightedTarget] = useState<string | null>(null);
   const [exportStage, setExportStage] = useState<ExportStage>('idle');
   const [currentPage, setCurrentPage] = useState(1);
-  const [visibleSections, setVisibleSections] = useState<ReportVisibleSections>({
+  const [visibleSections, setVisibleSections] = useState<ReportVisibleSections>(() => ({
     cover: true,
     guide: true,
     summary: true,
     chapters: true,
-  });
+    methodsAppendix: readAppendMethodsPref(),
+  }));
+
+  useEffect(
+    () =>
+      subscribeAppendMethodsPref((enabled) => {
+        setVisibleSections((prev) =>
+          prev.methodsAppendix === enabled ? prev : { ...prev, methodsAppendix: enabled }
+        );
+      }),
+    []
+  );
 
   useEffect(() => {
     setUncheckedIds(new Set());
@@ -331,7 +347,8 @@ export function A4ProofingStudio({
     (visibleSections.cover ? 1 : 0) +
     (visibleSections.guide ? 1 : 0) +
     (visibleSections.summary ? 1 : 0) +
-    (visibleSections.chapters ? checkedVisibleCount : 0);
+    (visibleSections.chapters ? checkedVisibleCount : 0) +
+    (visibleSections.methodsAppendix ? 1 : 0);
 
   useEffect(() => {
     setCurrentPage(1);
@@ -339,7 +356,7 @@ export function A4ProofingStudio({
     if (!rootEl || typeof IntersectionObserver === 'undefined') return;
     const nodes = Array.from(
       rootEl.querySelectorAll<HTMLElement>(
-        '#proofing-sec-cover, #proofing-sec-guide, #proofing-sec-summary, [id^="report-cancer-"]'
+        '#proofing-sec-cover, #proofing-sec-guide, #proofing-sec-summary, [id^="report-cancer-"], #proofing-sec-methods'
       )
     );
     if (nodes.length === 0) return;
@@ -808,9 +825,10 @@ export function A4ProofingStudio({
                   { key: 'guide', domId: 'proofing-sec-guide', label: ui.proofingSectionGuide },
                   { key: 'summary', domId: 'proofing-sec-summary', label: ui.proofingSectionSummary },
                   { key: 'chapters', domId: 'proofing-sec-chapters', label: ui.proofingSectionChapters },
+                  { key: 'methodsAppendix', domId: 'proofing-sec-methods', label: ui.proofingSectionMethods },
                 ] as const
               ).map(({ key, domId, label }) => {
-                const enabled = visibleSections[key];
+                const enabled = Boolean(visibleSections[key]);
                 return (
                   <div
                     key={key}
@@ -830,9 +848,13 @@ export function A4ProofingStudio({
                     <button
                       type="button"
                       aria-pressed={enabled}
-                      onClick={() =>
-                        setVisibleSections((prev) => ({ ...prev, [key]: !prev[key] }))
-                      }
+                      onClick={() => {
+                        const nextEnabled = !enabled;
+                        setVisibleSections((prev) => ({ ...prev, [key]: nextEnabled }));
+                        if (key === 'methodsAppendix') {
+                          writeAppendMethodsPref(nextEnabled);
+                        }
+                      }}
                       className="text-[#0F1115]"
                     >
                       {enabled ? (

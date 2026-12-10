@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react';
 import { ArrowLeft } from 'lucide-react';
 import knowledgeZh from './data/knowledge_zh.json';
@@ -30,6 +30,8 @@ import { A4ProofingStudio } from './components/A4ProofingStudio';
 import { CatalogView } from './components/CatalogView';
 import { ToastProvider, useToast } from './ui/Toast';
 import { RESULTS_WIDTH } from './ui/tokens';
+
+const MethodsAndQcPanel = lazy(() => import('./components/pro/MethodsAndQcPanel'));
 
 function AppShell() {
   const [lang, setLang] = useState<Language>('zh');
@@ -469,6 +471,25 @@ function AppShell() {
             {...PAGE_TRANSITION.research}
           >
             <CatalogView kb={kb} ui={ui} lang={lang} onSelect={handleSelectFromCatalog} />
+          </motion.div>
+        )}
+
+        {mode === 'methods' && import.meta.env.VITE_APP_EDITION !== 'public' && (
+          <motion.div
+            key="pro-methods-qc"
+            {...PAGE_TRANSITION.research}
+          >
+            <Suspense fallback={<div className="min-h-screen bg-white" />}>
+              <MethodsAndQcPanel
+                lang={lang}
+                ui={ui}
+                kb={kb}
+                onOpenProofingStudio={() => {
+                  setMode('batch');
+                  window.scrollTo({ top: 0 });
+                }}
+              />
+            </Suspense>
           </motion.div>
         )}
       </AnimatePresence>

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ClipboardList, FlaskConical, Printer, Search, Upload } from 'lucide-react';
+import { BookOpen, ClipboardList, FlaskConical, Printer, Search, Upload } from 'lucide-react';
 import type { KnowledgeBase } from '../types/knowledge';
 import { getLocalizedCancerName, type LocaleCode } from '../i18n/locales';
 import { EASINGS } from '../lib/motion';
@@ -19,6 +19,7 @@ interface ConsumerCommandPaletteProps {
   onLoadSample: () => void;
   onUploadReport: () => void;
   onOpenSheet: () => void;
+  onOpenGuide: () => void;
   onPrintSheet: () => void;
 }
 
@@ -30,7 +31,7 @@ interface PaletteItem {
   label: string;
   meta?: string;
   dotColor?: string;
-  icon?: 'sample' | 'upload' | 'sheet' | 'print';
+  icon?: 'sample' | 'upload' | 'sheet' | 'guide' | 'print';
   run: () => void;
 }
 
@@ -44,6 +45,7 @@ export function ConsumerCommandPalette({
   onLoadSample,
   onUploadReport,
   onOpenSheet,
+  onOpenGuide,
   onPrintSheet,
 }: ConsumerCommandPaletteProps) {
   const ui = getConsumerUI(lang);
@@ -174,6 +176,18 @@ export function ConsumerCommandPalette({
         },
       },
       {
+        id: 'act-guide',
+        group: 'actions',
+        label: ui.actGuide,
+        meta: ui.actGuideMeta,
+        icon: 'guide',
+        keywords: '指南 怎么看 报告解读 名词 snp rs 基因型 guide how to read',
+        run: () => {
+          onClose();
+          onOpenGuide();
+        },
+      },
+      {
         id: 'act-print',
         group: 'actions',
         label: ui.actPrint,
@@ -192,7 +206,7 @@ export function ConsumerCommandPalette({
     }
 
     return out.slice(0, 24);
-  }, [query, kb, lang, ui, onSelectQuery, onClose, onLoadSample, onUploadReport, onOpenSheet, onPrintSheet]);
+  }, [query, kb, lang, ui, onSelectQuery, onClose, onLoadSample, onUploadReport, onOpenSheet, onOpenGuide, onPrintSheet]);
 
   useEffect(() => {
     setActiveIndex(0);
@@ -233,6 +247,12 @@ export function ConsumerCommandPalette({
         return (
           <span className="inline-flex h-6.5 w-6.5 shrink-0 items-center justify-center rounded-[8px] bg-[#CCFBF1] text-[#0D9488]">
             <ClipboardList className="h-3.5 w-3.5" strokeWidth={2} />
+          </span>
+        );
+      case 'guide':
+        return (
+          <span className="inline-flex h-6.5 w-6.5 shrink-0 items-center justify-center rounded-[8px] bg-[#FEF3C7] text-[#D97706]">
+            <BookOpen className="h-3.5 w-3.5" strokeWidth={2} />
           </span>
         );
       case 'print':

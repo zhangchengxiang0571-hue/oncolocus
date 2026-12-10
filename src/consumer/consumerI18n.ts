@@ -9,6 +9,7 @@ export interface ConsumerUI {
   navHome: string;
   navAtlas: string;
   navSheet: string;
+  navGuide: string;
   ariaPrimaryNav: string;
   dockSearchTooltip: string;
   ariaToggleLang: string;
@@ -130,6 +131,8 @@ export interface ConsumerUI {
   actSheetMeta: string;
   actPrint: string;
   actPrintMeta: string;
+  actGuide: string;
+  actGuideMeta: string;
   // Checkup sheet studio
   sheetTitle: string;
   subjectSection: string;
@@ -242,6 +245,7 @@ const ZH_UI: ConsumerUI = {
   navHome: '报告解读',
   navAtlas: '早筛图鉴',
   navSheet: '就医清单',
+  navGuide: '报告解读指南',
   ariaPrimaryNav: '大众版主要导航',
   dockSearchTooltip: '快速搜索',
   ariaToggleLang: '切换语言',
@@ -354,6 +358,8 @@ const ZH_UI: ConsumerUI = {
   actSheetMeta: '整理成 A4 沟通单',
   actPrint: '打印就医清单',
   actPrintMeta: 'A4 · 可保存 PDF',
+  actGuide: '打开报告解读指南',
+  actGuideMeta: '4 步流程 · 4 个常见词 · 3 条安心常识',
   sheetTitle: '就医沟通单',
   subjectSection: '受检人信息（选填）',
   fieldName: '称呼',
@@ -466,6 +472,7 @@ const ZH_TW_BASE: ConsumerUI = {
   navHome: '報告解讀',
   navAtlas: '早篩圖鑑',
   navSheet: '就醫清單',
+  navGuide: '報告解讀指南',
   ariaPrimaryNav: '大眾版主要導覽',
   dockSearchTooltip: '快速搜尋',
   ariaToggleLang: '切換語言',
@@ -626,6 +633,8 @@ const ZH_TW_FIXES = {
   actSheetMeta: '整理成 A4 溝通單',
   actPrint: '列印就醫清單',
   actPrintMeta: 'A4 · 可儲存 PDF',
+  actGuide: '開啟報告解讀指南',
+  actGuideMeta: '4 步流程 · 4 個常見詞 · 3 條安心常識',
   footerLeft: 'OncoLocus Public Edition · 個人早篩與就醫溝通單',
   thLocus: '位點',
   suggestedScreeningPrefix: '建議篩檢：',
@@ -688,6 +697,7 @@ const EN_UI: ConsumerUI = {
   navHome: 'Report Guide',
   navAtlas: 'Screening Atlas',
   navSheet: 'Doctor Sheet',
+  navGuide: 'How to Read',
   ariaPrimaryNav: 'Public edition navigation',
   dockSearchTooltip: 'Quick Search',
   ariaToggleLang: 'Switch language',
@@ -800,6 +810,8 @@ const EN_UI: ConsumerUI = {
   actSheetMeta: 'Prepare an A4 clinic checklist',
   actPrint: 'Print Doctor Sheet',
   actPrintMeta: 'A4 · Save as PDF',
+  actGuide: 'Open How to Read Guide',
+  actGuideMeta: '4 steps · 4 report terms · 3 reassuring facts',
   sheetTitle: 'Doctor Sheet',
   subjectSection: 'Patient Details (Optional)',
   fieldName: 'Name',

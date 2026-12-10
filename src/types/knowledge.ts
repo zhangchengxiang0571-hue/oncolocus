@@ -1,7 +1,7 @@
 export type LocaleCode = 'zh' | 'zh-TW' | 'en' | 'ja' | 'ko' | 'es' | 'fr' | 'de' | 'ru' | 'pt';
 export type Language = LocaleCode;
 export type ApplicableSex = 'both' | 'male' | 'female';
-export type AppMode = 'search' | 'batch' | 'catalog';
+export type AppMode = 'search' | 'batch' | 'catalog' | 'methods';
 export type RiskLevel = 'increased' | 'normal' | 'decreased' | 'unannotated';
 
 export interface CancerEntry {

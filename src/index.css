@@ -728,6 +728,29 @@
   -webkit-app-region: no-drag;
 }
 
+.glisse-dock .lg-segmented :is(.lg-tab, .lg-tab-copy) {
+  overflow: hidden;
+  padding-inline: 4px;
+}
+
+.glisse-dock .lg-segmented .lg-tab-text {
+  text-box: normal;
+  text-box-trim: none;
+  line-height: 1.45;
+  padding-block: 1px;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 639px) {
+  .glisse-dock .lg-segmented :is(.lg-tab, .lg-tab-copy) {
+    font-size: 10.5px;
+    padding-inline: 2px;
+  }
+}
+
 .dock-aurora-halo,
 .dock-aurora-halo-warm {
   display: none;

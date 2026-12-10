@@ -6,7 +6,7 @@ import { LOCALE_LIST, type LocaleCode } from '../i18n/locales';
 import { DelayedTooltip } from '../components/DelayedTooltip';
 import { getConsumerUI } from './consumerI18n';
 
-export type ConsumerTab = 'home' | 'atlas' | 'sheet';
+export type ConsumerTab = 'home' | 'atlas' | 'sheet' | 'guide';
 
 interface ConsumerDockProps {
   activeTab: ConsumerTab;
@@ -48,6 +48,7 @@ export function ConsumerDock({
   useLayoutEffect(() => {
     const bar = segmentedRef.current;
     if (!bar) return;
+    const tabCount = 4;
     const fit = () => {
       let widest = 0;
       for (const node of bar.querySelectorAll('.lg-tab-text')) {
@@ -56,8 +57,9 @@ export function ConsumerDock({
         widest = Math.max(widest, range.getBoundingClientRect().width);
       }
       const isNarrow = window.innerWidth < 640;
-      const desired = Math.max(isNarrow ? 64 : 88, Math.ceil(widest + (isNarrow ? 16 : 30)));
-      const maxPerTab = isNarrow ? Math.floor((window.innerWidth - 136) / 3) : desired;
+      const desired = Math.max(isNarrow ? 56 : 88, Math.ceil(widest + (isNarrow ? 10 : 32)));
+      const reservedOrbs = isNarrow ? 108 : 164;
+      const maxPerTab = Math.max(52, Math.floor((window.innerWidth - reservedOrbs) / tabCount));
       bar.style.setProperty('--lg-tab-width', `${Math.min(desired, maxPerTab)}px`);
     };
     fit();
@@ -71,15 +73,15 @@ export function ConsumerDock({
   }, [lang, sheetCount]);
 
   const segments = [
-    { value: 'home', label: <span className="max-w-full truncate whitespace-nowrap">{ui.navHome}</span> },
-    { value: 'atlas', label: <span className="max-w-full truncate whitespace-nowrap">{ui.navAtlas}</span> },
+    { value: 'home', label: <span className="whitespace-nowrap">{ui.navHome}</span> },
+    { value: 'atlas', label: <span className="whitespace-nowrap">{ui.navAtlas}</span> },
     {
       value: 'sheet',
       label: (
-        <span className="relative inline-flex max-w-full items-center gap-1 whitespace-nowrap">
-          <span className="truncate">{ui.navSheet}</span>
+        <span className="relative inline-flex max-w-full items-center gap-0.5 whitespace-nowrap leading-[1.45] sm:gap-1">
+          <span className="truncate leading-[1.45]">{ui.navSheet}</span>
           <span
-            className={`inline-flex overflow-hidden font-data text-[12px] tabular-nums transition-colors duration-300 ${
+            className={`inline-flex overflow-hidden font-data text-[10px] leading-[1.45] tabular-nums transition-colors duration-300 sm:text-[12px] ${
               pulsing ? 'font-semibold opacity-100' : 'opacity-70'
             }`}
           >
@@ -101,6 +103,7 @@ export function ConsumerDock({
         </span>
       ),
     },
+    { value: 'guide', label: <span className="whitespace-nowrap">{ui.navGuide}</span> },
   ];
 
   const langItems: MenuEntry[] = LOCALE_LIST.map((item) => ({

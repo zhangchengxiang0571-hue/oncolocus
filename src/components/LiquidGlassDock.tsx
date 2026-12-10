@@ -47,10 +47,11 @@ export function LiquidGlassDock({
 
   // Glisse gives every segment the same fixed width (84px), which collides once a
   // locale's labels are longer than that. Measure the widest label and widen the
-  // slot so all three stay equal — the thumb's travel depends on equal slots.
+  // slot so all segments stay equal — the thumb's travel depends on equal slots.
   useLayoutEffect(() => {
     const bar = segmentedRef.current;
     if (!bar) return;
+    const tabCount = 4;
     const fit = () => {
       let widest = 0;
       for (const node of bar.querySelectorAll('.lg-tab-text')) {
@@ -59,8 +60,9 @@ export function LiquidGlassDock({
         widest = Math.max(widest, range.getBoundingClientRect().width);
       }
       const isNarrow = window.innerWidth < 640;
-      const desired = Math.max(isNarrow ? 64 : 84, Math.ceil(widest + (isNarrow ? 16 : 30)));
-      const maxPerTab = isNarrow ? Math.floor((window.innerWidth - 136) / 3) : desired;
+      const desired = Math.max(isNarrow ? 56 : 88, Math.ceil(widest + (isNarrow ? 10 : 32)));
+      const reservedOrbs = isNarrow ? 108 : 164;
+      const maxPerTab = Math.max(52, Math.floor((window.innerWidth - reservedOrbs) / tabCount));
       bar.style.setProperty('--lg-tab-width', `${Math.min(desired, maxPerTab)}px`);
     };
     fit();
@@ -79,10 +81,10 @@ export function LiquidGlassDock({
     {
       value: 'batch',
       label: (
-        <span className="relative inline-flex items-center gap-1 whitespace-nowrap">
-          <span>{ui.navA4Report}</span>
+        <span className="relative inline-flex max-w-full items-center gap-0.5 whitespace-nowrap leading-[1.45] sm:gap-1">
+          <span className="truncate leading-[1.45]">{ui.navA4Report}</span>
           <span
-            className={`inline-flex overflow-hidden font-data text-[12px] tabular-nums transition-colors duration-300 ${
+            className={`inline-flex overflow-hidden font-data text-[10px] leading-[1.45] tabular-nums transition-colors duration-300 sm:text-[12px] ${
               pulsing ? 'font-semibold text-[#047857] opacity-100' : 'opacity-70'
             }`}
           >
@@ -104,6 +106,7 @@ export function LiquidGlassDock({
         </span>
       ),
     },
+    { value: 'methods', label: <span className="whitespace-nowrap">{ui.navMethods}</span> },
   ];
 
   const langItems: MenuEntry[] = LOCALE_LIST.map((item) => ({

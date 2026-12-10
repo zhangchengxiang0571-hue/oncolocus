@@ -12,24 +12,25 @@ import '@fontsource/noto-sans-kr/400.css';
 import '@fontsource/noto-sans-kr/600.css';
 import './index.css';
 
-const ResearchApp = lazy(() => import('./App'));
-const ConsumerApp = lazy(() => import('./consumer/ConsumerApp'));
-
 /**
  * Same repository, two editions:
- * - `VITE_APP_EDITION=public` forces the consumer edition for build:public.
- * - In normal dev/build, `?edition=public` opens the consumer edition without changing the research build.
+ * - `VITE_APP_EDITION=public` statically compiles only ConsumerApp so Pro code never enters dist-public.
+ * - `VITE_APP_EDITION=research` statically compiles only ResearchApp so Public code never enters research builds.
+ * - In default dev/build, `?edition=public` opens the consumer edition via lazy code-splitting.
  */
-const forcedEdition = import.meta.env.VITE_APP_EDITION;
-const isPublicEdition =
-  forcedEdition === 'public' ||
-  (forcedEdition !== 'research' &&
-    new URLSearchParams(window.location.search).get('edition') === 'public');
+const EditionApp =
+  import.meta.env.VITE_APP_EDITION === 'public'
+    ? lazy(() => import('./consumer/ConsumerApp'))
+    : import.meta.env.VITE_APP_EDITION === 'research'
+      ? lazy(() => import('./App'))
+      : new URLSearchParams(window.location.search).get('edition') === 'public'
+        ? lazy(() => import('./consumer/ConsumerApp'))
+        : lazy(() => import('./App'));
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Suspense fallback={<div className="min-h-screen bg-white" />}>
-      {isPublicEdition ? <ConsumerApp /> : <ResearchApp />}
+      <EditionApp />
     </Suspense>
   </StrictMode>
 );

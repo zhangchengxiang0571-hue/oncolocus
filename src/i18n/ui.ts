@@ -209,6 +209,7 @@ export interface UIStrings {
   navLocusSearch: string;
   navCancers25: string;
   navA4Report: string;
+  navMethods: string;
   atlasPlateCaption: string;
   proofingPlateCaption: string;
   offlineReadyTooltip: string;
@@ -232,6 +233,7 @@ export interface UIStrings {
   cmdActionGoHero: string;
   cmdActionGoCatalog: string;
   cmdActionGoReport: string;
+  cmdActionGoMethods: string;
   cmdEmpty: string;
   cmdFooterNav: string;
   cmdOfflineTag: string;
@@ -298,6 +300,7 @@ export interface UIStrings {
   proofingSectionGuide: string;
   proofingSectionSummary: string;
   proofingSectionChapters: string;
+  proofingSectionMethods: string;
   proofingModulesTitle: string;
   proofingExportIdle: string;
   proofingExportValidating: string;
@@ -648,6 +651,7 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     navLocusSearch: '位点检索',
     navCancers25: '25 癌种',
     navA4Report: 'A4 报告',
+    navMethods: '质控与方法学',
     atlasPlateCaption: 'GRCh38 · 25 癌种肿瘤面板目录',
     proofingPlateCaption: 'GRCh38 · A4 210×297 mm · 临床校样台',
     offlineReadyTooltip: '纯本地离线引擎已就绪 · 零外网请求',
@@ -671,6 +675,7 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     cmdActionGoHero: '回到首屏极简检索态',
     cmdActionGoCatalog: '浏览全部 25 癌种目录',
     cmdActionGoReport: '打开 A4 临床报告校样视图',
+    cmdActionGoMethods: '打开质控与方法学工作台',
     cmdEmpty: '未找到匹配的位点、基因、癌种或指令',
     cmdFooterNav: '↑↓ 导航 · ↵ 执行 · Esc 关闭',
     cmdOfflineTag: '本地离线',
@@ -741,6 +746,7 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     proofingSectionGuide: '阅读须知与局限性',
     proofingSectionSummary: '癌种与位点汇总表',
     proofingSectionChapters: '逐癌种解读章节',
+    proofingSectionMethods: '方法学与质控附录',
     proofingModulesTitle: '报告版块显隐',
     proofingExportIdle: '导出 A4 PDF',
     proofingExportValidating: '排版校验…',
@@ -1088,6 +1094,7 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     navLocusSearch: 'Locus Search',
     navCancers25: '25 Cancers',
     navA4Report: 'A4 Report',
+    navMethods: 'QC & Methods',
     atlasPlateCaption: 'GRCh38 · Oncology Panel Directory',
     proofingPlateCaption: 'GRCh38 · A4 210×297 mm · Clinical Proofing Desk',
     offlineReadyTooltip: '100% Local Offline Engine Ready · Zero Network Calls',
@@ -1111,6 +1118,7 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     cmdActionGoHero: 'Reset to Hero Minimalist Search',
     cmdActionGoCatalog: 'Browse All 25 Cancer Panels',
     cmdActionGoReport: 'Open A4 Clinical Report View',
+    cmdActionGoMethods: 'Open QC & Methods Workbench',
     cmdEmpty: 'No matching locus, gene, cancer panel, or command',
     cmdFooterNav: '↑↓ Navigate · ↵ Select · Esc Close',
     cmdOfflineTag: 'LOCAL OFFLINE',
@@ -1195,6 +1203,7 @@ export const UI_TEXT: Record<BaseLanguage, UIStrings> = {
     proofingSectionGuide: 'Reading Guide & Limitations',
     proofingSectionSummary: 'Cancer Summary Table',
     proofingSectionChapters: 'Per-Cancer Chapters',
+    proofingSectionMethods: 'Methods & QC Appendix',
     proofingModulesTitle: 'Report Modules',
     proofingExportIdle: 'Export A4 PDF',
     proofingExportValidating: 'Validating…',
